@@ -5,6 +5,8 @@ spark-warehouse/
 # proje
 kanit/.wm-bitti-*
 kanit/.yazma-basladi
+# canlı gösterimin (calistir.sh demo) ilerleme kaydı — kanıt değil
+kanit/akis/ilerleme_demo.jsonl
 .env
 # SABIS'e yüklenen PDF'ler: kapaktaki commit kimliği teslim etiketinden sonra yazılır, depoya girmez
 teslim/

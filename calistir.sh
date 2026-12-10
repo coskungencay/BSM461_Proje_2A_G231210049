@@ -6,6 +6,7 @@
 #   ./calistir.sh toplu     toplu hat: Delta sürüm 0 (13 gün) + sürüm 1 (yeni gün) + grafikler + MongoDB
 #   ./calistir.sh arama     geçmiş logları Elasticsearch'e indeksler + arama/toplama sorguları + Kibana panosu
 #   ./calistir.sh akis      canlı hat: üretici + Spark akış işi + ES indeksleyici (Ctrl+C ile durur)
+#   ./calistir.sh demo      sunumdaki canlı gösterim: akis ile aynı hat, ayrı etiketle (kanit/ ve üretim koşusu değişmez)
 #   ./calistir.sh olcumler  Z2–Z5, Z7 ölçümleri (biçim, bölümleme, performans, Delta)  ~15 dk
 #   ./calistir.sh deneyler  Z8 / Z11 deneyleri + üretim akışı (Kibana görüntüsü, Mongo ölçümü) ~95 dk
 #   ./calistir.sh hepsi     kur + veri + toplu + arama (akış ve deneyler ayrı çalıştırılır)
@@ -59,6 +60,21 @@ akis() {
   docker compose exec -T spark spark-submit is/akis_is.py
 }
 
+demo() {
+  # Sunumun canlı gösterimi. Akış işi "demo" etiketiyle kendi checkpoint'i, bronz tablosu ve Mongo koleksiyonlarıyla
+  # (alarm_5xx_demo, yavas_rota_demo) çalışır; ES indeksleyici ayrı tüketici grubuyla okur. Konu boşaltılır: pano
+  # yalnızca bu gösterimin olaylarını gösterir. Günlükler kanit/ yerine geçici klasöre yazılır.
+  G="${TMPDIR:-/tmp}/bsm461-demo"; mkdir -p "$G"
+  docker compose exec -T araclar python servis/kafka_konu.py --kur > "$G/konu.log" 2>&1
+  docker compose exec -T araclar python servis/kibana_kur.py > "$G/kibana.log" 2>&1 || true
+  docker compose exec -T araclar python araclar/uretici.py --grup $GRUP --sablon $SABLON --hiz 50 > "$G/uretici.log" 2>&1 &
+  docker compose exec -T araclar python servis/es_indeksle.py --kafka --grup-adi es-demo > "$G/es-indeksleyici.log" 2>&1 &
+  trap 'docker compose exec -T araclar python deney/durdur.py uretici.py; docker compose exec -T araclar python deney/durdur.py es_indeksle.py; docker compose exec -T spark pkill -INT -f akis_is.py' INT
+  echo "→ Kibana: http://localhost:5601/app/dashboards#/view/bsm461-log-pano?_g=(time:(from:now-15m,to:now),refreshInterval:(pause:!f,value:10000))"
+  echo "→ Spark UI: http://localhost:4040   · günlükler: $G   · durdurmak: Ctrl+C"
+  docker compose exec -T spark spark-submit is/akis_is.py --etiket demo --sifirla
+}
+
 olcumler() {
   docker compose exec -T spark spark-submit is/olcum_bicim.py
   docker compose exec -T spark spark-submit is/olcum_bolum.py
@@ -74,7 +90,7 @@ deneyler() {
 }
 
 case "${1:-}" in
-  kur|veri|toplu|arama|akis|olcumler|deneyler) "$1" ;;
+  kur|veri|toplu|arama|akis|demo|olcumler|deneyler) "$1" ;;
   hepsi) kur; veri; toplu; arama ;;
-  *) sed -n '2,14p' "$0"; exit 1 ;;
+  *) sed -n '2,15p' "$0"; exit 1 ;;
 esac

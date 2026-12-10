@@ -67,13 +67,17 @@ TRAFIK = {
     "transform": [{"calculate": "datum.h.doc_count / max(datum.doc_count, 1)", "as": "oran"}],
     "layer": [
         {"mark": {"type": "area", "opacity": 0.35, "color": "#2f5d8c"},
-         "encoding": {"x": {"field": "key", "type": "temporal", "title": None},
+         "encoding": {"x": {"field": "key", "type": "temporal", "title": None, "axis": {"format": "%H:%M"}},
                       "y": {"field": "doc_count", "type": "quantitative", "title": "istek"}}},
         {"mark": {"type": "line", "color": "#c23b3b", "strokeWidth": 1.5},
          "encoding": {"x": {"field": "key", "type": "temporal"},
                       "y": {"field": "oran", "type": "quantitative", "title": "5xx oranı", "axis": {"format": "%"}}}}],
     "resolve": {"scale": {"y": "independent"}},
 }
+
+# Panoda görünen akış koşuları: üretim akışı (etiket "") ve sunumdaki canlı gösterim (calistir.sh demo).
+# Deneylerin etiketli koşuları (k1, k2, …) panoya karışmaz.
+PANO_ETIKET = {"terms": {"etiket": ["", "demo"]}}
 
 A1 = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -82,7 +86,7 @@ A1 = {
                      "body": {"size": 5000, "_source": ["oran_5xx", "esik", "alarm", "gecikme_s"],
                               # zaman ES'den epoch ms: kaynaktaki saat dilimsiz metni Vega yerel saat sanar
                               "docvalue_fields": [{"field": "pencere_bas", "format": "epoch_millis"}],
-                              "query": sorgu("pencere_bas", {"term": {"tur": "5xx"}}, {"term": {"etiket": ""}}),
+                              "query": sorgu("pencere_bas", {"term": {"tur": "5xx"}}, PANO_ETIKET),
                               "sort": [{"pencere_bas": "asc"}]}},
              "format": {"property": "hits.hits"}},
     "transform": [{"calculate": "toNumber(datum.fields.pencere_bas[0])", "as": "t"},
@@ -91,7 +95,7 @@ A1 = {
                   {"calculate": "datum._source.alarm ? 'alarm' : 'normal'", "as": "durum"}],
     "layer": [
         {"mark": {"type": "line", "color": "#2f5d8c"},
-         "encoding": {"x": {"field": "t", "type": "temporal", "title": None},
+         "encoding": {"x": {"field": "t", "type": "temporal", "title": None, "axis": {"format": "%H:%M"}},
                       "y": {"field": "oran", "type": "quantitative", "title": "5xx oranı", "axis": {"format": "%"}}}},
         {"mark": {"type": "point", "filled": True, "size": 30},
          "encoding": {"x": {"field": "t", "type": "temporal"}, "y": {"field": "oran", "type": "quantitative"},
@@ -105,7 +109,7 @@ A2 = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "title": "A2 · en yavaş rotalar — son pencerede p95 (akış)",
     "data": {"url": {"index": "log-metrik",
-                     "body": {"size": 0, "query": sorgu("pencere_bas", {"term": {"tur": "rota"}}, {"term": {"etiket": ""}}),
+                     "body": {"size": 0, "query": sorgu("pencere_bas", {"term": {"tur": "rota"}}, PANO_ETIKET),
                               "aggs": {"r": {"terms": {"field": "rota", "size": 20},
                                              "aggs": {"son": {"top_hits": {"size": 1, "sort": [{"pencere_bas": "desc"}],
                                                                            "_source": ["p95_ms"]}}}}}}},
@@ -123,7 +127,7 @@ TAZELIK = {
     "transform": [{"calculate": "toNumber(datum.fields.pencere_bas[0])", "as": "t"},
                   {"calculate": "datum._source.gecikme_s", "as": "g"}],
     "layer": [{"mark": {"type": "point", "size": 12, "color": "#2f5d8c"},
-               "encoding": {"x": {"field": "t", "type": "temporal", "title": None},
+               "encoding": {"x": {"field": "t", "type": "temporal", "title": None, "axis": {"format": "%H:%M"}},
                             "y": {"field": "g", "type": "quantitative", "title": "s"}}},
               {"mark": {"type": "rule", "color": "#c23b3b", "strokeDash": [4, 3]}, "encoding": {"y": {"datum": 30}}}],
 }

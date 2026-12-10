@@ -43,6 +43,8 @@ docker compose exec -T araclar python servis/mongo_olcum.py | tee "$L-mongo.log"
 docker compose exec -T araclar python analiz/akis_grafik.py | tee "$L-grafik.log"
 tail -3 "$L-es-indeksleyici.log" || true
 docker compose exec -T araclar python deney/durum_ozet.py | tee "$L-durum.log"
+docker compose exec -T araclar python deney/gecici_alarm_ozet.py --gunluk "$L-akis.log" --deney "üretim akışı" \
+    | tee "$L-gecici-alarm.log"   # pencere dolmadan yazılan alarmlar (rapor §8.6)
 docker compose exec -T araclar python deney/yigin_suresi_ozet.py | tee "$L-yigin-suresi.log"
 docker compose exec -T spark spark-submit is/tazelik_olcum.py 2>/dev/null | tee "$L-tazelik.log"   # olay başına tazelik
 python3 deney/kaynak_baskisi.py --not "üretim akışı sonunda (ES + Kibana açık)" || true

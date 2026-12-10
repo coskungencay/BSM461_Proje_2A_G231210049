@@ -567,3 +567,9 @@ zaman_utc,bilesen,olcum,deger,birim,tekrar,kaynak,kosul
 2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği en kötü,35.507,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
 2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: 30 s'yi aşan olay oranı,6.373,%,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
 2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: A1 işleme hızı (medyan),9647.5,olay/s,7,is/tazelik_olcum.py,"hedef 12000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T22:05:44Z,Z8,üretim akışı: geçici alarm veren pencere,2,pencere,1,deney/gecici_alarm_ozet.py,"son hâli alarm olmayan ama günlükte ALARM yazılan pencereler: 19:00 UTC, 19:10 UTC · kanit/uretim-akisi-akis.log"
+2026-12-10T22:05:44Z,Z8,üretim akışı: geçici alarm yazımı,11,yığın,1,deney/gecici_alarm_ozet.py,her ALARM satırı bir yığının yazımı (update kipi)
+2026-12-10T22:05:44Z,Z8,üretim akışı: geçici alarmın ilk yazımı · 5xx oranı,26.5,%,1,deney/gecici_alarm_ozet.py,"pencere 19:00 UTC, ilk ALARM satırı"
+2026-12-10T22:05:44Z,Z8,üretim akışı: geçici alarmın ilk yazımı · istek,412,istek,1,deney/gecici_alarm_ozet.py,pencere 19:00 UTC
+2026-12-10T22:05:44Z,Z8,üretim akışı: geçici alarm penceresinin son hâli · 5xx oranı,7.889,%,1,deney/gecici_alarm_ozet.py,"pencere 19:00 UTC, MongoDB alarm_5xx son yazım (yığın 92)"
+2026-12-10T22:05:44Z,Z8,üretim akışı: geçici alarm penceresinin son hâli · istek,13537,istek,1,deney/gecici_alarm_ozet.py,pencere 19:00 UTC

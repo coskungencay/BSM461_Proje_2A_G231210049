@@ -49,6 +49,10 @@ cd BSM461_Proje_2A_G231210049
 ./calistir.sh akis       # CANLI: üretici + Spark akış işi + ES indeksleyici (Ctrl+C ile durur)
 ```
 
+Sunumdaki canlı gösterim için `./calistir.sh demo`: aynı canlı hat, ayrı etiketle (`demo`) — Kafka konusu boşaltılır,
+üretim koşusunun checkpoint'i, MongoDB koleksiyonları ve `kanit/` dosyaları değişmez. Pano son 15 dakikayla açılır:
+<http://localhost:5601/app/dashboards#/view/bsm461-log-pano?_g=(time:(from:now-15m,to:now))>.
+
 Açılan arayüzler: Kibana panosu <http://localhost:5601/app/dashboards#/view/bsm461-log-pano> ·
 Spark UI <http://localhost:4040> (iş çalışırken) · Elasticsearch <http://localhost:9200> · MongoDB `mongodb://localhost:27017` (veritabanı `log_servis`).
 

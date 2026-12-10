@@ -1,0 +1,8 @@
+pencere 19:00 UTC: 6 alarm yazımı · ilk %26.5 (412 istek) · son hâli %7.9 (13537 istek) · son hâlde alarm: False
+pencere 19:10 UTC: 5 alarm yazımı · ilk %22.1 (822 istek) · son hâli %9.4 (8568 istek) · son hâlde alarm: False
+  📏 [Z8] üretim akışı: geçici alarm veren pencere: 2 pencere  · son hâli alarm olmayan ama günlükte ALARM yazılan pencereler: 19:00 UTC, 19:10 UTC · kanit/uretim-akisi-akis.log
+  📏 [Z8] üretim akışı: geçici alarm yazımı: 11 yığın  · her ALARM satırı bir yığının yazımı (update kipi)
+  📏 [Z8] üretim akışı: geçici alarmın ilk yazımı · 5xx oranı: 26.5 %  · pencere 19:00 UTC, ilk ALARM satırı
+  📏 [Z8] üretim akışı: geçici alarmın ilk yazımı · istek: 412 istek  · pencere 19:00 UTC
+  📏 [Z8] üretim akışı: geçici alarm penceresinin son hâli · 5xx oranı: 7.889 %  · pencere 19:00 UTC, MongoDB alarm_5xx son yazım (yığın 92)
+  📏 [Z8] üretim akışı: geçici alarm penceresinin son hâli · istek: 13537 istek  · pencere 19:00 UTC

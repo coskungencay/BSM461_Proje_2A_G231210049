@@ -167,10 +167,14 @@ HESAP.update({
                                     if o("olay başına uyarı tazeliği en kötü (üretim akışı)") <= 30 else
                                     "olayların %" + bicimle(o("olay başına uyarı tazeliği 30 s'yi aşan olay oranı (üretim akışı)"), "2")
                                     + " kadarında tazelik 30 s'yi aştı"),
-    "uretim_alarm_cumle":  lambda: ("%.0f pencerenin hiçbiri alarm vermedi (15 dakikalık koşu günün patlama saatine denk gelmedi, "
-                                    "olağan trafikte yanlış alarm da çıkmadı)" % HESAP["uretim_a1_pencere"]()
-                                    if o("üretim akışında alarm veren pencere") == 0 else
-                                    "%.0f pencereden %.0f tanesi alarm verdi" % (HESAP["uretim_a1_pencere"](), o("üretim akışında alarm veren pencere"))),
+    # Şekil 8.2 son hâli gösterir; günlükteki geçici alarmlar (pencere dolmadan yazılan) deney/gecici_alarm_ozet.py'den
+    "uretim_alarm_cumle":  lambda: (("Son hâlinde %.0f pencerenin hiçbiri eşiğin üstünde değil" % HESAP["uretim_a1_pencere"]()
+                                     if o("üretim akışında alarm veren pencere") == 0 else
+                                     "Son hâlinde %.0f pencereden %.0f tanesi eşiğin üstünde"
+                                     % (HESAP["uretim_a1_pencere"](), o("üretim akışında alarm veren pencere")))
+                                    + (", ama %.0f pencere daha dolmadan geçici alarm verdi (aşağıda)"
+                                       % o("üretim akışı: geçici alarm veren pencere")
+                                       if o("üretim akışı: geçici alarm veren pencere") > 0 else "")),
     "uretim_tazelik_n":    lambda: float(olcum["olay başına uyarı tazeliği p50 (üretim akışı)"]["tekrar"]),
 })
 

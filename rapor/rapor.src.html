@@ -575,6 +575,16 @@ işin kendisi (durum deposu + Mongo/ES yazımı), {{hesap:a1_checkpoint_s|1}} s'
   <span class="bulgu">{{hesap:uretim_alarm_cumle|-}};
   {{hesap:uretim_enkotu_yargi|-}}. (b)'deki dağılım her pencerenin MongoDB'deki son yazımından.</span></figcaption>
 </figure>
+<p><b>Geçici alarm: pencere dolmadan verilen karar.</b> Şekil 8.2 her pencerenin son hâlini gösteriyor, akış işinin günlüğü
+ise her yığının yazdığını. Günlükte {{üretim akışı: geçici alarm yazımı|0}} alarm satırı var; hepsi
+{{üretim akışı: geçici alarm veren pencere|0}} pencereye ait, 22.00 ve 22.10'da açılanlar
+(<code>deney/gecici_alarm_ozet.py</code>). 22.00 penceresi ilk yığında {{üretim akışı: geçici alarmın ilk yazımı · istek|b}}
+istekte %{{üretim akışı: geçici alarmın ilk yazımı · 5xx oranı|1}} ile alarm verdi; pencere doldukça oran düştü, son hâli
+{{üretim akışı: geçici alarm penceresinin son hâli · istek|b}} istekte %{{üretim akışı: geçici alarm penceresinin son hâli · 5xx oranı|1}}.
+Sebep: update kipi pencerenin o ana kadarki oranını yazar ve "en az 200 istek" koşulu kit hızında 4 saniyede dolar; yeni
+açılan pencere ilk dakikasında yalnızca o dakikayı görür, tek dakikalık bir 5xx sıçraması eşiği aşar. Eşiği ise dolu
+pencerelerle seçtik (Şekil 8.1). Çare: alarmı yalnızca olay zamanında en az 4 dakikası dolmuş pencereye vermek; tek
+dakikalık sıçramalar istenirse ayrı, daha yüksek eşikli 1 dakikalık bir kural.</p>
 </section>
 
 <!-- ═════════════════════════ 9. SERVİS + ARAMA ═════════════════════════ -->
@@ -638,7 +648,8 @@ loglar Parquet'ten {{Parquet → ES geçmiş indeksleme süresi|0}} s'de geri do
   <figcaption><b>Şekil 9.1 — Kibana panosu <code>bsm461-log-pano</code>, üretim akışının 20 dakikası (21.56–22.16).</b>
   Beş panel: istek sayısı ve 5xx oranı, en çok 5xx üreten rotalar (<code>web-loglari-*</code>); A1 5xx oranı ve eşik,
   A2 en yavaş rotalar (p95), uyarı tazeliği (<code>log-metrik</code>, akış işinin ES'e yazdığı sonuçlar). Loglardaki
-  kısa 5xx sıçramaları 5 dakikalık A1 penceresinde yumuşuyor ve eşiğin altında kalıyor (bu koşuda alarm yok).
+  kısa 5xx sıçramaları dolu 5 dakikalık A1 penceresinde yumuşuyor ve eşiğin altında kalıyor; panel her pencerenin son
+  hâlini gösterir (pencere dolmadan verilen geçici alarmlar §8.6'da).
   Pano 10 s'de bir yenilenir — akış tetiğiyle aynı; veri iki yoldan gelir: ham loglar ES indeksleyiciden (Kafka tüketici
   grubu <code>es-indeksleyici</code>), pencere sonuçları akış işinin <code>foreachBatch</code>'inden.</figcaption>
 </figure>
@@ -899,7 +910,9 @@ gösteriyordu; aynı içerikli karşılaştırma eklendi (§5.1). (3) Watermark 
 saydığı anlaşıldı (§8.4). (4) IP takma adının tuzu kapsayıcılara geçmiyordu, işler geliştirme tuzuyla çalışmıştı;
 tuz <code>.env</code>'e taşındı, tuza bağlı bütün çıktılar silinip yeniden üretildi. (5) Atomik yazma deneyinin ilk iki
 denemesinde iş, yazmaya başlamadan öldürülüyordu (sonuç anlamsızdı); deney, S3'te yazmanın başladığını görmeden
-öldürmeyecek şekilde düzeltildi (§5.3).</p>
+öldürmeyecek şekilde düzeltildi (§5.3). (6) Üretim akışı için "hiçbir pencere alarm vermedi" yazmıştık, MongoDB'deki
+son hâle bakarak; canlı gösterimde alarmın gelip gittiğini görünce günlüğü saydık: iki pencere dolmadan geçici alarm
+vermişti (§8.6).</p>
 </section>
 
 <!-- ═════════════════════════ 13. KATKI ═════════════════════════ -->
