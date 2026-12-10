@@ -1,0 +1,74 @@
+[
+ {
+  "etiket": "gec03",
+  "sorgu": "wm2dk",
+  "watermark_dk": 2.0,
+  "girdi": 15040,
+  "sayilan": 11154,
+  "atilan": 790,
+  "atilan_orani_%": 5.253,
+  "teorik_%": 28.475,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -3846
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm10dk",
+  "watermark_dk": 10.0,
+  "girdi": 15040,
+  "sayilan": 12329,
+  "atilan": 562,
+  "atilan_orani_%": 3.737,
+  "teorik_%": 20.339,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -2671
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm20dk",
+  "watermark_dk": 20.0,
+  "girdi": 15040,
+  "sayilan": 13735,
+  "atilan": 275,
+  "atilan_orani_%": 1.828,
+  "teorik_%": 10.169,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -1265
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm28dk",
+  "watermark_dk": 28.0,
+  "girdi": 15040,
+  "sayilan": 14864,
+  "atilan": 44,
+  "atilan_orani_%": 0.293,
+  "teorik_%": 2.034,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -136
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm30dk",
+  "watermark_dk": 30.0,
+  "girdi": 15040,
+  "sayilan": 15032,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": 32
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm30dk_tekrarsiz",
+  "watermark_dk": 30.0,
+  "girdi": 15040,
+  "sayilan": 14992,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -8
+ }
+]

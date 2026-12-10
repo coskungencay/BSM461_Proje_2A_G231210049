@@ -25,3 +25,4 @@ sleep 60                                                     # birikmiş işin e
 docker compose exec -T spark pkill -INT -f "akis_is.py --etiket k2" || true
 wait $AKIS || true
 docker compose exec -T araclar python deney/tepe_yuk_ozet.py | tee "$L-ozet.txt"
+docker compose exec -T araclar python deney/yigin_suresi_ozet.py --ek _k2 | tee -a "$L-ozet.txt"

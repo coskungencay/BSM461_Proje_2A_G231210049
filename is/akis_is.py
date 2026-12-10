@@ -173,6 +173,8 @@ print(f"→ akış başladı: {', '.join(q.name for q in baslayanlar)} · waterm
 
 # ── 4. İlerleme kaydı: her yığının hızı, süresi, watermark'ın attığı satırlar → kanit/akis/ ──
 os.makedirs(os.path.dirname(ILERLEME), exist_ok=True)
+if a.sifirla and os.path.exists(ILERLEME):
+    os.remove(ILERLEME)                     # baştan başlayan koşu eski koşunun yığınlarını taşımasın
 gorulen, bas = set(), time.time()
 try:
     while any(q.isActive for q in baslayanlar):
@@ -188,10 +190,12 @@ try:
                          "girdi": p["numInputRows"], "girdi_hizi": round(p.get("inputRowsPerSecond") or 0, 1),
                          "islem_hizi": round(p.get("processedRowsPerSecond") or 0, 1),
                          "sure_ms": p["durationMs"].get("triggerExecution"),
+                         "sure_detay": p["durationMs"],          # addBatch, walCommit, commitOffsets, … (darboğaz analizi)
                          "watermark": p.get("eventTime", {}).get("watermark"),
                          "watermark_atilan": sum(o.get("numRowsDroppedByWatermark", 0) for o in ops),
                          "durum_satir": sum(o.get("numRowsTotal", 0) for o in ops),
                          "durum_bellek_b": sum(o.get("memoryUsedBytes", 0) for o in ops),
+                         "durum_sst_b": sum((o.get("customMetrics") or {}).get("rocksdbSstFileSize", 0) for o in ops),
                          "bitis_ofset": p["sources"][0].get("endOffset") if p.get("sources") else None}
                 with open(ILERLEME, "a", encoding="utf-8") as f:
                     f.write(json.dumps(kayit, ensure_ascii=False) + "\n")

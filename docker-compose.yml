@@ -58,7 +58,9 @@ services:
       - s3-veri:/data
       - ./araclar/s3.json:/etc/seaweedfs/s3.json:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:9333/cluster/status"]
+      # [proje] localhost → 127.0.0.1: kapsayıcıda localhost önce ::1'e (IPv6) çözülüyor, SeaweedFS yalnızca
+      # IPv4'te dinliyor → kitteki denetim hiç geçmiyor, s3'e bağlı her servis "unhealthy" bekliyordu.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -90,6 +92,7 @@ services:
     environment:
       PATH: "/kit/bin:/opt/spark/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"   # /kit/bin: sessiz spark-submit
       JAVA_TOOL_OPTIONS: "-XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0"   # Apple M4 Mac çökmesine karşı (README)
+      IP_TUZ: ${IP_TUZ:-}    # [proje] IP takma adı tuzu — .env'den (depoya girmez; calistir.sh kur üretir)
     volumes:
       - .:/kit
       - ./spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
@@ -108,6 +111,8 @@ services:
     container_name: bsm461-araclar
     command: ["sleep", "infinity"]
     working_dir: /kit
+    environment:
+      IP_TUZ: ${IP_TUZ:-}    # [proje] ES indeksleyici de aynı takma adı üretmeli
     volumes:
       - .:/kit
     depends_on:
@@ -124,6 +129,7 @@ services:
     environment:
       discovery.type: single-node
       xpack.security.enabled: "false"       # yalnızca yerel geliştirme için!
+      ingest.geoip.downloader.enabled: "false"   # [proje] arka planda GeoIP indirmesin (ölçümleri bozan yük; kullanılmıyor)
       # Apple M4 Mac çökmesine karşı (README) — ES, JAVA_TOOL_OPTIONS'ı yok sayar; iki ayrı değişken gerekir
       ES_JAVA_OPTS: "-Xms768m -Xmx768m -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0"
       CLI_JAVA_OPTS: "-XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0"

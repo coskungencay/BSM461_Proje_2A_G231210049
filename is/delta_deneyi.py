@@ -130,14 +130,26 @@ elif a.adim == "kontrol":
            kosul=f"hazırlıkta 3 M satır vardı · klasörde {n_dosya} dosya")
 
 elif a.adim == "vacuum":
-    # KVKK silmesinin gerçek olması için eski dosyaların silinmesi gerekir; bedeli zaman yolculuğunu kaybetmek.
+    # KVKK: DELETE tek başına yetmez — zaman yolculuğu eski dosyaları tutar. Gerçek silme için VACUUM gerekir;
+    # bedeli, saklama süresinden eski sürümlere zaman yolculuğunu kaybetmek. Ana tablonun geçmişi korunsun diye
+    # deney tablosunda (A_DELTA) gösterilir: sil → eski sürümde hâlâ var → VACUUM → eski sürüm okunamıyor.
     spark.conf.set("spark.databricks.delta.retentionDurationCheck.enabled", "false")
-    ilk = spark.sql(f"DESCRIBE HISTORY delta.`{A_DELTA}`").agg(F.min("version")).first()[0]
+    from delta.tables import DeltaTable
+    once = spark.sql(f"DESCRIBE HISTORY delta.`{A_DELTA}`").agg(F.max("version")).first()[0]
+    olay = spark.read.format("delta").load(A_DELTA)
+    kisi = olay.groupBy("ip_takma").count().filter("count between 50 and 500").orderBy("ip_takma").first()["ip_takma"]
+    DeltaTable.forPath(spark, A_DELTA).delete(F.col("ip_takma") == kisi)
+    eski = spark.read.format("delta").option("versionAsOf", once).load(A_DELTA).filter(F.col("ip_takma") == kisi).count()
+    yaz(f"DELETE ip_takma={kisi}: sürüm {once} (silmeden önce) hâlâ {eski} satır gösteriyor", "delta-atomik.txt")
+    kaydet("Z7", "VACUUM öncesi: silinen kişinin eski sürümdeki satırı", eski, "satır", kosul=f"deney tablosu, sürüm {once}")
+    t = time.time()
     spark.sql(f"VACUUM delta.`{A_DELTA}` RETAIN 0 HOURS")
+    kaydet("Z7", "VACUUM RETAIN 0 HOURS süresi", time.time() - t, "s")
     try:
-        n = spark.read.format("delta").option("versionAsOf", ilk).load(A_DELTA).count()
-        sonuc = f"eski sürüm {ilk} hâlâ okunuyor: {n}"
+        n = spark.read.format("delta").option("versionAsOf", once).load(A_DELTA).filter(F.col("ip_takma") == kisi).count()
+        sonuc, okunur = f"eski sürüm {once} hâlâ okunuyor: kişinin {n} satırı", 1
     except Exception as e:
-        sonuc = f"eski sürüm {ilk} artık okunamıyor ({type(e).__name__}) — dosyaları silindi"
+        sonuc, okunur = f"eski sürüm {once} artık okunamıyor ({type(e).__name__}) — dosyaları fiziksel olarak silindi", 0
     yaz(f"VACUUM RETAIN 0 HOURS sonrası: {sonuc}", "delta-atomik.txt")
+    kaydet("Z7", "VACUUM sonrası eski sürüm okunabiliyor mu", okunur, "1=evet 0=hayır")
 spark.stop()

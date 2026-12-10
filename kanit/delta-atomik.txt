@@ -1,0 +1,7 @@
+hazır: delta s3a://tablolar/_deney_atomik_delta → 2,991,337 satır, 14 parquet dosyası
+hazır: parquet s3a://islenmis/_deney_atomik_parquet → 2,991,337 satır, 14 parquet dosyası
+[delta] yarıda kesilen yazmadan sonra → okunabildi: 2,991,337 satır (yarım yazmadan gelen 'yeni' satır: 0) · klasörde 43 parquet dosyası · _temporary yok · _SUCCESS YOK
+[delta] geçmiş: [(0, 'WRITE')] — yarım yazma commit edilmedi
+[parquet] yarıda kesilen yazmadan sonra → OKUNAMADI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually. · klasörde 37 parquet dosyası · _temporary VAR · _SUCCESS YOK
+DELETE ip_takma=003519ac750a5ca9: sürüm 0 (silmeden önce) hâlâ 200 satır gösteriyor
+VACUUM RETAIN 0 HOURS sonrası: eski sürüm 0 artık okunamıyor (Py4JJavaError) — dosyaları fiziksel olarak silindi

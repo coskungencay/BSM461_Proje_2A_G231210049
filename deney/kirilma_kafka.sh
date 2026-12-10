@@ -28,12 +28,18 @@ gonderilen=$(grep -o 'toplam [0-9.]* olay' "$L-uretici.log" | tr -dc '0-9')
 sleep 60
 # akış işi Kafka kesintisinde ölmüş olabilir (local kipte görev yeniden denenmez) — gerekirse yeniden başlat
 if ! docker compose exec -T spark pgrep -f "akis_is.py --etiket k1" >/dev/null; then
+  OLDU=1
   echo "$(date +%T) → akış işi kesintide durmuştu; checkpoint'ten yeniden başlatılıyor" | tee -a "$L-zaman.log"
   docker compose exec -T spark spark-submit is/akis_is.py --etiket k1 --sorgular bronz,a1 --es-yok --sure 90 \
       > "$L-akis-2.log" 2>&1 || true
 else
+  OLDU=0
   docker compose exec -T spark pkill -INT -f "akis_is.py --etiket k1" || true
   wait || true
 fi
+docker compose exec -T araclar python -c "
+import sys; sys.path.insert(0, '/kit'); from hat.olcum import kaydet
+kaydet('Z11', 'Kafka ${KAPALI} s kapalı: akış işi kesintide durdu mu', ${OLDU}, '1=evet 0=hayır',
+       kosul='durduysa aynı checkpoint ile yeniden başlatıldı')" 
 docker compose exec -T spark spark-submit is/dogrula_akis.py --etiket k1 --gonderilen "$gonderilen" \
     --deney "Kafka ${KAPALI} s kapalı" | tee "$L-dogrulama.log"

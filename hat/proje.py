@@ -35,7 +35,8 @@ TETIK_SN = 10              # Z8: uyarı 30 sn içinde; tetik 10 sn + yığın s�
 ALARM_PENCERE = "5 minutes"
 ALARM_KAYMA = "1 minute"
 ALARM_EN_AZ_ISTEK = 200    # küçük örneklemde oran gürültülü: pencerede en az bu kadar istek yoksa alarm verilmez
-ESIK_5XX = 0.10            # A1 eşiği — toplu veriden ölçülerek belirlenir (analiz/esik.py); ölçüm sonrası güncellenir
+ESIK_5XX = 0.214           # A1 eşiği — 14 günlük toplu veriden ölçüldü (analiz/grafikler.py, kanit/olcumler.csv Z8):
+                          # olağan 5 dk pencerelerin en yükseği %17,11 × 1,25 = %21,4 · bu eşikle pencerelerin %0,83'ü alarm
 GELECEK_TOLERANS_SN = 60   # Z11: olay_zamani, Kafka'ya varış anından bu kadar ileride olamaz (saat kayması koruması)
 
 # KVKK (Z10): IP'nin son okteti atılır (/24); kişi başına analiz için tuzlu özet tutulur.
@@ -48,3 +49,8 @@ def ip_tuz():
         print("⚠️  IP_TUZ ortam değişkeni yok: geliştirme tuzu kullanılıyor (üretimde gizli bir değer verin).")
         return "bsm461-gelistirme-tuzu"
     return IP_TUZ
+
+
+def gizle(metin):
+    """Dosyaya yazılan planlardan / günlüklerden tuzu çıkarır: Spark explain() ifadedeki sabiti olduğu gibi basar."""
+    return metin.replace(IP_TUZ, "<IP_TUZ>") if IP_TUZ else metin

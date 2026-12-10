@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>BSM461_Proje_2A_G231210049</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- ═════════════════════════ 1. KAPAK ═════════════════════════ -->
+<section class="kapak">
+  <div class="ust">Sakarya Üniversitesi · Bilgisayar Mühendisliği · BSM 461 Büyük Veriye Giriş · 2026–2027 Güz</div>
+  <h1>Web Sunucu Log Analizi ve Pano</h1>
+  <div class="alt">Dönem Projesi Raporu · Şablon 1 · Grup G231210049</div>
+  <table>
+    <tr><th style="width:32%">Grup kodu</th><td><b>G231210049</b></td></tr>
+    <tr><th>Şube</th><td>2A</td></tr>
+    <tr><th>Grup üyeleri</th><td>İsmail Hakkı Uludağ · G231210049<br>Süleyman Gencay Coşkun · G231210073</td></tr>
+    <tr><th>Şablon</th><td>1 — Web sunucu log analizi ve pano (<code>uretici.py --sablon log</code>)</td></tr>
+    <tr><th>Dersin yürütücüsü</th><td>Dr. Öğr. Üyesi Sümeyye Kaynak</td></tr>
+    <tr><th>Kod deposu</th><td><code>https://github.com/coskungencay/BSM461_Proje_2A_G231210049</code></td></tr>
+    <tr><th>Teslim commit'i (<code>git rev-parse teslim</code>)</th><td><code>[[TESLIM_HASH]]</code></td></tr>
+    <tr><th>Teslim tarihi</th><td>11 Aralık 2026</td></tr>
+  </table>
+  <h3 style="margin-top:8mm">Senaryo kartı (<code>kanit/senaryo.txt</code>)</h3>
+  <table>
+    <tr><th style="width:32%">Sistem</th><td>bir e-ticaret sitesi</td></tr>
+    <tr><th>Ortalama hız</th><td>1.500 istek/s</td></tr>
+    <tr><th>Tepe yük</th><td>en yoğun saatte ortalamanın 8 katı (12.000 istek/s)</td></tr>
+    <tr><th>Uyarı süresi</th><td>akış sorusunun cevabı en geç 30 s içinde</td></tr>
+    <tr><th>Geç veri</th><td>olayların %15'i en fazla 30 dk geç gelir</td></tr>
+    <tr><th>Kayıp sınırı</th><td>geç kalıp sayıma girmeyen olay en fazla %1</td></tr>
+    <tr><th>Saklama</th><td>ham veri 30 gün</td></tr>
+    <tr><th>Servis sorgusu</th><td>p99 en fazla 50 ms</td></tr>
+  </table>
+  <p class="kucuk" style="margin-top:auto">Ortam: Apple M serisi dizüstü, 10 çekirdek, 16 GB RAM, Docker Desktop 27.5 (Docker'a 12,5 GB bellek).
+  Bütün ölçümler bu makinede alındı; her sayının ham kaydı <code>kanit/olcumler.csv</code>'dedir (zaman, ölçüm, değer, birim,
+  tekrar sayısı, kaynak betik, koşul). Rapordaki ölçüm sayıları bu dosyadan <code>rapor/olustur.py</code> ile otomatik
+  doldurulur: ölçümü olmayan sayı raporda yer alamaz.</p>
+</section>
+
+<!-- ═════════════════════════ 2. ÖZET ═════════════════════════ -->
+<section class="bolum">
+<h1>2. Özet</h1>
+<p>Bir e-ticaret sitesinin web sunucu loglarını uçtan uca işleyen bir hat kurduk. Olaylar Kafka'ya yazılır; Spark
+Structured Streaming hataları ve yavaş istekleri saniyeler içinde yakalayıp MongoDB'ye ve Elasticsearch'e yazar;
+aynı loglar aranabilir olsun diye ayrı bir tüketiciyle Elasticsearch'e indekslenir ve Kibana panosunda gösterilir.
+14 günlük geçmiş, S3 uyumlu nesne deposunda (SeaweedFS) ham JSON olarak durur; Spark toplu işi bunu temizler,
+IP'yi maskeler, boyut tablosuyla birleştirir ve Parquet ile Delta Lake tablolarına yazar.</p>
+
+<table>
+<caption>Tablo 2.1 — Projenin cevapladığı sorular</caption>
+<tr><th style="width:9%">Tür</th><th style="width:46%">Soru</th><th>Nasıl cevaplanıyor</th></tr>
+<tr><td>A1 akış</td><td>Son 5 dakikada 5xx hata oranı eşiği aştı mı?</td><td>5 dk pencere, 1 dk kayma; eşik %21,4 — 14 günlük veriden ölçülerek seçildi (§8)</td></tr>
+<tr><td>A2 akış</td><td>Son 5 dakikada hangi rota en yavaş?</td><td>Aynı pencerede rota başına p95 süre, sıralama</td></tr>
+<tr><td>T1 toplu</td><td>Günün saatine göre trafik nasıl değişiyor; hata patlamaları ne zaman?</td><td>Saat × gün toplulaştırması (Şekil 10.1)</td></tr>
+<tr><td>T2 toplu</td><td>En çok hata üreten rotalar ve kaynaklar hangileri; bot trafiği oranı ne?</td><td>Boyut tablosuyla join + rota/kurum toplulaştırması (Şekil 10.2, 10.3)</td></tr>
+</table>
+
+<h3>En önemli üç bulgu</h3>
+<ol>
+  <li><b>Hata patlaması her gün bir saate sıkışıyor.</b> Olağan saatlerde 5xx oranı %5,9
+  iken her gün tek bir saatte %15,9–%19,0'a çıkıyor (saati günden güne değişiyor).
+  5 dakikalık pencerelerde dağılım iki tepeli: olağan pencerelerin en yükseği %17,1,
+  patlama pencereleri bunun çok üstünde (Şekil 8.1). A1 eşiğini bu boşluğa koyduk; 14 günde pencerelerin yalnızca
+  %0,83'ü alarm veriyor.</li>
+  <li><b>Trafiğin %62,8'i 15 IP'den (veri merkezi) geliyor.</b> IP'yi bölüm anahtarı
+  yapmak Kafka'da en dolu bölümü ortalamanın 1,91 katına çıkarıyor;
+  toplu tarafta anahtara tarih eklemek ve tuzlama çarpıklığı ölçülebilir biçimde düşürüyor (§6).</li>
+  <li><b>Yavaşlık iki rotada:</b> <code>/api/arama</code> p95 604 ms ve <code>/urunler</code>
+  p95 403 ms; öteki rotaların p95 medyanı 134 ms.</li>
+</ol>
+<!--BEKLIYOR:OZET-KIRILMA-->
+</section>
+
+<!-- ═════════════════════════ 3. MİMARİ ═════════════════════════ -->
+<section class="yatay">
+<h1>3. Mimari (Z0)</h1>
+<figure>
+  <img src="mimari.svg" alt="Doldurulmuş omurga şeması">
+  <figcaption><b>Şekil 3.1 — Doldurulmuş omurga şeması.</b> Üst satır akış yolu (Kaynak → Toplama → Günlük/Kuyruk →
+  Akış işleme → Servis deposu → Sunum), orta satır arama yolu, alt satır 14 günlük toplu yol. Kırmızı numaralar
+  Tablo 3.1'in satırlarıdır. Bütün sürümler <code>docker-compose.yml</code>'deki imajlardır.</figcaption>
+</figure>
+</section>
+
+<section class="bolum">
+<table>
+<caption>Tablo 3.1 — Garanti tablosu: her ok için üç soru (kit / üretim)</caption>
+<tr><th style="width:15%">Ok</th><th style="width:25%">① Kaç kopya?</th><th style="width:27%">② Sıra garantisi?</th><th>③ Ağ bölünürse ne olur?</th></tr>
+<tr><td>1 Kaynak → Toplama</td><td>Kitte aynı süreç (bellek). Üretimde her sunucuda log ajanı + yerel dosya tamponu</td><td>Üretim sırası; tek iş parçacığı</td><td>Kitte yok. Üretimde ajan dosyadan kaldığı yerden devam eder (en az bir kez)</td></tr>
+<tr><td>2 Üretici → Kafka</td><td>Kit: RF 1 (tek düğüm). Üretim: RF 3, <code>min.insync.replicas=2</code></td><td>Aynı anahtar (ip) aynı bölüme: bir IP'nin olayları bölüm içinde sıralı; bölümler arası sıra yok. İdempotent üretici yeniden denemede sırayı ve tekilliği korur</td><td><code>acks=all</code>: lider + eşzamanlı kopyalar onaylamadan yazma kabul edilmez (C seçimi). Üretici tamponlar, 300 s yeniden dener; aşarsa olay kaybolur — §11 K1'de ölçüldü</td></tr>
+<tr><td>3 Kafka → Spark akış</td><td>Ofsetler checkpoint'te (S3, kitte tek kopya)</td><td>Bölüm başına ofset sırası; pencere olay zamanına göre, geç veri 30 dk watermark içinde</td><td>Mikro yığın bekler / iş durur; yeniden başlayınca checkpoint'teki ofsetten devam (§8.5'te denendi)</td></tr>
+<tr><td>4 Spark akış → MongoDB</td><td>Kit: tek <code>mongod</code>. Üretim: 3 üyeli replika kümesi, <code>w: majority</code></td><td>Gerekmiyor: belge kimliği pencere başlangıcı, <code>upsert</code> — son yazan kazanır</td><td><code>foreachBatch</code> hata verir, aynı yığın yeniden çalışır; upsert idempotent olduğu için iki kez yazmak sonucu değiştirmez</td></tr>
+<tr><td>5 Kafka → ES indeksleyici</td><td>Ayrı tüketici grubu <code>es-indeksleyici</code></td><td>Bölüm içinde sıralı; ES için önemsiz</td><td>Gecikme (lag) birikir, Spark etkilenmez. Kafka 72 sa saklar: daha uzun kesinti = kayıp</td></tr>
+<tr><td>6 İndeksleyici → ES</td><td>Kit: 1 düğüm, 0 replika. Üretim: 3 düğüm, 1 replika</td><td>Yok; <code>_id = sha1(mesaj)</code></td><td>Bulk hata → ofset işlenmez → yeniden okunur; aynı <code>_id</code> üzerine yazılır (en az bir kez + idempotent = etkin tam bir kez)</td></tr>
+<tr><td>7 Spark akış → Delta bronz</td><td>S3'te tek kopya (kit)</td><td>Kafka bölüm + ofset sütunlarıyla</td><td>Delta işlem günlüğü + checkpoint: yığın ya tamamen commit edilir ya hiç (tam bir kez, §8.4)</td></tr>
+<tr><td>8 Toplu üretici → S3 ham</td><td>Kit: SeaweedFS tek düğüm. Üretim: S3 (çok bölgeli dayanıklılık)</td><td>Dosya içinde zaman sırası</td><td>Yükleme hata verir, aynı anahtara yeniden yüklenir (üzerine yazma idempotent)</td></tr>
+<tr><td>9 S3 → Spark toplu</td><td>—</td><td>Yok (küme işlemi)</td><td>Görev hata verir, Spark görevi yeniden dener</td></tr>
+<tr><td>10 Spark toplu → Delta</td><td>S3'te tek kopya (kit)</td><td>—</td><td>Commit edilmeyen yazma görünmez; gün bazında <code>replaceWhere</code> ile yeniden işlemek idempotent (§5.3)</td></tr>
+<tr><td>11 Delta → MongoDB toplu</td><td>12 ile aynı Mongo</td><td>—</td><td>Upsert, <code>_id</code> = saat / rota</td></tr>
+<tr><td>12 MongoDB → servis</td><td>Okuma</td><td>—</td><td>Kit: Mongo yoksa sorgu hata verir. Üretim: replika kümesinde yeni birincil seçilene kadar yazma durur (C)</td></tr>
+<tr><td>13 ES → Kibana</td><td>Okuma</td><td>—</td><td>Pano boş kalır; veri kaybı yok</td></tr>
+</table>
+
+<table>
+<caption>Tablo 3.2 — Kitin tek bilgisayar sadeleştirmeleri ve üretimde olması gereken</caption>
+<tr><th style="width:28%">Kitte</th><th style="width:36%">Neden sorun</th><th>Üretimde</th></tr>
+<tr><td>Tek Kafka düğümü, RF 1</td><td>Düğüm ölürse yazma da okuma da durur; disk kaybı = veri kaybı</td><td>3 düğüm (KRaft denetleyici kümesi), RF 3, <code>min.insync.replicas=2</code>, <code>acks=all</code></td></tr>
+<tr><td>Spark <code>local[*]</code>, sürücü ve yürütücü aynı JVM</td><td>Sürücü ölünce bütün iş ölür; bellek tek yığında</td><td>Kubernetes/YARN üstünde küme; checkpoint S3'te; akış işi için yeniden başlatma politikası</td></tr>
+<tr><td>SeaweedFS tek düğüm, çoğaltma yok</td><td>Disk kaybı = göl kaybı</td><td>Amazon S3 ya da çok düğümlü nesne deposu, sürümleme açık</td></tr>
+<tr><td>Elasticsearch tek düğüm, 0 replika</td><td>Düğüm kaybında arama ve pano yok</td><td>3 ana uygun düğüm, 1 replika, günlük indekslerde ILM (30 gün)</td></tr>
+<tr><td>MongoDB tek düğüm</td><td>Birincil ölünce servis sorgusu yok</td><td>3 üyeli replika kümesi, <code>w: majority</code></td></tr>
+<tr><td>Güvenlik kapalı (Kafka PLAINTEXT, ES/Mongo kimliksiz, S3 sabit anahtar)</td><td>Ağdaki herkes logları okur, yazar</td><td>TLS, SASL/SCRAM, rol tabanlı erişim; anahtarlar gizli yöneticisinde</td></tr>
+<tr><td>Üretici tek Python süreci</td><td>Gerçek sistemde yüzlerce sunucu</td><td>Her sunucuda log ajanı (dosya tamponlu), Kafka'ya toplu gönderim</td></tr>
+</table>
+
+<h3>Tutarlılık seçimi</h3>
+<p>Sayımın doğruluğu bu sistemin işi: kaybolan bir 5xx, kaçırılan bir alarm demek. Bu yüzden <b>alım ve servis çekirdeği
+CP</b>: Kafka <code>acks=all</code> + <code>min.insync.replicas=2</code> ile bölünmede yazmayı reddeder (üretici tamponlar),
+MongoDB <code>w: majority</code> ile azınlık tarafta yazmaz. Bölünme yokken de gecikme yerine tutarlılığı seçeriz (EC):
+her yazma kopyaların onayını bekler. PACELC sınıfı <b>PC/EC</b>. Arama kenarı (Elasticsearch) bilinçli olarak
+<b>PA/EL</b>: 5 s'lik yenileme aralığıyla yakın-gerçek-zamanlı okur, kopyaya ulaşamayan birincil yazmayı yine kabul eder;
+arama sonucunun birkaç saniye eski olması kabul edilebilir, alarmın yanlış olması kabul edilemez.</p>
+</section>
+
+<!-- ═════════════════════════ 4. ÖLÇEK ═════════════════════════ -->
+<section class="bolum">
+<h1>4. Ölçek ve eşik kararı (Z1)</h1>
+<p>Olay başına bayt ölçüldü: üreticinin 3 milyon satırlık ham JSON çıktısında ortalama
+<b>180,1 bayt/olay</b> (<code>is/olcum_bicim.py</code>). Hız ve saklama
+senaryo kartından gelir. Zarf arkası hesap (formüller <code>rapor/olustur.py</code> → <code>HESAP</code>):</p>
+<table>
+<caption>Tablo 4.1 — Hacim hesabı (kart × ölçülen olay boyutu)</caption>
+<tr><th>Büyüklük</th><th>Hesap</th><th class="s">Sonuç</th></tr>
+<tr><td>Günlük olay</td><td>1.500 olay/s × 86.400 s</td><td class="s">129.600.000 olay/gün</td></tr>
+<tr><td>Ortalama giriş hızı</td><td>1.500 × 180,1 B</td><td class="s">0,27 MB/s</td></tr>
+<tr><td>Tepe giriş hızı (×8)</td><td>12.000 olay/s × 180,1 B</td><td class="s">2,16 MB/s</td></tr>
+<tr><td>Günlük ham veri</td><td>1.500 × 180,1 B × 86.400</td><td class="s">23,3 GB/gün</td></tr>
+<tr><td><b>Saklanan ham veri (30 gün)</b></td><td>× 30 gün</td><td class="s"><b>700 GB</b></td></tr>
+<tr><td>Aynı veri Parquet (zstd)</td><td>÷ 14,0 (ölçülen sıkıştırma, §5.1)</td><td class="s">50 GB</td></tr>
+<tr><td>Elasticsearch, 30 gün</td><td>ölçülen 162 B/belge × 1.500 × 86.400 × 30</td><td class="s">0,63 TB</td></tr>
+<tr><td>10× ham (30 gün)</td><td>15.000 olay/s</td><td class="s">7,0 TB</td></tr>
+<tr><td>100× ham (30 gün)</td><td>150.000 olay/s</td><td class="s">70 TB</td></tr>
+</table>
+
+<p><b>Ortalamaya mı tepeye mi?</b> Alım katmanını (Kafka, akış işi) <b>tepeye</b> göre planlıyoruz: 30 saniyelik uyarı
+sınırı tam da yoğun saatte, hata patlamasının en pahalı olduğu anda geçerli; tepe saatinde birikme olursa uyarı geç
+kalır. Depolamayı (S3, ES diski) <b>ortalamaya</b> göre planlıyoruz: 30 günlük toplam hacmi ortalama belirler, tepe
+yalnızca birkaç saat sürer ve Kafka'nın 72 saatlik tamponu bunu yumuşatır.</p>
+
+<p><b>Tek makine mi, dağıtık mı?</b> Ham veri 30 günde ~700 GB: tek bir sunucunun diskine sığar;
+Parquet hâlinde ~50 GB ile tek makinede Spark'la rahatça taranır. Yani <i>depolama</i> tek
+makine eşiğinin altında. Kararı belirleyen iki şey başka: (1) <b>kullanılabilirlik</b> — tek Kafka düğümü öldüğünde
+uyarı hattı tümüyle durur (§11 K1), ve (2) <b>ilk tıkanan bileşen Elasticsearch</b>: bu dizüstünde tek ES düğümü toplu
+geri doldurmada 24.569 belge/s indeksledi (4 iş parçacığı, 5.000'lik bulk); kartın tepesi
+12.000 olay/s, yani tek düğümün ölçülen kapasitesinin %49'u — arama ve pano
+sorguları da aynı düğümde koşarken pay kalmıyor. 30 günlük indeks ~0,63 TB (ölçülen belge boyutuyla),
+tek düğümün yığın ve disk sınırlarını zorlar. Kararımız: <b>dağıtık</b> — Kafka 3 düğüm, ES 3 düğüm (sıcak),
+Spark küme; S3 zaten dağıtık.</p>
+
+<table>
+<caption>Tablo 4.2 — Verinin 10 ve 100 katında mimari</caption>
+<tr><th style="width:13%">Ölçek</th><th>Ne değişir</th></tr>
+<tr><td>1× (kart)</td><td>Kafka 3 düğüm, 6 bölüm; Spark akış 1 sürücü + 2–3 yürütücü; ES 3 düğüm, günlük indeks, 30 gün ILM; Mongo replika kümesi</td></tr>
+<tr><td>10×</td><td>Tepe 5 × (ölçülen tek düğüm ES hızı) — ES sıcak katmanı ~6–10 düğüm, ham loglar ES'te 7 gün sıcak sonra S3'e (ES yalnızca son günleri tutar, geçmiş Parquet/Delta'dan sorgulanır); Kafka bölüm sayısı tüketici paralelliğine göre 24–48; ham saklama 7,0 TB → S3</td></tr>
+<tr><td>100×</td><td>Tepe ölçülen tek düğüm ES kapasitesinin 49 katı: bütün logları indekslemek artık anlamsız pahalılıkta — örnekleme (ör. 2xx'lerin %1'i, bütün 4xx/5xx) ya da log yerine metrik; ham 70 TB → yalnızca S3 + Delta, sorgu motoru (Spark/Trino); Kafka çok kümeli, bölümleme anahtarına tuz (§6)</td></tr>
+</table>
+<p class="kucuk">ES düğüm sayıları kaba tahmindir: tek düğüm hızı bu dizüstünde ölçüldü, sunucu sınıfı bir düğüm daha hızlıdır; çarpanlar ölçülen değere göre verildi.</p>
+</section>
+
+<!-- ═════════════════════════ 5. DEPOLAMA ═════════════════════════ -->
+<section class="bolum">
+<h1>5. Depolama: dosya biçimi, nesne deposu, tablo biçimi (Z2, Z4, Z7)</h1>
+<h2>5.1 Ham JSON → Parquet (Z2)</h2>
+<p>Ham loglar üreticiden satır satır JSON gelir ve öyle saklanır (30 gün, yeniden işleme kaynağı). İşlenmiş katman
+Parquet'tir. Aynı 14 günü iki biçimde ölçtük (<code>is/olcum_bicim.py</code>; sorgular ısınmadan sonra 5 tekrar, medyan;
+ölçüm sırasında ES ve Kibana kapalı):</p>
+<table>
+<caption>Tablo 5.1 — Aynı veri, iki biçim: boyut ve aynı sorgu ("5xx'leri yola göre say", 2,99 M olay)</caption>
+<tr><th>Ölçü</th><th class="s">Ham JSON</th><th class="s">Parquet (zstd)</th><th class="s">Oran</th></tr>
+<tr><td>Diskte boyut, aynı alanlar</td><td class="s">540,4 MB</td><td class="s">38,6 MB</td><td class="s"><b>14,0 kat</b></td></tr>
+<tr><td>Diskte boyut, temizlenmiş + zenginleştirilmiş tablo</td><td class="s">—</td><td class="s">48,5 MB</td><td class="s">11,1 kat</td></tr>
+<tr><td>Sorgunun okuduğu bayt (Spark <code>inputBytes</code>)</td><td class="s">540,4 MB</td><td class="s">4,17 MB</td><td class="s">130 kat</td></tr>
+<tr><td>Sorgu süresi (duvar saati, medyan)</td><td class="s">1,39 s</td><td class="s">0,50 s</td><td class="s">2,8 kat</td></tr>
+<tr><td>Sorgu yürütücü CPU süresi (medyan)</td><td class="s">4,15 s</td><td class="s">0,52 s</td><td class="s">8,0 kat</td></tr>
+</table>
+<p><b>Neden bu kadar fark?</b> JSON'da her satırın her alanı (anahtar adlarıyla birlikte) metin olarak okunup ayrıştırılır:
+sorgu iki alana bakıyor ama 540 MB'ın tamamı okunuyor. Parquet sütun düzeninde, yalnızca <code>durum</code> ve
+<code>yol</code> sütunlarının sayfalarını okur (projection pushdown) ve sütun içinde benzer değerler yan yana olduğu için
+sözlük + RLE kodlaması ve zstd çok iyi sıkıştırır. Okunan bayttaki 130 katlık fark
+duvar saatine 2,8 kat olarak yansıyor; aradaki boşluk sabit bedeller (iş planlama, 14 dosyanın
+altbilgisini okuma), bu veri boyutunda sorgunun kendisi bir saniyenin altında. Temizlenmiş tablonun daha büyük olması
+eklenen sütunlardan: <code>ip_takma</code> (16 onaltılık karakter, 2.000 farklı değer), <code>tarih</code>, <code>saat_tr</code>,
+<code>rota</code>, <code>bot</code>, <code>kusur</code>. <b>Pushdown kanıtı</b> §7.2'deki <code>explain()</code> çıktısında:
+<code>PushedFilters: [IsNotNull(durum), GreaterThanOrEqual(durum,500)]</code> ve <code>ReadSchema</code> 16 sütundan 3'ü.</p>
+
+<table>
+<caption>Tablo 5.2 — Sıkıştırma kodeki (aynı temiz tablo, 14 dosya; yazma ve okuma 5'er tekrar, medyan)</caption>
+<tr><th>Kodek</th><th class="s">Boyut</th><th class="s">Yazma süresi</th><th class="s">Yazma CPU</th><th class="s">Okuma + toplama</th><th class="s">Okuma CPU</th></tr>
+<tr><td>snappy (Spark varsayılanı)</td><td class="s">58,5 MB</td><td class="s">7,2 s</td><td class="s">15,2 s</td><td class="s">0,60 s</td><td class="s">1,09 s</td></tr>
+<tr><td><b>zstd (seçimimiz)</b></td><td class="s"><b>48,5 MB</b></td><td class="s">7,6 s</td><td class="s">17,0 s</td><td class="s">0,51 s</td><td class="s">1,07 s</td></tr>
+<tr><td>gzip</td><td class="s">48,9 MB</td><td class="s">6,1 s</td><td class="s">15,9 s</td><td class="s">0,48 s</td><td class="s">1,33 s</td></tr>
+</table>
+<p><b>Karar: zstd.</b> Snappy'den %17 küçük, gzip kadar küçük; okumada açma bedeli (CPU)
+snappy'ninkiyle aynı, gzip'inkinden %25 az. Log tablosu bir kez yazılır, 30 gün boyunca
+defalarca okunur: belirleyici olan boyut (S3 maliyeti, taranan bayt) ve okuma bedelidir; yazma CPU'su üç kodekte de
+15–17 s aralığında, tekrarlar arası oynamanın
+içinde. Kartın ölçeğinde fark: temiz tablonun 30 günü snappy ile ~76 GB, zstd ile
+~63 GB. Duvar saati okuma süreleri bir saniyenin altında ve oynak; kodekler arasında
+okuma <i>süresi</i> farkı iddia etmiyoruz (tek tek değerler <code>olcumler.csv</code>'de).</p>
+
+<h2>5.2 Nesne deposu ve dosya düzeni (Z4)</h2>
+<pre>s3://ham/log/tarih=2026-11-26/parca-….jsonl     ← ham bölge: üreticinin yazdığı, değişmez, 30 gün (yaşam döngüsü: önek silme)
+s3://ham/boyut/log/ip_bilgisi.csv              ← boyut tablosu
+s3://islenmis/log/tarih=…/part-…zstd.parquet   ← gümüş: temiz, maskeli, gün başına 1 dosya
+s3://islenmis/_checkpoint/akis_*/              ← akış işlerinin ofset + durum checkpoint'leri
+s3://tablolar/log_olay/_delta_log/ + tarih=…/  ← Delta gümüş (zaman yolculuğu, KVKK silme)
+s3://tablolar/log_saatlik | log_rota | log_kaynak | log_5dk_oran | log_karantina   ← altın + karantina (Delta)</pre>
+<p><b>Neden böyle?</b> (1) Üç kova üç bölge: ham veriye yalnızca toplu iş erişir (KVKK: tam IP yalnızca burada);
+saklama süreleri ayrı uygulanır. (2) <code>tarih=YYYY-MM-DD</code> Hive tarzı bölümleme: sorgular günle süzülür
+(§7.2'de 13 gün klasöründen 7'si okundu), bir gün yeniden işlenince yalnızca o önek değişir (<code>replaceWhere</code>),
+30 günlük saklama bir önekin silinmesidir. Saat düzeyinde bölümlemedik: gün başına 24 klasör × bir saatlik küçük
+dosya, aşağıda ölçülen küçük dosya sorununu 24 kat büyütür.</p>
+<table>
+<caption>Tablo 5.3 — Küçük dosya sorunu: aynı 14 gün, yazmadan önce yeniden dağıtmak</caption>
+<tr><th>Yazma</th><th class="s">Dosya sayısı</th><th class="s">Ortalama dosya</th><th class="s">Özyinelemeli LIST (10 tekrar ort.)</th></tr>
+<tr><td><code>partitionBy("tarih")</code> tek başına</td><td class="s">112</td><td class="s">0,59 MB</td><td class="s">69,1 ms</td></tr>
+<tr><td><b><code>repartition("tarih")</code> + <code>partitionBy("tarih")</code></b></td><td class="s"><b>14</b></td><td class="s"><b>3,47 MB</b></td><td class="s">2,9 ms</td></tr>
+</table>
+<p>Neden 112 dosya: tekrar ayıklama shuffle'ından sonra veri 8 bölümde ve her
+bölümde her günün satırı var; her görev her güne bir dosya yazar (8 × 14). <code>repartition("tarih")</code> bir günün
+bütün satırlarını tek göreve topladığı için gün başına tek dosya kalır — bunun bedeli bir shuffle daha (§7.1). Nesne
+deposunda her dosya ayrı bir istektir (4 ayrı koşuda listeleme 112
+dosyada 37–75 ms, 14 dosyada
+3–16 ms sürdü; mutlak değerler oynak, sıralama her koşuda aynı): listeleme 1.000 anahtarlık sayfalarla yapılır, her Parquet dosyası için altbilgi
+okumak bir HEAD + GET demektir; HDFS'te bu işler NameNode'un belleğinden gelir. Kartın ölçeğinde gün başına
+~2,1 GB Parquet oluşur; o zaman tek dosya değil, <code>maxRecordsPerFile</code> ile 128–256 MB'lık
+dosyalar hedeflenir (gün başına 8–16 dosya), akıştan gelen küçük dosyalar Delta <code>OPTIMIZE</code> ile birleştirilir.</p>
+<p><b>Atomik yeniden adlandırma yok.</b> Spark'ın varsayılan dosya commit'i görev çıktılarını <code>_temporary/</code>
+altına yazar, iş bitince hedef klasöre <i>yeniden adlandırır</i>. HDFS'te bu bir meta veri işlemidir; S3'te yeniden
+adlandırma yoktur — her dosya kopyalanıp silinir, dosya dosya ve atomik olmadan. Üstelik <code>mode("overwrite")</code>
+önce hedefteki eski veriyi siler. Yani yarıda kalan bir iş eski veriyi silmiş, yenisinin bir kısmını yazmış olabilir
+ve okuyucu bunu fark etmez. Bunu denedik (§5.3).</p>
+
+<h2>5.3 Tablo biçimi: Delta Lake (Z7)</h2>
+<p>Toplu çıktının gümüş ve altın katmanı Delta tablosudur (<code>s3://tablolar/</code>). Delta, Parquet dosyalarının
+yanına bir işlem günlüğü (<code>_delta_log/00…N.json</code>) koyar: tablonun bir sürümü = günlükte o sürüme kadar
+eklenmiş ve çıkarılmış dosyalar. Bir yazma, işini bitirip günlüğe tek bir JSON nesnesi koyduğunda görünür olur; o tek
+nesnenin yazılması atomiktir. Okuyucu günlükte olmayan dosyayı okumaz. (Kitte tablonun tek yazıcısı var; aynı
+tabloya birden çok küme yazacaksa S3'ün "yoksa yaz" garantisi için Delta'nın DynamoDB günlük deposu gerekir.)</p>
+<p><b>Deney — atomik yazma</b> (<code>deney/atomik_yazma.sh</code>). Aynı 2,99 M satırlık tablonun iki kopyası: biri Delta,
+biri düz Parquet. İkisine de 9 M satırlık, 48 görevlik bir üzerine yazma başlattık; yazmanın S3'te gerçekten başladığını
+(yeni parça dosyaları) gördükten 3 s sonra Spark sürecini <code>SIGKILL</code> ile öldürdük — bir çökmenin en serti,
+temizlik fırsatı yok.</p>
+<table>
+<caption>Tablo 5.4 — Yarıda öldürülen üzerine yazmadan sonra (<code>kanit/delta-atomik.txt</code>)</caption>
+<tr><th style="width:20%"></th><th style="width:40%">Delta</th><th>Düz Parquet</th></tr>
+<tr><td>Klasörde</td><td>43 parquet dosyası: eski 14 + commit edilmemiş 29</td><td>Eski dosyaların hepsi silinmiş; 37 yarım görev çıktısı <code>_temporary/</code> altında, <code>_SUCCESS</code> yok</td></tr>
+<tr><td>Okuyunca</td><td><b>2.991.337 satır</b> — eski sürüm, aynen; yeni satır 0</td><td><b>Okunamadı</b>: <code>UNABLE_TO_INFER_SCHEMA</code> — Spark <code>_temporary</code>'yi gizli sayar, klasör boş görünür</td></tr>
+<tr><td>Geçmiş</td><td>Yalnızca sürüm 0 (yarım yazma günlüğe hiç girmedi)</td><td>Geçmiş yok — 2,99 M satır kayboldu</td></tr>
+</table>
+<p><b>Tablo biçimi olmasaydı hangi hatayı yaşardık?</b> Tam olarak sağ sütundaki: gecelik iş bir günü yeniden işlerken
+çökse (bellek, düğüm kaybı, bizim yaşadığımız disk dolması, §11) o günün verisi yok olurdu ve sabah panoyu besleyen
+sorgu ya hata verir ya da — şema elle verilmişse — <i>sessizce sıfır satır</i> döndürürdü. Yazma sürerken okuyan bir
+sorgu da eski ve yeni dosyaların karışımını görürdü. Delta'da ikisi de olmaz; artık kalan 29
+yetim dosya yalnızca yer kaplar ve <code>VACUUM</code> ile temizlenir. Toplu işin gün gün <code>replaceWhere</code> ile
+yeniden yazması bu yüzden güvenli: yeniden çalıştırmak idempotenttir, yarım kalmak zararsızdır.</p>
+
+<p><b>Zaman yolculuğu</b> (<code>kanit/delta-gecmis.txt</code>). <code>log_olay</code> tablosunun üç sürümü:
+sürüm 0 ilk 13 gün (2.777.629 satır), sürüm 1 yeni günün
+<code>replaceWhere</code> ile eklenmesi (2.991.337), sürüm 2 bir KVKK silme
+talebi (2.991.137). Üçü de <code>versionAsOf</code> ile okunabiliyor:
+yanlış bir yeniden işlemeyi geri almak ya da "dünkü rapor hangi veriyle üretildi?" sorusu için.</p>
+<p><b>Zaman yolculuğunun KVKK'yla çatışması.</b> Silme hakkı için bir kişinin (<code>ip_takma</code>) bütün satırlarını
+<code>DELETE</code> ile sildik: 200 satır, 22,0 s.
+Güncel sürümde 0 satır — ama önceki sürüm hâlâ
+200 satırı gösteriyor: Delta silmede dosyaları yeniden yazar,
+eskileri zaman yolculuğu için tutar. Silme ancak <code>VACUUM</code> eski dosyaları fiziksel olarak sildiğinde gerçek
+olur. Ana tablonun geçmişini korumak için bunu deney tablosunda gösterdik:</p>
+<table>
+<caption>Tablo 5.5 — DELETE yetmez, VACUUM gerekir (deney tablosu, <code>is/delta_deneyi.py --adim vacuum</code>)</caption>
+<tr><th style="width:44%">Adım</th><th>Sonuç</th></tr>
+<tr><td>1. Bir kişinin satırlarını <code>DELETE</code></td><td>Güncel sürümde 0 satır</td></tr>
+<tr><td>2. Silmeden önceki sürümü <code>versionAsOf</code> ile oku</td><td><b>200 satır hâlâ okunuyor</b></td></tr>
+<tr><td>3. <code>VACUUM … RETAIN 0 HOURS</code></td><td>12,4 s; güncel sürümde olmayan bütün dosyalar silindi (yarım yazmanın yetim dosyaları da)</td></tr>
+<tr><td>4. Aynı eski sürümü yeniden oku</td><td><b>Okunamıyor</b>: <code>FileNotFoundException</code> — kişinin verisi diskte yok</td></tr>
+</table>
+<p>Bedeli: VACUUM'un saklama süresinden eski sürümlere zaman yolculuğu biter. Üretim kararımız: varsayılan 7 günlük
+saklama, haftalık VACUUM — silme talebi en geç 7 gün içinde fiziksel olarak uygulanır (KVKK'da makul süre), yanlış bir
+yeniden işleme 7 gün içinde geri alınabilir. Silmenin kendisi de pahalı: kişinin satırı her günde olduğu için
+200 satırlık silme 14 dosyanın hepsini yeniden yazdı (<code>kanit/delta-gecmis.txt</code>: 14 dosya çıkarıldı, 14 eklendi);
+Delta 3'ün silme vektörleri (deletion vectors) bu yeniden yazmayı satır işaretine indirir.</p>
+</section>
+
+<!-- ═════════════════════════ 6. BÖLÜMLEME ═════════════════════════ -->
+<section class="bolum">
+<h1>6. Bölümleme, çoğaltma, tutarlılık (Z3)</h1>
+<h2>6.1 Sıcak nokta: aday anahtarlar ölçüldü</h2>
+<p>Şablonun uyarısı verimizde açıkça var: en yoğun 15 IP trafiğin <b>%62,8</b>'ini,
+tek başına en yoğun IP <b>%23,9</b>'unu üretiyor. Her aday anahtarı aynı 8 bölüme
+hash'leyip en dolu bölümü ortalamaya böldük (<code>is/olcum_bolum.py</code>, 2,99 M olay):</p>
+<table>
+<caption>Tablo 6.1 — Aday bölüm anahtarları: 8 bölümde en dolu ÷ ortalama (1,00 = kusursuz denge)</caption>
+<tr><th>Anahtar</th><th class="s">Farklı değer</th><th class="s">En büyük değerin payı</th><th class="s">En dolu ÷ ortalama</th><th>Yorum</th></tr>
+<tr><td><code>ip</code> (özet)</td><td class="s">2.001</td><td class="s">%23,9</td><td class="s"><b>3,08</b></td><td>Tek IP bir bölümü doldurur</td></tr>
+<tr><td><code>rota</code></td><td class="s">13</td><td class="s">%38,4</td><td class="s">3,08</td><td>Az değer + <code>/urun/:id</code> baskın</td></tr>
+<tr><td><code>durum</code></td><td class="s">6</td><td class="s">%80,0</td><td class="s">6,78</td><td>En kötüsü: 200 baskın</td></tr>
+<tr><td><code>tarih</code></td><td class="s">14</td><td class="s">%7,1</td><td class="s">1,71</td><td>Dengeli ama 14 değer 8 bölüme eşit dağılamaz</td></tr>
+<tr><td><code>yol</code></td><td class="s">1.011</td><td class="s">%5,2</td><td class="s">1,66</td><td>Dengeli ama anlamsız (soru rota üzerinden)</td></tr>
+<tr><td><code>ip + tarih</code></td><td class="s">27.957</td><td class="s">%1,7</td><td class="s"><b>1,40</b></td><td>Sıcak IP 14 güne bölünür</td></tr>
+<tr><td><code>ip + tuz(0–7)</code></td><td class="s">16.007</td><td class="s">%3,0</td><td class="s"><b>1,38</b></td><td>Sıcak IP 8'e bölünür; okurken 8 parçayı birleştirmek gerekir</td></tr>
+</table>
+
+<h2>6.2 Sıcak noktayı çözmek: önce / sonra</h2>
+<p>IP başına bir pencere işi (her IP'nin ardışık istekleri arasındaki süre — bot tespitinin temeli) IP'ye göre
+shuffle edilince, en yoğun IP'nin bütün olayları tek göreve düşer. Anahtara tarihi ekledik: işin anlamı bozulmaz
+(ardışık aralık gün sınırında yalnızca bir satırı etkiler), sıcak IP 14 göreve dağılır.</p>
+<table>
+<caption>Tablo 6.2 — Anahtar değişikliği: aynı iş, 8 shuffle bölümü, AQE birleştirme kapalı, 5 tekrar (medyan)</caption>
+<tr><th></th><th class="s">Görev başına satır: en çok ÷ ortalama</th><th class="s">Süre (medyan)</th></tr>
+<tr><td>Önce: <code>partitionBy(ip)</code></td><td class="s">3,08 kat</td><td class="s">2,40 s</td></tr>
+<tr><td>Sonra: <code>partitionBy(ip, tarih)</code></td><td class="s">1,29 kat</td><td class="s">2,05 s</td></tr>
+</table>
+<p>Çarpıklık 3,1 kattan
+1,3 kata indi. Süre farkı bu veri boyutunda küçük
+ve tekrarlar arası oynamayla karışıyor (tek tek süreler <code>olcumler.csv</code>'de) — 3 milyon satırda en yavaş görev
+de iki saniyede bitiyor. Çarpıklık oranı ise veriden bağımsız bir yapı ölçüsüdür: 100 katında en dolu görev yine
+ortalamanın 3 katı iş taşır ve işin süresini o görev belirler.</p>
+
+<h2>6.3 Kafka konusunun anahtarı</h2>
+<p>Konu 6 bölümlü, anahtar <code>ip</code> (kit üreticisinin seçimi). Ölçtük: 6.000 olayda en dolu bölüm ortalamanın
+<b>1,91</b> katı. Kararımız: <b>şimdilik IP anahtarını koruyoruz</b>.
+Gerekçe: (1) IP anahtarı bir istemcinin olaylarını bölüm içinde sıralı tutar — bot tespiti ve IP başına hız sınırı
+için gerekli; (2) bu çarpıklıkla en dolu bölüm kartın ortalamasında ~478 olay/s (1.500 ÷ 6 × çarpıklık) taşır — tek bölümün kapasitesinin çok altında; (3) akış işinin pencereleri olay zamanına göre toplar, bölüm sırasına
+bağlı değildir. Çarpıklığın bedeli tüketici tarafında: Spark'ta en dolu bölümü okuyan görev ~2 kat iş yapar.
+100× ölçekte (§4) anahtar <code>ip + tuz(0–7)</code> olur; IP başına sıra o zaman 8 alt akışta korunur.</p>
+
+<h2>6.4 Çoğaltma ve idempotentlik</h2>
+<p>Her bileşenin kopya sayısı Tablo 3.1–3.2'de: kitte her şey tek kopya; üretimde Kafka RF 3 (<code>min.insync.replicas=2</code>
+ile bir düğüm kaybında yazma sürer, iki düğüm kaybında durur — C seçimi), ES 1 replika, MongoDB 3 üyeli replika kümesi,
+S3 kendi içinde çoğaltır. Tutarlılık seçimi §3'te: çekirdek PC/EC, arama PA/EL.</p>
+<p><b>Bir olay iki kez gelirse?</b> Üretici bilerek birebir tekrar gönderiyor. Ölçtük: tekrarları ayıklamasaydık
+14 günlük 5xx sayısı 193.357 yerine 192.941
+olurdu (+%0,22). Küçük ama sistematik: tekrar oranı yükseldikçe alarm eşiğine yanlış
+yaklaşır. Önlemler: toplu işte ham satır üzerinden <code>dropDuplicates</code>; akışta
+<code>dropDuplicatesWithinWatermark</code> (satır özeti, 30 dk); servis ve aramada anahtarlı yazma (Mongo
+<code>_id</code> = pencere, ES <code>_id</code> = mesaj özeti) — aynı sonucu iki kez yazmak zararsız.</p>
+</section>
+
+
+<!-- ═════════════════════════ 7. TOPLU HAT ═════════════════════════ -->
+<section class="bolum">
+<h1>7. Toplu hat (Z5)</h1>
+<h2>7.1 İş: ham → temizleme → join → toplulaştırma → yazma</h2>
+<p><code>is/toplu_is.py</code> (Spark 3.5.3, <code>local[*]</code>, 10 çekirdek, AQE açık, <code>shuffle.partitions=8</code>):</p>
+<ol>
+<li><b>Oku</b> <code>s3a://ham/log/tarih=…/</code> metin olarak (şema çıkarımı yok, bozuk satır da okunur).</li>
+<li><b>Tekrar ayıkla</b>: <code>dropDuplicates(["value"])</code> — ham satırın tamamı üzerinden; <b>shuffle #1</b>.</li>
+<li><b>Ayrıştır ve sınıfla</b>: <code>from_json</code> + kusur sütunu; zorunlu alanı eksik olan karantinaya
+(<code>log_karantina</code>, Delta), ötekiler işaretlenip devam eder (§10.2).</li>
+<li><b>Zenginleştir ve maskele</b>: tarih, saat, rota, 5xx, bot; <code>ip</code> → <code>ip_maske</code> (/24) + <code>ip_takma</code>.</li>
+<li><b>Join</b>: <code>ip_bilgisi.csv</code> (2.000 satır, aynı tuzla özetlenmiş) ile <code>ip_takma</code> üzerinden — <b>broadcast</b>, shuffle yok.</li>
+<li><b>Yaz</b>: <code>repartition("tarih")</code> (<b>shuffle #2</b>, bilinçli: gün başına tek dosya, §5.2) → Parquet
+(<code>s3a://islenmis/log/</code>) ve Delta (<code>s3a://tablolar/log_olay</code>, <code>replaceWhere</code> ile gün gün).</li>
+<li><b>Toplulaştır</b>: saatlik, rota, kaynak ve 5 dk pencere tabloları (altın katman) — her biri bir
+<b>shuffle</b> (aynı anahtarın satırları farklı bölümlerde; birleştirmeden toplanamaz) → Delta + MongoDB.</li>
+</ol>
+<p>13 günlük ilk koşu: 2.785.705 ham satır, temizle + maskele + Parquet yazma 24,8 s,
+Delta yazma 15,6 s, işin tamamı 138 s (tek koşu; süreler bu
+makinede ±%50 oynuyor, kararlar aşağıda tekrarlı ölçümlerle).</p>
+
+<h2>7.2 Map / shuffle / reduce ve <code>explain()</code></h2>
+<pre>== Physical Plan ==  (kanit/explain-1.txt — T2: son 7 günde 5xx'i rota × kurum türüne göre say)
+AdaptiveSparkPlan
++- Sort
+   +- Exchange rangepartitioning(hata DESC, 8)              ← shuffle 3: orderBy için aralık bölümleme
+      +- HashAggregate(keys=[rota, kurum_turu])              ← reduce: kısmi sonuçları birleştir
+         +- Exchange hashpartitioning(rota, kurum_turu, 8)   ← shuffle 2: aynı anahtar aynı göreve
+            +- HashAggregate(keys=[rota, kurum_turu])        ← map tarafı kısmi sayım (combiner)
+               +- BroadcastHashJoin LeftOuter BuildRight     ← boyut tablosu her göreve kopyalanır
+                  :- Filter → Scan parquet
+                  :     PartitionFilters: [isnotnull(tarih), (tarih > 2026-12-01)]   ← 13 gün klasöründen 7'si okunur
+                  :     PushedFilters: [IsNotNull(durum), GreaterThanOrEqual(durum,500)]  ← satır grubu atlama
+                  :     ReadSchema: struct&lt;durum:int,rota:string,ip_takma:string&gt;  ← 16 sütundan 3'ü
+                  +- BroadcastExchange                       ← shuffle değil: sürücü toplar, herkese yayar
+                     +- Filter → Scan csv (ip_bilgisi)</pre>
+<p><b>Yorum.</b> İki <code>Exchange</code> kaçınılmaz: <code>groupBy</code> aynı (rota, kurum) çiftinin satırlarını tek göreve
+toplamak zorunda (map tarafındaki kısmi <code>HashAggregate</code> shuffle'a giden veriyi bölüm başına en fazla 13 × 5 satıra
+indirir); <code>orderBy</code> küresel sıra için aralık bölümlemesi ister. Join için <i>shuffle yok</i>: boyut tablosu
+10 MB eşiğinin altında, Spark <code>BroadcastHashJoin</code> seçti. <b>Aşağı itilen filtreler:</b> tarih bölüm
+budaması (<code>PartitionFilters</code>), <code>durum ≥ 500</code> Parquet satır gruplarının min/max istatistiklerine
+(<code>PushedFilters</code>), ve yalnızca 3 sütun okunuyor (<code>ReadSchema</code>, projection pushdown).</p>
+
+<figure>
+  <img src="../kanit/spark-ui-asama-2.png" alt="" style="width:78%">
+  <figcaption><b>Şekil 7.1 — Spark UI: toplu işin tekrar ayıklama aşaması (shuffle okuma, 8 görev).</b> Görev süreleri
+  min 17,5 s, medyan 17,7 s,
+  max 17,8 s (max ÷ medyan = 1,01):
+  ham satırın tamamına göre hash'lenen anahtar çarpık değil. İşin aşamaları ve iş listesi:
+  <code>kanit/spark-ui-isler.png</code>, <code>kanit/spark-ui-asamalar.png</code>.</figcaption>
+</figure>
+
+<h2>7.3 Performans kararı (ölçümlü): broadcast join ve 8 shuffle bölümü</h2>
+<p>Toplu işin asıl join'i, 14 günün <b>bütün</b> olaylarını boyut tablosuyla birleştirip kurum × saat toplulaştırmasıdır
+(<code>is/olcum_performans.py</code>, aynı veri, ısınmadan sonra 5 tekrar, medyan). Duvar saati bu makinede oynak
+olduğu için Spark'ın aşama metriklerini de kaydettik: yürütücü CPU süresi ve shuffle'a yazılan bayt.</p>
+<table>
+<caption>Tablo 7.1 — Zenginleştirme join'i, üç ayar (2,99 M olay × 2.000 satır)</caption>
+<tr><th>Ayar</th><th class="s">Süre (medyan)</th><th class="s">Yürütücü CPU</th><th class="s">Shuffle yazma</th></tr>
+<tr><td><b>Broadcast hash join, 8 bölüm (seçimimiz)</b></td><td class="s">0,70 s</td><td class="s">1,63 s</td><td class="s">0,04 MB</td></tr>
+<tr><td>Sort-merge join (broadcast kapalı), 8 bölüm</td><td class="s">1,21 s</td><td class="s">3,69 s</td><td class="s">29,3 MB</td></tr>
+<tr><td>Broadcast, 200 bölüm (Spark varsayılanı)</td><td class="s">1,22 s</td><td class="s">3,26 s</td><td class="s">0,11 MB</td></tr>
+</table>
+<p><b>Önce / sonra ve neden.</b> Sort-merge join'den broadcast'e geçmek süreyi 1,73
+kat, CPU'yu 2,26 kat düşürdü. Neden: sort-merge iki tarafı da join
+anahtarına göre shuffle edip sıralar — 3 milyon satırın <code>ip_takma</code> sütunu diske ve ağa gider
+(29,3 MB); broadcast'te büyük taraf
+yerinde kalır, yalnızca toplulaştırmanın kısmi sonuçları shuffle edilir. Üstelik sort-merge'de çarpıklık geri gelir:
+join anahtarı IP olduğundan en yoğun IP'nin bütün satırları tek göreve düşer (§6). Shuffle bölüm sayısını
+200'den 8'e indirmek süreyi 1,74 kat, CPU'yu
+2,00 kat azalttı: toplulaştırma sonrası veri birkaç yüz satır, 200
+görevin her birini zamanlamak ve başlatmak işin kendisinden pahalı (10 çekirdekte 8 görev tek dalga).</p>
+<p class="not"><b>Dürüst not.</b> Küçük T2 sorgusunda (son 7 gün, yalnızca ~100 bin 5xx satırı) broadcast bir kazanç
+göstermedi: sort-merge 0,55 s, broadcast
+0,86 s — sort-merge'in shuffle'ı yalnızca
+1,0 MB, broadcast ise ayrı bir işle
+boyut tablosunu toplayıp yaymanın sabit bedelini ödüyor. Broadcast'in kazancı büyük taraf büyüdükçe artar; karar,
+toplu işin gerçek join'ine (Tablo 7.1) göre verildi.</p>
+</section>
+
+
+<!-- ═════════════════════════ 8. AKIŞ HATTI ═════════════════════════ -->
+<section class="bolum">
+<h1>8. Akış hattı: Kafka ve Spark Structured Streaming (Z8)</h1>
+<h2>8.1 Konu tasarımı ve sıra garantisi</h2>
+<p>Tek konu <code>web-loglari</code>: <b>6 bölüm</b>, anahtar <b><code>ip</code></b>, saklama <b>72 saat</b>
+(<code>servis/kafka_konu.py</code>). Bölüm sayısı tüketici paralelliğidir: Spark her Kafka bölümünü bir görevle okur;
+üretimde 2–3 yürütücü × 2 çekirdek bu 6 bölümü tek dalgada okur, ölçek büyüdükçe bölüm eklenir (§4.2; bölüm sayısı
+artırılabilir ama anahtar → bölüm eşlemesi değişir, azaltılamaz). Anahtarın gerekçesi ve ölçülen çarpıklığı §6.3'te.
+72 saat, akış işinin bir hafta sonu durup pazartesi kaldığı yerden devam edebilmesi içindir; kartın hızında konu
+~70 GB tutar (1.500 olay/s × 180 B × 72 sa; RF 3 ile diskte üç katı).
+Ham arşiv zaten S3'te olduğundan daha uzun saklamak gerekmez.</p>
+<p><b>Sıra nerede geçerli, nerede değil?</b> Kafka sırayı yalnızca <i>bir bölümün içinde</i> garanti eder: aynı IP'nin
+olayları aynı bölümde, gönderildiği sırayla durur. Bölümler arası sıra yoktur. Asıl önemlisi, gönderim sırası olay
+zamanı sırası değildir: olayların %15'i 30 dakikaya kadar geç gelir. Bu yüzden akış işi hiçbir yerde Kafka sırasına
+güvenmez; pencereler <code>olay_zamani</code>'na göre kurulur, sıra dışı gelen olay doğru pencereye düşer.</p>
+
+<h2>8.2 Üretici ayarları: <code>acks=all</code> ve idempotent üretici</h2>
+<p><code>acks=all</code>: bölüm lideri, yazmayı bütün eşzamanlı kopyalar (ISR) aldıktan sonra onaylar; onaylanmış bir
+olay lider ölse de kaybolmaz. <code>enable.idempotence=true</code>: üretici her mesaja üretici kimliği + sıra numarası
+ekler; ağ hatasından sonra yeniden gönderilen mesajı aracı tanır ve ikinci kez yazmaz, bölüm içi sıra yeniden denemede
+bozulmaz. <b>Bedel:</b> her yazma en yavaş kopyayı bekler (gecikme), uçuştaki istek sayısı 5 ile sınırlı (verim) ve
+<code>min.insync.replicas=2</code> ile birlikte iki kopya kaybında yazma durur (kullanılabilirlik — CP seçimi, §3).
+<b>Senaryomuz için doğru seçim bu:</b> kayıp sınırı %1 ve sayım doğruluğu alarmın kendisi; tepe yükte en dolu bölüm
+~3.820 olay/s taşır, birkaç milisaniyelik onay gecikmesi 30 s'lik uyarı bütçesinde önemsiz.
+Kitte tek aracı olduğu için ISR yalnızca liderdir: <code>acks=all</code> ile <code>acks=1</code> burada aynı şeyi yapar,
+bu yüzden isteğe bağlı <code>--acks 1</code> karşılaştırmasını yapmadık — farkı ancak çok düğümlü kümede ölçülebilir.
+Not: idempotent üretici <i>uygulamanın</i> iki kez gönderdiği olayı ayıklamaz (üretici bunu bilerek yapıyor, §6.4);
+o tekrarlar akış işinde ayıklanır.</p>
+
+<h2>8.3 Akış işi: pencere, tetik, watermark</h2>
+<p><code>is/akis_is.py</code> tek uygulamada üç sorgu çalıştırır, her birinin kendi checkpoint'i var:
+<b>bronz</b> (her olay Delta'ya, Kafka bölüm + ofsetiyle), <b>A1</b> (5xx oranı) ve <b>A2</b> (rota p95).</p>
+<table>
+<caption>Tablo 8.1 — Akış işinin ayarları ve gerekçeleri</caption>
+<tr><th style="width:20%">Ayar</th><th style="width:22%">Değer</th><th>Gerekçe (kart)</th></tr>
+<tr><td>Pencere</td><td>Kayan: 5 dk boy, 1 dk kayma</td><td>Soru "son 5 dakika"; dakikada bir güncel cevap. Takla (tumbling) pencere bir patlamayı iki pencereye bölüp ikisinde de eşiğin altında bırakabilir</td></tr>
+<tr><td>Tetik</td><td>10 s</td><td>Uyarı süresi 30 s: tetik aralığı + yığın süresi + yazma bunun içinde kalmalı (§8.6'da ölçüldü)</td></tr>
+<tr><td>Çıktı kipi</td><td><code>update</code></td><td><code>append</code> pencereyi ancak watermark pencerenin sonunu geçince yazar: 30 dk watermark ile uyarı 35 dk gecikirdi. <code>update</code> her tetikte değişen pencerenin güncel değerini yazar; geç olay pencereyi sonradan düzeltir (Mongo upsert)</td></tr>
+<tr><td>Watermark</td><td><b>30 dk</b></td><td>Aşağıda türetildi</td></tr>
+<tr><td>Tekrar ayıklama</td><td><code>dropDuplicatesWithinWatermark(ozet)</code></td><td>Satırın özeti; aynı olay watermark içinde ikinci kez gelirse atılır</td></tr>
+<tr><td>Gelecek koruması</td><td><code>olay_zamani</code> &gt; varış + 60 s ise analizden ayır</td><td>Saati ileri kaymış tek kaynak watermark'ı ileri itip herkesi "geç" saydırır (§11 K4'te denendi)</td></tr>
+<tr><td>Geri basınç</td><td><code>maxOffsetsPerTrigger</code> 300.000</td><td>Uzun kesintiden sonra ilk yığın bütün birikmiş konuyu tek seferde almaya çalışmasın</td></tr>
+</table>
+<p><b>Watermark'ın türetilmesi.</b> Üreticide olayların %15'i 30 s ile 30 dk arasında (düzgün dağılımlı) geç gelir.
+Watermark W dakika ise W'dan geç gelen olay sayıma girmez; kaybolan pay ≈ 0,15 × (30 − W) ÷ 29,5. Kayıp sınırı %1
+→ W ≥ 28,0 dk. <b>30 dk seçtik</b>: kuramsal kayıp sıfır, alt sınırla aradaki 2 dakika
+gecikme dağılımının tahminindeki hata payı. Watermark'ı büyütmenin bedeli <i>gecikme değil</i> (update kipi sayesinde
+uyarı yine 10 s'de bir çıkar), <i>durum</i>: Spark 35 dakikalık pencerelerin durumunu bellekte tutar (A1: 35 pencere;
+A2: 35 × 13 rota). Bu durum RocksDB durum deposunda ve checkpoint'te; üretim akışında ölçülen durum boyutu §8.6'da.</p>
+
+<h2>8.4 🔴 Geç veri deneyi: watermark kaç olayı kaçırıyor?</h2>
+<p><code>deney/watermark.sh</code>: konu boşaltılır; üretici 300 s boyunca 50 olay/s gönderirken aynı Kafka akışını
+<b>beş farklı watermark</b>la (2, 10, 20, 28, 30 dk) sayan beş sorgu ve üretim ayarımızla (30 dk + tekrar ayıklama)
+sayan altıncı sorgu <i>canlı</i> çalışır (1 dk'lık pencerede olay sayısı, update kipi, 10 s tetik). Deney iki kez
+yapıldı: kartın geç oranıyla (%15) ve geç oranı iki katına çıkarılarak (<code>--gec-orani 0.3</code>).
+"Sayıma girmeyen" = 30 dk sorgusunun saydığı olay − W dk sorgusunun saydığı olay (30 dk'da hiçbir satır atılmadı).</p>
+<table>
+<caption>Tablo 8.2 — Watermark süresine göre sayıma girmeyen olay oranı (ölçülen / kuramsal ≈ oran × (30 − W) ÷ 29,5)</caption>
+<tr><th>Watermark</th><th class="s">Geç %15 (kart): ölçülen</th><th class="s">kuramsal</th><th class="s">Geç %30: ölçülen</th><th class="s">kuramsal</th></tr>
+<tr><td>2 dk</td><td class="s">%12,49</td><td class="s">%14,24</td><td class="s">%25,80</td><td class="s">%28,47</td></tr>
+<tr><td>10 dk</td><td class="s">%8,67</td><td class="s">%10,17</td><td class="s">%17,98</td><td class="s">%20,34</td></tr>
+<tr><td>20 dk</td><td class="s">%4,16</td><td class="s">%5,08</td><td class="s">%8,63</td><td class="s">%10,17</td></tr>
+<tr><td>28 dk</td><td class="s">%0,49</td><td class="s">%1,02</td><td class="s">%1,12</td><td class="s">%2,03</td></tr>
+<tr><td><b>30 dk (seçimimiz)</b></td><td class="s"><b>%0,00</b></td><td class="s">%0,00</td><td class="s"><b>%0,00</b></td><td class="s">%0,00</td></tr>
+</table>
+<p><b>Sonuç.</b> Watermark kısaldıkça kayıp kuramsal doğruya yakın büyüyor; ölçülen değerler kuramsalın biraz altında,
+çünkü (1) Spark geç satırı ancak <i>penceresinin tamamı</i> watermark'ın gerisine düşünce atar (1 dk'lık pencerede olay
+W'dan 0–1 dk daha geç kalabilir) ve (2) ilk yığında henüz watermark yoktur. 28 dk kart koşulunda sınırın altında
+(%0,49) ama geç oranı ikiye katlanınca %1,12 — kayıp sınırını aşıyor; <b>30 dk'da Spark iki koşulda da tek satır atmadı</b> (<code>numRowsDroppedByWatermark</code>
+0 ve 0). Asıl ders: kaybı geç <i>oranı</i>
+değil gecikmenin <i>üst sınırı</i> belirliyor — watermark bu sınıra eşit oldukça oran iki katına çıksa da kayıp yok; kart
+"en fazla 30 dk"yı değiştirirse (ör. mobil istemciler saatlerce çevrimdışı) kayıp hemen başlar. Bu yüzden üretimde
+<code>numRowsDroppedByWatermark</code> sıfırdan büyükse uyarı veririz.</p>
+<p class="not"><b>Ölçüm tuzağı.</b> İlk okumamız Spark'ın <code>numRowsDroppedByWatermark</code> ölçüsüydü: 2 dk'da
+713 "satır" (%4,7) —
+kuramsalın üçte biri. Çıktıdaki sayımlarla karşılaştırınca gerçek kayıp 1.875 olay. Sebep:
+toplamada geç satır filtresi <i>kısmi toplamadan sonra</i> uygulanır; ölçü olayları değil, pencere × bölüm başına bir
+kısmi toplam satırını sayar. Bu ölçü "kayıp var mı?" için doğru, "ne kadar?" için yanlış.</p>
+<p><b>Tekrarlar ve uçtan uca sayım.</b> Kart koşulunda üretici 15.000 olay gönderdiğini sayıyor;
+Kafka'ya 15.028 kayıt girdi. Fark üreticinin bilerek iki kez gönderdikleri: tekrar ayıklamasız 30 dk
+sorgusu 15.017 olay saydı, üretim ayarımız (30 dk +
+<code>dropDuplicatesWithinWatermark</code>) 14.989 —
+28 tekrar ayıklandı. Kafka'daki kayıtlarla sayılanlar arasında kalan 11
+kayıt, toplamadan önce karantinaya ayrılan (zorunlu alanı eksik) kayıtlardır. Yani her olay ya sayıldı, ya tekrar
+olarak ayıklandı, ya karantinaya gitti.</p>
+
+<h2>8.5 Teslim garantisi ve yeniden başlatma</h2>
+<p><b>Uçtan uca etkin tam bir kez</b>, üç mekanizmanın birleşimiyle: (1) Kafka kaynağı yeniden oynatılabilir — Spark her
+yığının ofset aralığını işlemeden önce checkpoint'e (S3) yazar; (2) <b>bronz</b> Delta havuzu yığın kimliğini Delta
+işlem günlüğüne yazar: aynı yığın yeniden çalışırsa Delta onu tanır ve ikinci kez eklemez (atomik + idempotent yazma,
+§5.3); (3) <b>A1/A2</b> <code>foreachBatch</code> ile MongoDB'ye yazar — bu kısım kendi başına <i>en az bir kez</i>dir
+(yığın yazıldıktan sonra, commit'ten önce çökerse yeniden çalışır), ama belge kimliği pencere başlangıcı olduğundan
+<code>upsert</code> aynı belgeyi aynı değerle yeniden yazar: sonuç idempotent. ES'e giden yol da aynı: en az bir kez +
+<code>_id</code>.</p>
+<p><b>Deney</b> (<code>deney/yeniden_baslatma.sh</code>): üretici 240 s × 50 olay/s gönderirken akış işi 100. saniyede
+<code>SIGKILL</code> ile öldürüldü (yığın ortasında olabilir; temizlik fırsatı yok), 30 s sonra <i>aynı checkpoint</i>le
+yeniden başlatıldı. Sonra <code>is/dogrula_akis.py</code> üç denetim yaptı:</p>
+<table>
+<caption>Tablo 8.3 — Çökme ve yeniden başlatmadan sonra: kayıp ve çift sayım</caption>
+<tr><th>Denetim</th><th class="s">Sonuç</th><th>Anlamı</th></tr>
+<tr><td>Kafka'daki kayıt / bronzdaki satır</td><td class="s">12.029 / 12.029</td><td>Konudaki her kayıt bronzda</td></tr>
+<tr><td>Kayıp: Kafka − bronzdaki farklı (bölüm, ofset)</td><td class="s"><b>0</b></td><td>Çökme anındaki yığın yeniden okundu</td></tr>
+<tr><td>Çift yazma: bronz − farklı (bölüm, ofset)</td><td class="s"><b>0</b></td><td>Yeniden okunan yığın ikinci kez eklenmedi</td></tr>
+<tr><td>Üreticinin gönderdiği − bronzdaki farklı mesaj</td><td class="s">0</td><td>Uygulama tekrarları ayıklanınca üreticiyle birebir</td></tr>
+<tr><td>A1 pencereleri: MongoDB ≠ bronzdan yeniden hesap</td><td class="s"><b>0</b> pencere</td><td>Servis deposundaki sayımlar, ham olaylardan baştan sayılanla aynı</td></tr>
+</table>
+<p><b>Sonuç: etkin tam bir kez.</b> İş 54 s kapalı kaldı; yeniden başlayınca ilk yığın birikmiş
+2.709 olayı tek seferde aldı (<code>kanit/yeniden-baslatma-akis-2.log</code>). Konudaki her kayıt bronzda
+tam bir kez var ve MongoDB'deki 39 A1 penceresinin hepsi ham olaylardan baştan sayılanla aynı.
+<i>Dürüst not:</i> öldürme anında bronz sorgusunun 10. yığını ilerleme kaydına düşmemişti — ya çalışırken öldü ya bitip
+kaydedilmeden; günlük ikisini ayırt etmiyor. İki durumda da mekanizma aynı: checkpoint'te ofset aralığı yazılmış ama
+"bitti" kaydı olmayan yığın aynı aralıkla yeniden çalışır; Delta havuzu yığın kimliğini tanıdığı için ikinci kez eklemez,
+Mongo upsert aynı belgeyi yeniden yazar.</p>
+
+<h2>8.6 Uyarı tazeliği ve A1 eşiği</h2>
+<figure>
+  <img src="../kanit/grafik-4-esik.png" alt="" style="width:86%">
+  <figcaption><b>Şekil 8.1 — 14 günün 5 dakikalık pencerelerinde 5xx oranı dağılımı ve A1 eşiği.</b>
+  <span class="bulgu">Medyan %5,71, p99 %11,77;
+  olağan pencerelerin en yükseği %17,11. Eşik bunun 1,25 katı:
+  %21,4 — 14 günde pencerelerin %0,83'ü aşıyor ve hepsi
+  günlük patlama saatlerinde.</span></figcaption>
+</figure>
+<p>Uyarı tazeliğini üretim akışında ölçtük (<code>deney/uretim_akisi.sh</code>: bütün hat birlikte — üretici 50 olay/s,
+akış işinin üç sorgusu, ES indeksleyici, Elasticsearch ve Kibana açık, 900 s). Tazelik = bir pencerenin son olayının
+Kafka'ya varışından, o pencerenin sonucunun MongoDB'ye yazılmasına kadar geçen süre (<code>gecikme_s</code>; her pencerenin
+Mongo'daki son hâlinden, n = <span style='background:#fcc'>[EKSİK: hesap:uretim_a1_pencere]</span>). <b>p50 <span style='background:#fcc'>[EKSİK: uyarı tazeliği p50 (üretim akışı)]</span> s, p99 <span style='background:#fcc'>[EKSİK: uyarı tazeliği p99 (üretim akışı)]</span> s</b> — kartın
+30 s sınırının altında. Bütçenin dağılımı: tetik aralığı en kötü 10 s bekletir, yığının kendisi medyan
+<span style='background:#fcc'>[EKSİK: yığın süresi kırılımı [a1] toplam · medyan]</span> s sürer; bunun <span style='background:#fcc'>[EKSİK: yığın süresi kırılımı [a1] addBatch · medyan]</span> s'si
+işin kendisi (durum deposu + Mongo/ES yazımı), <span style='background:#fcc'>[EKSİK: hesap:a1_checkpoint_s]</span> s'si checkpoint'e (S3) ofset yazmak.</p>
+<figure>
+  <img src="../kanit/grafik-5-akis.png" alt="" style="width:86%">
+  <figcaption><b>Şekil 8.2 — Üretim akışı: A1 5xx oranı ve uyarı tazeliği (MongoDB'den).</b>
+  <span class="bulgu"><span style='background:#fcc'>[EKSİK: hesap:uretim_a1_pencere]</span> pencerenin <span style='background:#fcc'>[EKSİK: üretim akışında alarm veren pencere]</span>'i alarm verdi;
+  tazelik bütün akış boyunca 30 s'nin altında kaldı.</span></figcaption>
+</figure>
+</section>
+
+<!-- ═════════════════════════ 9. SERVİS + ARAMA ═════════════════════════ -->
+<section class="bolum">
+<h1>9. Servis deposu ve arama / pano (Z6, Z9)</h1>
+<h2>9.1 Servis deposu: MongoDB — erişim desenine göre</h2>
+<p>Servis deposu, akış ve toplu sonuçların <i>sorgulandığı</i> yer: bir panonun ya da nöbetçi mühendisin "şu an alarm
+var mı, hangi rota yavaş?" sorusu. Kartın sınırı <b>p99 ≤ 50 ms</b>. Sorgular küçük ve anahtarlı (son pencere, bir rota,
+bir gün), yazmalar akış işinden her 10 s'de bir birkaç belge — tipik bir belge deposu yükü. MongoDB'yi seçtik: belge
+modeli sonucun şekline birebir uyuyor (bir pencere = bir belge), ikincil indekslerle "son N" ve aralık sorguları tek
+indeks taramasıyla biter, TTL indeksi kartın 30 günlük saklamasını kendiliğinden uygular, <code>upsert</code> akış
+yazmasını idempotent yapar. Elasticsearch de bu sorguları cevaplayabilirdi, ama ES'in yenileme aralığı (5 s) ve
+birleştirme (merge) yükü yüzünden kuyruk gecikmesi garantisi zayıf; Redis daha hızlı olurdu ama 30 günlük geçmiş
+ve aralık sorgusu için ikincil indeks yok.</p>
+<table>
+<caption>Tablo 9.1 — Erişim desenleri ve ölçülen gecikme (<code>servis/mongo_olcum.py</code>; her biri sıralı, ısınmadan sonra)</caption>
+<tr><th>Desen</th><th>Sıklık</th><th>Koleksiyon / indeks</th><th>Plan (<code>explain</code>)</th><th class="s">p50</th><th class="s">p99</th></tr>
+<tr><td>S1 son pencerenin 5xx oranı, alarm</td><td>pano: 10 s'de bir</td><td><code>alarm_5xx</code> · <code>{pencere_bit: -1}</code></td><td class="kucuk"><span style='background:#fcc'>[EKSİK: hesap:plan_S1]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: S1 son pencerenin 5xx oranı ve alarm durumu · p50]</span> ms</td><td class="s"><span style='background:#fcc'>[EKSİK: S1 son pencerenin 5xx oranı ve alarm durumu · p99]</span> ms</td></tr>
+<tr><td>S2 son pencerede en yavaş 5 rota</td><td>10 s'de bir</td><td><code>yavas_rota</code> · <code>{pencere_bas: -1, p95_ms: -1}</code></td><td class="kucuk"><span style='background:#fcc'>[EKSİK: hesap:plan_S2]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: S2 son pencerede en yavaş 5 rota · p50]</span> ms</td><td class="s"><span style='background:#fcc'>[EKSİK: S2 son pencerede en yavaş 5 rota · p99]</span> ms</td></tr>
+<tr><td>S3 bir rotanın son 24 saatlik p95'i</td><td>olay incelemesi</td><td><code>yavas_rota</code> · <code>{rota: 1, pencere_bas: -1}</code></td><td class="kucuk"><span style='background:#fcc'>[EKSİK: hesap:plan_S3]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: S3 bir rotanın son 24 saatlik p95 geçmişi · p50]</span> ms</td><td class="s"><span style='background:#fcc'>[EKSİK: S3 bir rotanın son 24 saatlik p95 geçmişi · p99]</span> ms</td></tr>
+<tr><td>S4 bir günün saatlik profili</td><td>günlük rapor</td><td><code>toplu_saatlik</code> · <code>{tarih: 1, saat_tr: 1}</code></td><td class="kucuk"><span style='background:#fcc'>[EKSİK: hesap:plan_S4]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: S4 bir günün saatlik trafik profili (toplu) · p50]</span> ms</td><td class="s"><span style='background:#fcc'>[EKSİK: S4 bir günün saatlik trafik profili (toplu) · p99]</span> ms</td></tr>
+<tr><td>S5 en çok 5xx üreten 5 rota</td><td>günlük rapor</td><td><code>toplu_rota</code> · <code>{hata_5xx: -1}</code></td><td class="kucuk"><span style='background:#fcc'>[EKSİK: hesap:plan_S5]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: S5 en çok 5xx üreten 5 rota (toplu) · p50]</span> ms</td><td class="s"><span style='background:#fcc'>[EKSİK: S5 en çok 5xx üreten 5 rota (toplu) · p99]</span> ms</td></tr>
+</table>
+<p><b>Veri modeli.</b> Gömme: bir pencerenin bütün sonucu (istek, 5xx, oran, eşik, alarm, gecikme) tek belgede; rota
+başına p95 ayrı koleksiyonda, çünkü S2 ve S3 rota üzerinden süzer ve sıralar. Anahtar: <code>_id</code> =
+pencere başlangıcı (+ rota) — doğal anahtar olduğu için akış işinin her güncellemesi aynı belgenin üzerine yazar.
+<b>Shard anahtarı riski:</b> zamana göre artan bir anahtar (<code>pencere_bas</code>) üzerinde aralık shard'ı bütün
+yeni yazmaları son shard'a yığar (sıcak nokta, §6'daki sorunun aynısı). Bu hacimde (dakikada birkaç düzine belge)
+shard gerekmez; gerekirse <code>{rota: "hashed"}</code> ya da <code>{rota: 1, pencere_bas: 1}</code> bileşik anahtar.
+Her desenin sorgu planı <code>explain()</code> ile ölçüldü (Tablo 9.1, <code>kanit/mongo-olcum.txt</code>).</p>
+
+<h2>9.2 Arama: Elasticsearch indeksi</h2>
+<ul>
+<li><b>Günlük indeks</b> <code>web-loglari-YYYY.MM.DD</code> (indeks şablonu, <code>servis/es_kur.py</code>): 30 günlük saklama
+bir indeksi silmekle uygulanır (belge belge silmek yok); gün başına 21,0 GB olacak bir indeks için tek
+birincil parça yeter (kitte gün başına ~486 MB ÷ 14).</li>
+<li><b>Eşleme</b> <code>dynamic: strict</code>: üreticiden beklenmeyen alan gelirse indeksleme hata verir, eşleme sessizce
+şişmez. <code>ip</code> alanı <code>ip</code> tipinde (maskeli /24): CIDR sorgusu (<code>10.22.0.0/16</code>) yapılabilir.
+<code>durum</code> <code>short</code>, <code>saat_tr</code> <code>byte</code>: doc-values küçük.</li>
+<li><b>Analizör.</b> <code>yol</code> alanı üç biçimde: <code>keyword</code> (tam eşleşme, toplama), <code>yol.hiyerarsi</code>
+(<code>path_hierarchy</code> belirteçleyici: <code>/api/stok/45</code> → <code>/api</code>, <code>/api/stok</code>,
+<code>/api/stok/45</code>) ve karşılaştırma için <code>yol.standart</code> (standart analizör: <code>api</code>,
+<code>stok</code>, <code>45</code>). Türkçe metin alanımız yok (loglar yapılandırılmış); dil analizörü gerekmedi.</li>
+</ul>
+<table>
+<caption>Tablo 9.2 — Aynı arama iki analizörle: "<code>/api/stok</code> altındaki istekler" (2,99 M belge)</caption>
+<tr><th>Alan / analizör</th><th class="s">Bulunan belge</th><th>Neden</th></tr>
+<tr><td><code>yol.hiyerarsi</code> (path_hierarchy)</td><td class="s">154.011</td><td>Önek belirteci birebir eşleşir</td></tr>
+<tr><td><code>yol.standart</code> (standart)</td><td class="s"><b>308.148</b></td><td><code>api</code> VEYA <code>stok</code> içeren her yol — <code>/api/arama</code> da gelir: yanlış pozitif</td></tr>
+<tr><td>Doğru cevap (<code>keyword</code> önek sorgusu)</td><td class="s">154.011</td><td>Ölçüt</td></tr>
+</table>
+<p><b>Arama sorgusu:</b> "son 24 saatte <code>/api</code> altında, 1 s'den yavaş, 5xx dönen ve <code>10.22.0.0/16</code>
+bloğundan gelen istekler" — CIDR (<code>ip</code> tipi) + hiyerarşik yol + aralık filtresi; ES'in kendi ölçtüğü süre medyanı
+<b>4 ms</b> (20 tekrar). <b>Toplama sorgusu:</b> son 24 saatin saatlik 5xx oranı
+(<code>date_histogram</code> + <code>bucket_script</code>) ve rota başına p95 (<code>terms</code> + <code>percentiles</code>);
+medyan <b>6 ms</b>. Çıktılar <code>kanit/es-sorgu.txt</code>'de. Geçmiş
+loglar Parquet'ten 122 s'de geri dolduruldu (24.569 belge/s,
+0 hata); canlı loglar ayrı tüketici grubuyla (<code>es-indeksleyici</code>) Kafka'dan gelir.</p>
+<figure>
+  <img src="../kanit/kibana-pano.png" alt="Kibana panosu" style="width:92%">
+  <figcaption><b>Şekil 9.1 — Kibana panosu <code>bsm461-log-pano</code>, üretim akışı sırasında (son 30 dk).</b>
+  Beş panel: dakika başına istek ve 5xx oranı (<code>web-loglari-*</code>), A1 5xx oranı ve eşik, A2 en yavaş rotalar
+  (p95), uyarı tazeliği ve en çok 5xx üreten rotalar (<code>log-metrik</code>, akış işinin ES'e yazdığı sonuçlar).
+  Pano 10 s'de bir yenilenir — akış tetiğiyle aynı; veri iki yoldan gelir: ham loglar ES indeksleyiciden (Kafka tüketici
+  grubu <code>es-indeksleyici</code>), pencere sonuçları akış işinin <code>foreachBatch</code>'inden.</figcaption>
+</figure>
+</section>
+
+
+<!-- ═════════════════════════ 10. VERİ KALİTESİ ═════════════════════════ -->
+<section class="bolum">
+<h1>10. Veri kalitesi ve bulgular (Z10)</h1>
+<h2>10.1 KVKK notu</h2>
+<p>Log alanlarından <b>ip</b> kişiyi tanımlayabilir (ev ve mobil bağlantılar bir aboneye bağlanır; 6698 sayılı KVKK
+kapsamında kişisel veri). <b>ajan</b> (tarayıcı imzası) tek başına zayıf ama IP ile birlikte kimliği güçlendirir.
+Ne yaptık: (1) IP'yi <b>/24'e kısaltıp</b> (<code>ip_maske</code>, son okteti 0) arama ve pano için tuttuk — ağ bloğu
+analizi buna yeter; (2) kişi bazlı sayım ve join için <b>tuzlu SHA-256 takma ad</b> (<code>ip_takma</code>, 16 onaltılık
+karakter) ürettik — tuz depoda değil, ortam değişkeninde (<code>.env</code>); (3) ham IP yalnızca 30 gün saklanan ham
+bölgede (<code>s3://ham</code>) kalır, işlenmiş katmanlara hiç geçmez; (4) boyut tablosu (<code>ip_bilgisi.csv</code>)
+da aynı tuzla özetlenir, join özet üzerinden yapılır. Silme hakkı Delta'da <code>DELETE</code> ile karşılanır —
+ama zaman yolculuğu eski sürümde veriyi tutar; bu yüzden <code>VACUUM</code> gerekir (§5.3).</p>
+
+<h2>10.2 Kirli veri</h2>
+<table>
+<caption>Tablo 10.1 — Üreticinin kusurları ve yaptığımız (14 gün, <code>is/toplu_is.py</code>)</caption>
+<tr><th>Kusur</th><th class="s">Etkilenen</th><th>Ne yaptık</th><th>Neden</th></tr>
+<tr><td>Birebir tekrar eden satır</td><td class="s">5.689 satır (%0,20)</td><td>Attık (<code>dropDuplicates</code> ham satır üzerinden)</td><td>Aynı istek iki kez sayılırsa 5xx oranı şişer (§6.4'te ölçüldü)</td></tr>
+<tr><td>Eksik/boş <code>olay_zamani</code> hariç zorunlu alan (<code>durum</code>, <code>yol</code>, <code>sure_ms</code>)</td><td class="s">2.387 kayıt</td><td>Ayırdık: <code>log_karantina</code> Delta tablosu</td><td>Bu alanlar olmadan kayıt hiçbir soruya katkı vermez; atmak yerine ayırmak üreticideki hatanın izini sürmeye yarar</td></tr>
+<tr><td>Eksik/boş isteğe bağlı alan (<code>ip</code>, <code>yontem</code>, <code>ajan</code>, <code>bayt</code>)</td><td class="s">5.547 − 2.387</td><td>Tuttuk, <code>kusur</code> sütunuyla işaretledik</td><td>5xx oranına ve süreye katkıları doğru; yalnızca ilgili kırılımda "bilinmiyor"</td></tr>
+<tr><td>Geç olay (%15, ≤ 30 dk)</td><td class="s">akışta</td><td>Watermark 30 dk</td><td>§8.3</td></tr>
+<tr><td>Çarpık anahtar (15 IP)</td><td class="s">trafiğin %62,8'i</td><td>Bölüm anahtarı kararı</td><td>§6</td></tr>
+</table>
+<p class="kucuk">Alan başına: eksik <code>ip</code> 366, boş <code>ip</code> 387,
+eksik <code>durum</code> 388, boş <code>durum</code> 392,
+eksik <code>yol</code> 408, boş <code>yol</code> 419,
+eksik <code>sure_ms</code> 386, boş <code>sure_ms</code> 394 kayıt (ilk 13 gün).
+Temiz olay: 2.777.629 / 2.785.705 ham satır.</p>
+
+<h2>10.3 Grafikler ve bulgular</h2>
+<figure>
+  <img src="../kanit/grafik-1-saat-deseni.png" alt="">
+  <figcaption><b>Şekil 10.1 — T1: saate göre trafik ve gün × saat 5xx oranı.</b>
+  <span class="bulgu">Bulgu: trafik 20:00–21:00 TR'de en yüksek, 02:00–04:00'te en düşük (yoğun ÷ sakin =
+  13,1 kat); 5xx oranı her gün tek bir saatte %15,9–%19,0'a çıkıyor ve bu saat günden güne değişiyor —
+  sabit saatli bir kural değil, akış alarmı gerekiyor.</span></figcaption>
+</figure>
+<figure>
+  <img src="../kanit/grafik-2-rotalar.png" alt="">
+  <figcaption><b>Şekil 10.2 — T2: rota başına 5xx sayısı ve süre.</b>
+  <span class="bulgu">Bulgu: <code>/urun/:id</code> en çok 5xx üreten rota (74.269 olay) ama oranı
+  ötekilerle aynı (%6,5 civarı) — sebep trafiği; yavaş olanlar başka: <code>/api/arama</code> ve <code>/urunler</code>.</span></figcaption>
+</figure>
+<figure>
+  <img src="../kanit/grafik-3-kaynak.png" alt="" style="width:80%">
+  <figcaption><b>Şekil 10.3 — T2: trafik kaynağı (boyut tablosu join'i) ve bot payı.</b>
+  <span class="bulgu">Bulgu: veri merkezi IP'leri trafiğin %62,8'ini, botlar
+  (<code>ajan</code>: curl, Googlebot) %33,3'ünü üretiyor — "kullanıcı trafiği"
+  diye bakılan sayıların üçte biri insan değil.</span></figcaption>
+</figure>
+</section>
+
+<!-- ═════════════════════════ 11. KIRILMA ═════════════════════════ -->
+<section class="bolum">
+<h1>11. Bu sistem nerede kırılır? (Z11)</h1>
+<p>Yedi kırılma noktası bulduk; dördünü bu makinede <b>gerçekten denedik</b> (K1, K2, K4, ve planlamadığımız hâlde
+yaşadığımız K3), ikisini ölçümle sınadık (K5, K6), birini hesapla (K7). Her deneyin günlüğü <code>kanit/</code>'te,
+sayıları <code>olcumler.csv</code>'de.</p>
+<table>
+<caption>Tablo 11.1 — Kırılma noktaları</caption>
+<tr><th style="width:15%">Kırılma noktası</th><th style="width:17%">Tetikleyen</th><th style="width:30%">Belirti — neye bakınca görürsünüz</th><th>Ne yaparsınız</th></tr>
+<tr><td><b>K1</b> Tek Kafka düğümü <span class="etiket">denendi</span></td><td>Düğüm durur / ölür (60 s ve 360 s)</td><td>Üretici günlüğünde bağlantı hataları, yerel kuyruk büyür; akış işinde boş yığınlar; uyarı tazeliği artar. <b>300 s'yi aşan kesintide üretici olayları sessizce düşürür</b>: üretici sayacı ≠ Kafka'daki kayıt</td><td>3 düğüm, RF 3, <code>min.insync.replicas=2</code>; üreticide teslim geri çağrısı (<code>on_delivery</code>) + teslim edilemeyeni yerel dosyaya yazan log ajanı; "teslim hatası/s" metriğine alarm</td></tr>
+<tr><td><b>K2</b> Tepe yük <span class="etiket">denendi</span></td><td>Hız kartın tepesine ve ötesine çıkar</td><td>Yığın süresi tetik aralığını (10 s) aşar, Kafka tüketici gecikmesi birikir, <code>gecikme_s</code> (uyarı tazeliği) 30 s'yi geçer</td><td>Bölüm + yürütücü ekleyerek yatay ölçek; A2'nin pahalı <code>percentile_approx</code>'ını ayrı uygulamaya almak; <code>maxOffsetsPerTrigger</code> ile geri basınç</td></tr>
+<tr><td><b>K3</b> Tek makinenin belleği/diski <span class="etiket">yaşandı</span></td><td>16 GB RAM'de Docker 12,5 GB + Spark + ES; macOS swap'ı diske taşar</td><td>Boş disk 1 GB'a iner; Spark görevleri G/Ç'de takılır; aynı ölçüm tekrarlar arasında 10 kat oynar</td><td>Bileşenleri ayrı makinelere; disk ve swap için alarm; ölçümleri kaynak baskısından yalıtmak (bizim yaptığımız: ES kapalı, medyan, CPU metrikleri)</td></tr>
+<tr><td><b>K4</b> Saati kaymış tek kaynak <span class="etiket">denendi</span></td><td>Bir sunucunun saati 2 saat ileri gider (5 olay yeter)</td><td>Watermark ileri sıçrar; sonraki <i>doğru</i> olaylar "geç" sayılıp atılır (<code>numRowsDroppedByWatermark</code>); A1 sessizce eksik sayar — hata mesajı yok</td><td>Gelecek koruması: <code>olay_zamani</code> &gt; varış + 60 s olanları analizden ayır; NTP sapması izleme</td></tr>
+<tr><td><b>K5</b> Sıcak anahtar <span class="etiket">ölçüldü</span></td><td>Trafiğin %63'ü 15 IP'den</td><td>En dolu bölüm ÷ ortalama: Kafka 1,91, Spark 3,08; Spark UI'da tek görev geride</td><td>Toplu: anahtara tarih/tuz (§6.2, çarpıklık 1,29'a indi); Kafka: 100×'te <code>ip + tuz</code></td></tr>
+<tr><td><b>K6</b> Tekrar ayıklama durumu <span class="etiket">ölçüldü</span></td><td>Kartın hızında 30 dk watermark</td><td>Durum deposu satırı = hız × watermark; checkpoint ve yığın süresi büyür</td><td>RocksDB (yapıldı), satırın tamamı yerine 8 baytlık özet (yapıldı), gerekirse watermark'ı yalnız tekrar ayıklama için kısaltmak</td></tr>
+<tr><td><b>K7</b> Tek Elasticsearch düğümü <span class="etiket">hesaplandı</span></td><td>10× trafik</td><td>İndeksleyici tüketici gecikmesi artar, Kibana eski veri gösterir; bulk istekleri 429 döner</td><td>ES sıcak katmanı 5+ düğüm; geç kalan Kafka'da 72 sa bekler; 100×'te örnekleme (§4.2)</td></tr>
+</table>
+
+<h2>11.1 K1 — Kafka'yı durdurduk (<code>deney/kirilma_kafka.sh</code>)</h2>
+<p>Akış işi (bronz + A1) ve üretici (50 olay/s) çalışırken 60. saniyede <code>docker compose stop kafka</code>; iki kesinti
+süresi: <b>60 s</b> (kısa) ve <b>360 s</b> — üreticinin teslim zaman aşımından (<code>message.timeout.ms</code>,
+librdkafka varsayılanı 300 s) uzun. Sonra Kafka ↔ bronz ↔ üretici sayımları (<code>is/dogrula_akis.py</code>).</p>
+<table>
+<caption>Tablo 11.2 — Tek Kafka düğümü kesintisi: ne kayboldu?</caption>
+<tr><th>Ölçü</th><th class="s">60 s kesinti</th><th class="s">360 s kesinti</th></tr>
+<tr><td>Üreticinin "gönderdim" dediği olay</td><td class="s"><span style='background:#fcc'>[EKSİK: hesap:k1_gonderilen_60]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: hesap:k1_gonderilen_360]</span></td></tr>
+<tr><td>Kafka'daki kayıt</td><td class="s"><span style='background:#fcc'>[EKSİK: [Kafka 60 s kapalı] Kafka'daki kayıt]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: [Kafka 360 s kapalı] Kafka'daki kayıt]</span></td></tr>
+<tr><td>Bronzdaki farklı mesaj (tekrar ayıklanmış)</td><td class="s"><span style='background:#fcc'>[EKSİK: [Kafka 60 s kapalı] farklı mesaj (üretici tekrarı ayıklanmış)]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: [Kafka 360 s kapalı] farklı mesaj (üretici tekrarı ayıklanmış)]</span></td></tr>
+<tr><td><b>Kaybolan: üretici − bronz</b></td><td class="s"><b><span style='background:#fcc'>[EKSİK: [Kafka 60 s kapalı] üretici gönderilen − farklı mesaj]</span></b></td><td class="s"><b><span style='background:#fcc'>[EKSİK: [Kafka 360 s kapalı] üretici gönderilen − farklı mesaj]</span></b> (%<span style='background:#fcc'>[EKSİK: hesap:k1_kayip_orani_360]</span>)</td></tr>
+<tr><td>Kafka → bronz kayıp / çift yazma</td><td class="s"><span style='background:#fcc'>[EKSİK: [Kafka 60 s kapalı] kayıp (Kafka − farklı bölüm/ofset)]</span> / <span style='background:#fcc'>[EKSİK: [Kafka 60 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset)]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: [Kafka 360 s kapalı] kayıp (Kafka − farklı bölüm/ofset)]</span> / <span style='background:#fcc'>[EKSİK: [Kafka 360 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset)]</span></td></tr>
+<tr><td>Akış işi kesintide durdu mu?</td><td class="s"><span style='background:#fcc'>[EKSİK: hesap:k1_durdu_60]</span></td><td class="s"><span style='background:#fcc'>[EKSİK: hesap:k1_durdu_360]</span></td></tr>
+</table>
+<!--BEKLIYOR:K1-YORUM-->
+
+<h2>11.2 K2 — Tepe yük (<code>deney/kirilma_tepe_yuk.sh</code>)</h2>
+<p>Akış işi üç sorguyla (bronz, A1, A2) tek makinede; üretici hızı adım adım artırıldı, her adım 90 s. Uyarı tazeliği =
+pencerenin son olayının Kafka'ya varışından sonucun MongoDB'ye yazılmasına kadar geçen süre (<code>gecikme_s</code>).</p>
+<table>
+<caption>Tablo 11.3 — Hız arttıkça yığın süresi ve uyarı tazeliği (kart sınırı 30 s)</caption>
+<tr><th>Hedef hız</th><th class="s">Gerçekleşen üretici hızı</th><th class="s">En uzun yığın (A1)</th><th class="s">Uyarı tazeliği p99</th></tr>
+<tr><td>50 olay/s (kit tabanı)</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 50/s: gerçekleşen üretici hızı]</span> olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 50/s: en uzun yığın süresi (a1)]</span> s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 50/s: uyarı tazeliği p99]</span> s</td></tr>
+<tr><td>400 olay/s (taban × 8)</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 400/s: gerçekleşen üretici hızı]</span> olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 400/s: en uzun yığın süresi (a1)]</span> s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 400/s: uyarı tazeliği p99]</span> s</td></tr>
+<tr><td>1.500 olay/s (kartın ortalaması)</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 1500/s: gerçekleşen üretici hızı]</span> olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 1500/s: en uzun yığın süresi (a1)]</span> s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 1500/s: uyarı tazeliği p99]</span> s</td></tr>
+<tr><td>3.000 olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 3000/s: gerçekleşen üretici hızı]</span> olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 3000/s: en uzun yığın süresi (a1)]</span> s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 3000/s: uyarı tazeliği p99]</span> s</td></tr>
+<tr><td>6.000 olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 6000/s: gerçekleşen üretici hızı]</span> olay/s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 6000/s: en uzun yığın süresi (a1)]</span> s</td><td class="s"><span style='background:#fcc'>[EKSİK: tepe yük 6000/s: uyarı tazeliği p99]</span> s</td></tr>
+</table>
+<!--BEKLIYOR:K2-YORUM-->
+
+<h2>11.3 K3 — Planlamadığımız kırılma: tek makinenin diski</h2>
+<p>Bunu denemeyi planlamamıştık; ölçümler sırasında yaşadık. Makine 16 GB RAM'li; Docker'a 12,5 GB ayrılmış, Spark
+<code>local[*]</code> sürücüsü + Kafka + SeaweedFS + Elasticsearch + Kibana aynı sanal makinede. macOS belleği yetmeyince
+swap'a taşıdı: ölçtüğümüz en yüksek swap <b>18,8 GB</b> — RAM'den büyük. Swap dosyaları ana diskte
+büyüdükçe boş disk 1 GB civarına indi. <b>Belirti:</b> hiçbir bileşen hata vermedi; işler yalnızca yavaşladı ve
+<i>tutarsızlaştı</i>. Parquet kodek ölçümünün o sırada alınan koşusunda aynı okuma sorgusu beş tekrarda
+0,65–10,16 s sürdü (sakin makinedeki medyanın 20 katına kadar),
+yazma 7,2–55,1 s. Bu koşuyu <code>olcumler.csv</code>'de <i>GEÇERSİZ</i> diye
+işaretleyip silmeden bıraktık. Üretimde aynı şey bir düğümün diski dolduğunda olur: Kafka günlük segmenti yazamaz,
+Spark'ın shuffle dosyaları yazılamaz, Delta commit'i yarıda kalır (§5.3 bu yüzden önemli).
+<b>Ne yaptık:</b> ölçümler sırasında ES ve Kibana'yı kapattık; her ölçümü ısınmadan sonra 5 tekrar edip medyan aldık;
+duvar saatinin yanına Spark'ın yürütücü CPU süresini ve okunan baytı koyduk (bunlar G/Ç beklemesinden etkilenmez);
+boş disk 1 GB'ın altına inince Spark'ı durduran bir izleyici çalıştırdık; SIGKILL'li deneylerin bıraktığı Spark geçici
+dosyalarını temizledik. <b>Üretimde:</b> her düğümde disk ve bellek için alarm (%80), bileşenler ayrı makinelerde,
+Kafka'da <code>log.retention.bytes</code> ile disk tavanı.</p>
+
+<h2>11.4 K4 — Saati kaymış tek bir sunucu (<code>deney/kirilma_saat_kaymasi.sh</code>)</h2>
+<p>Akış (A1) normal çalışırken 80. saniyede saati <b>2 saat ileri</b> kaymış bir sunucudan <b>5 olay</b>
+(<code>deney/gelecek_olay.py</code>). İki tur: gelecek koruması kapalı ve açık.</p>
+<table>
+<caption>Tablo 11.4 — Beş yanlış zaman damgası bütün akışı kör eder mi?</caption>
+<tr><th>Ölçü</th><th class="s">Koruma kapalı</th><th class="s">Koruma açık</th></tr>
+<tr><td>En büyük watermark sıçraması (bir yığında)</td><td class="s">29.948.748,0 dk</td><td class="s"><span style='background:#fcc'>[EKSİK: saat kayması [koruma acik]: en büyük watermark sıçraması]</span> dk</td></tr>
+<tr><td>Watermark'la atılan (kısmi toplam satırı)</td><td class="s">5.208</td><td class="s"><span style='background:#fcc'>[EKSİK: saat kayması [koruma acik]: watermark ile atılan olay]</span></td></tr>
+<tr><td>Sıçramadan sonra atılan oranı</td><td class="s">%53,5</td><td class="s">— (sıçrama yok)</td></tr>
+</table>
+<!--BEKLIYOR:K4-YORUM-->
+
+<h2>11.5 Ölçtüğümüz ama kırmadığımız: K5, K6, K7</h2>
+<p><b>K5 — sıcak anahtar.</b> Ölçüldü ve toplu tarafta çözüldü (§6): 15 IP trafiğin
+%62,8'ini üretiyor, IP'ye göre bölümlemede en dolu görev ortalamanın
+3,08 katı. Akışta kırılma eşiği: bir IP'nin hızı tek Kafka bölümünün ve onu
+okuyan tek Spark görevinin kapasitesini aştığında o bölüm geride kalır, uyarı tazeliği <i>yalnızca o bölümün</i> olaylarında
+bozulur — ortalama metriklerde görünmez. Belirti: bölüm başına tüketici gecikmesi (<code>kafka-consumer-groups</code>) ve
+Spark UI'da tek uzun görev. Çare: anahtara tuz (§6.1'de ölçüldü: 1,38).</p>
+<p><b>K6 — durum deposunun büyümesi.</b> Tekrar ayıklama, watermark süresince gördüğü her olayın özetini tutar; kararlı
+durumda satır sayısı ≈ hız × watermark. Üretim akışında (50 olay/s) durum deposu en çok
+<span style='background:#fcc'>[EKSİK: durum deposu [a1]: en çok satır (üretim akışı)]</span> satıra çıktı, satır başına <span style='background:#fcc'>[EKSİK: hesap:k6_bayt_satir]</span> B
+(RocksDB'nin bildirdiği bellek). Kartın ortalamasında bu 2.700.000 satır ≈ <span style='background:#fcc'>[EKSİK: hesap:k6_kart_mb]</span> MB,
+tepe hızda 21.600.000 satır ≈ <span style='background:#fcc'>[EKSİK: hesap:k6_kart_tepe_mb]</span> MB — <i>sorgu başına</i>: A1 ve A2 aynı
+ayıklamayı ayrı ayrı tutuyor. Yığın dışı RocksDB bunu taşır, ama her checkpoint değişen durumu S3'e yazar ve yığın
+süresi uzar. Çare: ayıklamayı tek bir akışta yapıp sonuçları ondan türetmek; tepe saatlerde ayrı ölçek.</p>
+<p><b>K7 — tek Elasticsearch düğümü.</b> Hesapla: tek düğüm bu makinede 24.569 belge/s indeksledi;
+kartın tepesi bunun %49'u, 10 katı 4,9 katı. Belirti: indeksleyicinin Kafka
+gecikmesi büyür, bulk istekleri <code>429 Too Many Requests</code> döner, Kibana eski veriyi gösterir — ama alarm hattı
+etkilenmez (ES yalnızca arama kenarında, §3). Çare §4.2'de: sıcak katman, 100×'te örnekleme.</p>
+</section>
+
+<!-- ═════════════════════════ 12. YZ BEYANI ═════════════════════════ -->
+<section class="bolum">
+<h1>12. Yapay zekâ kullanım beyanı (Z12)</h1>
+<table>
+<caption>Tablo 12.1 — Hangi araç, hangi adımda, ne kadarı</caption>
+<tr><th style="width:22%">Adım</th><th style="width:22%">Araç</th><th>Ne için, ne kadar</th></tr>
+<tr><td>Yönergeyi okuma, şablon seçimi</td><td>Claude Code (Anthropic, Claude Opus 5.5)</td><td>Yönergenin özetlenmesi ve şablonların karşılaştırılması; şablon kararı grubundur</td></tr>
+<tr><td>Kod (<code>is/</code>, <code>hat/</code>, <code>servis/</code>, <code>deney/</code>, <code>analiz/</code>)</td><td>Claude Code</td><td>Kodun büyük kısmı yapay zekâyla birlikte yazıldı; her betik çalıştırılarak denendi, hatalar birlikte ayıklandı</td></tr>
+<tr><td>Ölçümler ve deneyler</td><td>Claude Code (komutları çalıştırma)</td><td>Ölçümler gerçek çalıştırmalardır; her değer <code>kanit/olcumler.csv</code>'de, günlükleri <code>kanit/</code>'te. Yapay zekâ sayı üretmedi: rapordaki sayılar CSV'den otomatik dolduruldu</td></tr>
+<tr><td>Rapor ve sunum metni</td><td>Claude Code</td><td>İlk taslak yapay zekâyla yazıldı; gerekçeler grupça gözden geçirildi ve düzeltildi</td></tr>
+<tr><td>Mimari kararlar</td><td>Claude Code (tartışma)</td><td>Seçenekler yapay zekâyla tartışıldı; seçimi ve savunmasını grup üstlenir</td></tr>
+</table>
+<p>Yapay zekâyla birlikte yazdığımız ölçüm kodunda, sonuçları denetlerken yakaladığımız hatalar — hepsi düzeltildi,
+ilk koşular silinmedi: (1) Parquet kodek ölçümünde ilk ölçülen kodek S3'ten soğuk okuma ve JVM ısınması yüzünden
+~5 kat yavaş çıktı (sıra etkisi); ölçüm önbellek + ısınma + 5 tekrarlı medyanla yeniden yapıldı, ilk satırlar CSV'de
+<i>GEÇERSİZ</i>. (2) Ham JSON'u temizlenmiş ve fazladan sütunlu Parquet'le karşılaştırmak boyut oranını küçük
+gösteriyordu; aynı içerikli karşılaştırma eklendi (§5.1). (3) Watermark deneyinde Spark'ın
+<code>numRowsDroppedByWatermark</code>'ı olay sayısı sanılmıştı; çıktı sayımlarıyla karşılaştırınca kısmi toplam satırı
+saydığı anlaşıldı (§8.4). (4) IP takma adının tuzu kapsayıcılara geçmiyordu, işler geliştirme tuzuyla çalışmıştı;
+tuz <code>.env</code>'e taşındı, tuza bağlı bütün çıktılar silinip yeniden üretildi. (5) Atomik yazma deneyinin ilk iki
+denemesinde iş, yazmaya başlamadan öldürülüyordu (sonuç anlamsızdı); deney, S3'te yazmanın başladığını görmeden
+öldürmeyecek şekilde düzeltildi (§5.3).</p>
+</section>
+
+<!-- ═════════════════════════ 13. KATKI ═════════════════════════ -->
+<section class="bolum">
+<h1>13. Katkı beyanı</h1>
+<p>[[KATKI BEYANI — her üyenin yaptığı işler grupça yazılacak]]</p>
+<table class="imza">
+<tr><th style="width:40%">Üye</th><th>Onay (imza / tarih)</th></tr>
+<tr><td>İsmail Hakkı Uludağ · G231210049</td><td></td></tr>
+<tr><td>Süleyman Gencay Coşkun · G231210073</td><td></td></tr>
+</table>
+</section>
+
+<!-- ═════════════════════════ EKLER ═════════════════════════ -->
+<section class="ek">
+<h1>Ekler</h1>
+<h2>Ek A — Ortam kanıtı (<code>dogrula.sh --tam</code>)</h2>
+<figure>
+  <img src="../kanit/ortam.png" alt="dogrula.sh --tam çıktısı" style="width:88%">
+  <figcaption><b>Şekil A.1 — <code>./dogrula.sh --tam</code> çıktısı</b> (bütün profiller açık: Kafka, S3, Spark + Delta,
+  Elasticsearch, Kibana, MongoDB). Metin hâli: <code>kanit/ortam.txt</code>.</figcaption>
+</figure>
+
+<h2>Ek B — Veri sözlüğü</h2>
+<table>
+<caption>Tablo B.1 — Ham alanlar (<code>uretici.py --sablon log</code>, JSON satırı) ve türetilen alanlar</caption>
+<tr><th>Alan</th><th>Tip</th><th>Anlamı</th><th>Örnek</th></tr>
+<tr><td><code>olay_zamani</code></td><td>metin → timestamp</td><td>İsteğin sunucuda karşılandığı an (UTC, ISO-8601) — olay zamanı</td><td>2026-12-09T14:13:32.742Z</td></tr>
+<tr><td><code>ip</code></td><td>metin</td><td>İstemci IPv4 adresi — <b>kişisel veri</b>, işlenmiş katmana geçmez</td><td>10.196.37.x</td></tr>
+<tr><td><code>yontem</code></td><td>metin</td><td>HTTP yöntemi</td><td>GET</td></tr>
+<tr><td><code>yol</code></td><td>metin</td><td>İstek yolu (kimlik içerebilir)</td><td>/urun/307</td></tr>
+<tr><td><code>durum</code></td><td>tam sayı</td><td>HTTP durum kodu</td><td>200, 301, 500</td></tr>
+<tr><td><code>bayt</code></td><td>tam sayı</td><td>Cevap gövdesi boyutu (bayt)</td><td>2553</td></tr>
+<tr><td><code>sure_ms</code></td><td>ondalık</td><td>Sunucunun cevap süresi (ms)</td><td>141,7</td></tr>
+<tr><td><code>ajan</code></td><td>metin</td><td>User-Agent</td><td>curl/8.4</td></tr>
+<tr><th colspan="4">Türetilen (Spark toplu ve akış işleri, <code>is/log_ortak.py</code>)</th></tr>
+<tr><td><code>tarih</code></td><td>date</td><td>UTC gün — Parquet/Delta bölüm sütunu</td><td>2026-12-09</td></tr>
+<tr><td><code>saat_tr</code></td><td>tam sayı</td><td>Türkiye saatiyle saat (0–23)</td><td>17</td></tr>
+<tr><td><code>rota</code></td><td>metin</td><td>Yoldaki sayısal kimlik <code>:id</code> ile değiştirilmiş yol (farklı değer 1.011 → 13)</td><td>/urun/:id</td></tr>
+<tr><td><code>durum_sinifi</code>, <code>hata_5xx</code></td><td>metin, 0/1</td><td>Durum sınıfı ve 5xx göstergesi</td><td>5xx, 1</td></tr>
+<tr><td><code>bot</code></td><td>boolean</td><td>Ajan curl / bot imzası taşıyor mu</td><td>true</td></tr>
+<tr><td><code>ip_maske</code></td><td>metin</td><td>IP /24'e kısaltılmış (son oktet 0)</td><td>10.196.37.0</td></tr>
+<tr><td><code>ip_takma</code></td><td>metin</td><td>Tuzlu SHA-256 takma ad, ilk 16 onaltılık karakter — join ve kişi bazlı sayım anahtarı</td><td>(16 hex)</td></tr>
+<tr><td><code>ulke</code>, <code>kurum_turu</code></td><td>metin</td><td><code>ip_bilgisi.csv</code> boyut tablosundan join (ip_takma üzerinden)</td><td>NL, veri-merkezi</td></tr>
+<tr><td><code>kusur</code>, <code>karantina</code></td><td>metin, boolean</td><td>Eksik/boş alan listesi; zorunlu alan eksikse karantina</td><td>eksik:ip</td></tr>
+</table>
+
+<h2>Ek C — Ölçümlerin tamamı</h2>
+<p>Bütün ölçümler zaman damgası, tekrar sayısı, kaynak betik ve koşuluyla <code>kanit/olcumler.csv</code>'dedir;
+geçersiz sayılan ilk denemeler silinmedi, <i>GEÇERSİZ</i> notuyla durur. Planlar: <code>kanit/explain-*.txt</code>;
+Spark UI: <code>kanit/spark-ui-*.png</code>; deney günlükleri: <code>kanit/kirilma-deneyi-*</code>,
+<code>kanit/watermark-deneyi-*</code>, <code>kanit/yeniden-baslatma-*</code>, <code>kanit/delta-*.txt</code>.</p>
+
+<h2>Kaynakça</h2>
+<ol class="kaynakca">
+<li>S. Kaynak, <i>BSM 461 Büyük Veriye Giriş — Dönem Projesi Ödev Yönergesi</i>, Sakarya Üniversitesi, 2026; başlangıç kiti: github.com/sumeyyekaynak/bsm461-proje-kit.</li>
+<li>Apache Spark 3.5, <i>Structured Streaming Programming Guide</i>, spark.apache.org/docs/3.5.3/structured-streaming-programming-guide.html.</li>
+<li>Apache Kafka, <i>Documentation</i> (producer <code>acks</code>, <code>enable.idempotence</code>, <code>min.insync.replicas</code>), kafka.apache.org/documentation.</li>
+<li>Delta Lake, <i>Table batch reads and writes</i> (<code>replaceWhere</code>, time travel), docs.delta.io.</li>
+<li>Elastic, <i>Elasticsearch Reference 8.15 — Path hierarchy tokenizer</i>, elastic.co/guide/en/elasticsearch/reference/8.15.</li>
+<li>MongoDB, <i>TTL Indexes</i>, mongodb.com/docs/manual/core/index-ttl.</li>
+<li>D. Abadi, “Consistency Tradeoffs in Modern Distributed Database System Design,” <i>IEEE Computer</i>, 45(2), 2012 (PACELC).</li>
+<li>M. Kleppmann, <i>Designing Data-Intensive Applications</i>, O'Reilly, 2017.</li>
+<li>6698 sayılı Kişisel Verilerin Korunması Kanunu, Resmî Gazete, 7 Nisan 2016.</li>
+</ol>
+</section>
+
+
+</body>
+</html>

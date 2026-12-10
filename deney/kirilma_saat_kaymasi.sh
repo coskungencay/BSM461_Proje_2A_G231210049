@@ -23,12 +23,5 @@ for koruma in kapali acik; do
   wait $AKIS || true
   wait || true
   echo "── koruma $koruma: yığın başına watermark ve atılan satır ──" | tee -a "$L-zaman.log"
-  python3 - "$koruma" <<'EOF' | tee -a "kanit/kirilma-deneyi-saat-kaymasi-$1-zaman.log"
-import json, sys
-k = sys.argv[1]
-for s in open(f"kanit/akis/ilerleme_k4{k}.jsonl"):
-    r = json.loads(s)
-    if r["girdi"]:
-        print(f"  yığın {r['yigin']:>3}  girdi {r['girdi']:>5}  watermark {r['watermark']}  atılan(toplam) {r['watermark_atilan']}")
-EOF
+  docker compose exec -T araclar python deney/saat_kaymasi_ozet.py --koruma "$koruma" | tee -a "$L-zaman.log"
 done

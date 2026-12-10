@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="uc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#33475b"/>
+    </marker>
+    <style>
+      .k  { stroke:#33475b; stroke-width:1.4; rx:8; }
+      .ak { fill:#eaf2fb; } .ar { fill:#f1ecf9; } .to { fill:#edf5ea; } .su { fill:#fbf4e6; }
+      .rol{ font-size:11.5px; fill:#5b6b7b; letter-spacing:.06em; font-weight:600; }
+      .ad { font-size:17px; fill:#14202b; font-weight:700; }
+      .d  { font-size:13.5px; fill:#26333f; }
+      .o  { stroke:#33475b; stroke-width:1.8; fill:none; marker-end:url(#uc); }
+      .oo { stroke:#33475b; stroke-width:1.4; fill:none; marker-end:url(#uc); stroke-dasharray:5 4; }
+      .n  { fill:#fff; stroke:#b03a2e; stroke-width:1.6; }
+      .nt { font-size:12px; font-weight:700; fill:#b03a2e; text-anchor:middle; }
+      .bs { font-size:13px; font-weight:700; fill:#5b6b7b; letter-spacing:.08em; }
+    </style>
+  </defs>
+
+  <!-- satır başlıkları -->
+  <text x="10" y="34" class="bs">AKIŞ YOLU · saniyeler içinde</text>
+  <text x="222" y="298" class="bs">ARAMA YOLU</text>
+  <text x="222" y="316" class="d" fill="#5b6b7b">canlı + geçmiş loglar</text>
+  <text x="112" y="414" class="bs">TOPLU YOL · 14 günlük geçmiş</text>
+
+  <!-- ── Akış satırı ─────────────────────────────── -->
+  <rect x="10"  y="46" width="180" height="134" class="k ak"/>
+  <text x="22" y="68"  class="rol">OLAY KAYNAĞI</text>
+  <text x="22" y="92"  class="ad">uretici.py</text>
+  <text x="22" y="114" class="d">web sunucusu logları</text>
+  <text x="22" y="134" class="d">--grup G231210049</text>
+  <text x="22" y="154" class="d">kart: 1.500 istek/s</text>
+  <text x="22" y="172" class="d">tepe ×8</text>
+
+  <rect x="210" y="46" width="180" height="134" class="k ak"/>
+  <text x="222" y="68"  class="rol">TOPLAMA</text>
+  <text x="222" y="92"  class="ad">Kafka üreticisi</text>
+  <text x="222" y="114" class="d">acks=all</text>
+  <text x="222" y="134" class="d">idempotent üretici</text>
+  <text x="222" y="154" class="d">anahtar = ip</text>
+
+  <rect x="410" y="46" width="180" height="134" class="k ak"/>
+  <text x="422" y="68"  class="rol">GÜNLÜK / KUYRUK</text>
+  <text x="422" y="92"  class="ad">Kafka 4.0 KRaft</text>
+  <text x="422" y="114" class="d">konu web-loglari</text>
+  <text x="422" y="134" class="d">6 bölüm · RF 1 (kit)</text>
+  <text x="422" y="154" class="d">saklama 72 saat</text>
+
+  <rect x="610" y="46" width="180" height="134" class="k ak"/>
+  <text x="622" y="68"  class="rol">AKIŞ İŞLEME</text>
+  <text x="622" y="92"  class="ad">Spark 3.5.3</text>
+  <text x="622" y="114" class="d">Structured Streaming</text>
+  <text x="622" y="134" class="d">A1 5xx oranı · A2 p95</text>
+  <text x="622" y="154" class="d">5 dk / 1 dk kayan</text>
+  <text x="622" y="172" class="d">wm 30 dk · tetik 10 s</text>
+
+  <rect x="810" y="46" width="180" height="134" class="k ak"/>
+  <text x="822" y="68"  class="rol">SERVİS DEPOSU</text>
+  <text x="822" y="92"  class="ad">MongoDB 7.0</text>
+  <text x="822" y="114" class="d">alarm_5xx · yavas_rota</text>
+  <text x="822" y="134" class="d">toplu_saatlik</text>
+  <text x="822" y="154" class="d">toplu_rota · TTL 30 g</text>
+
+  <!-- ── Arama satırı ────────────────────────────── -->
+  <rect x="410" y="246" width="180" height="114" class="k ar"/>
+  <text x="422" y="268" class="rol">ARAMA İNDEKSLEYİCİ</text>
+  <text x="422" y="292" class="ad">es_indeksle.py</text>
+  <text x="422" y="314" class="d">grup es-indeksleyici</text>
+  <text x="422" y="334" class="d">_id = sha1(mesaj)</text>
+  <text x="422" y="352" class="d">ofset: yazdıktan sonra</text>
+
+  <rect x="810" y="246" width="180" height="114" class="k ar"/>
+  <text x="822" y="268" class="rol">ARAMA</text>
+  <text x="822" y="292" class="ad">Elasticsearch</text>
+  <text x="822" y="314" class="d">8.15.3 · tek düğüm</text>
+  <text x="822" y="334" class="d">web-loglari-YYYY.MM.DD</text>
+  <text x="822" y="352" class="d">log-metrik (A1, A2)</text>
+
+  <!-- ── Toplu satırı ────────────────────────────── -->
+  <rect x="10"  y="426" width="180" height="134" class="k to"/>
+  <text x="22" y="448" class="rol">TOPLU KAYNAK</text>
+  <text x="22" y="472" class="ad">uretici.py --toplu</text>
+  <text x="22" y="494" class="d">3 M olay · 14 gün</text>
+  <text x="22" y="514" class="d">+ ip_bilgisi.csv</text>
+  <text x="22" y="534" class="d">(boyut tablosu)</text>
+
+  <rect x="210" y="426" width="180" height="134" class="k to"/>
+  <text x="222" y="448" class="rol">NESNE DEPOSU · HAM</text>
+  <text x="222" y="472" class="ad">SeaweedFS 4.48</text>
+  <text x="222" y="494" class="d">S3 arayüzü</text>
+  <text x="222" y="514" class="d">s3://ham/log/</text>
+  <text x="222" y="534" class="d">tarih=…/ JSONL</text>
+
+  <rect x="410" y="426" width="180" height="134" class="k to"/>
+  <text x="422" y="448" class="rol">TOPLU İŞLEME</text>
+  <text x="422" y="472" class="ad">Spark 3.5.3</text>
+  <text x="422" y="494" class="d">toplu_is.py</text>
+  <text x="422" y="514" class="d">tekrar · karantina</text>
+  <text x="422" y="534" class="d">maske · join · topla</text>
+
+  <rect x="610" y="426" width="180" height="134" class="k to"/>
+  <text x="622" y="448" class="rol">TABLO BİÇİMİ</text>
+  <text x="622" y="472" class="ad">Delta Lake 3.2.1</text>
+  <text x="622" y="494" class="d">Parquet · zstd</text>
+  <text x="622" y="514" class="d">log_olay (tarih=)</text>
+  <text x="622" y="534" class="d">+ altın tablolar</text>
+  <text x="622" y="552" class="d">+ akış bronz</text>
+
+  <rect x="810" y="426" width="180" height="134" class="k to"/>
+  <text x="822" y="448" class="rol">ANALİZ</text>
+  <text x="822" y="472" class="ad">Python</text>
+  <text x="822" y="494" class="d">analiz/grafikler.py</text>
+  <text x="822" y="514" class="d">matplotlib</text>
+  <text x="822" y="534" class="d">eşik türetme (A1)</text>
+
+  <!-- ── Sunum sütunu ────────────────────────────── -->
+  <rect x="1010" y="46" width="180" height="514" class="k su"/>
+  <text x="1022" y="68"  class="rol">SUNUM</text>
+  <text x="1022" y="92"  class="ad">Servis sorgusu</text>
+  <text x="1022" y="114" class="d">S1–S5 erişim deseni</text>
+  <text x="1022" y="134" class="d">kart: p99 ≤ 50 ms</text>
+  <line x1="1022" y1="220" x2="1178" y2="220" stroke="#c9b98f"/>
+  <text x="1022" y="292" class="ad">Kibana 8.15.3</text>
+  <text x="1022" y="314" class="d">bsm461-log-pano</text>
+  <text x="1022" y="334" class="d">yalnızca ES'ten okur</text>
+  <line x1="1022" y1="410" x2="1178" y2="410" stroke="#c9b98f"/>
+  <text x="1022" y="472" class="ad">Grafikler</text>
+  <text x="1022" y="494" class="d">rapor şekilleri</text>
+  <text x="1022" y="514" class="d">(Z10 bulguları)</text>
+
+  <!-- ── Oklar ───────────────────────────────────── -->
+  <path class="o" d="M190,113 H208"/>
+  <path class="o" d="M390,113 H408"/>
+  <path class="o" d="M590,113 H608"/>
+  <path class="o" d="M790,113 H808"/>
+  <path class="o" d="M500,180 V244"/>
+  <path class="o" d="M590,303 H808"/>
+  <path class="o" d="M700,180 V424"/>
+  <path class="o" d="M190,493 H208"/>
+  <path class="o" d="M390,493 H408"/>
+  <path class="o" d="M590,493 H608"/>
+  <path class="o" d="M790,460 H800 V160 H808"/>
+  <path class="o" d="M790,530 H808"/>
+  <path class="o" d="M990,113 H1008"/>
+  <path class="o" d="M990,303 H1008"/>
+  <path class="o" d="M990,493 H1008"/>
+  <path class="oo" d="M100,180 V424"/>
+  <path class="oo" d="M640,426 V392 H560 V362"/>
+
+  <!-- ok numaraları = garanti tablosunun satırları -->
+  <g><circle cx="199" cy="96"  r="10" class="n"/><text x="199" y="100" class="nt">1</text></g>
+  <g><circle cx="399" cy="96"  r="10" class="n"/><text x="399" y="100" class="nt">2</text></g>
+  <g><circle cx="599" cy="96"  r="10" class="n"/><text x="599" y="100" class="nt">3</text></g>
+  <g><circle cx="799" cy="96"  r="10" class="n"/><text x="799" y="100" class="nt">4</text></g>
+  <g><circle cx="516" cy="212" r="10" class="n"/><text x="516" y="216" class="nt">5</text></g>
+  <g><circle cx="750" cy="303" r="10" class="n"/><text x="750" y="307" class="nt">6</text></g>
+  <g><circle cx="700" cy="230" r="10" class="n"/><text x="700" y="234" class="nt">7</text></g>
+  <g><circle cx="199" cy="476" r="10" class="n"/><text x="199" y="480" class="nt">8</text></g>
+  <g><circle cx="399" cy="476" r="10" class="n"/><text x="399" y="480" class="nt">9</text></g>
+  <g><circle cx="599" cy="476" r="10" class="n"/><text x="599" y="480" class="nt">10</text></g>
+  <g><circle cx="800" cy="390" r="10" class="n"/><text x="800" y="394" class="nt">11</text></g>
+  <g><circle cx="999" cy="96"  r="10" class="n"/><text x="999" y="100" class="nt">12</text></g>
+  <g><circle cx="999" cy="286" r="10" class="n"/><text x="999" y="290" class="nt">13</text></g>
+
+  <!-- ok açıklamaları -->
+  <text x="714" y="272" class="d" fill="#5b6b7b">bronz</text>
+  <text x="714" y="290" class="d" fill="#5b6b7b">(bölüm+ofset)</text>
+  <text x="112" y="300" class="d" fill="#5b6b7b">aynı üretici,</text>
+  <text x="112" y="318" class="d" fill="#5b6b7b">toplu kipte</text>
+  <text x="414" y="404" class="d" fill="#5b6b7b">Parquet geri doldurma</text>
+</svg>

@@ -1,0 +1,21 @@
+18:22:12 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ akış başladı: a1_k4acik · watermark 30 dk · tetik 10 s · eşik %21.4 · gelecek koruması acik
+18:22:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11255 milliseconds
+  [a1_k4acik] yığın 1: 251 olay · 22.3 olay/s işlendi · 11252 ms · watermark 1970-01-01T00:00:00.000Z · atılan 0
+  [a1_k4acik] yığın 2: 551 olay · 56.2 olay/s işlendi · 9802 ms · watermark 2026-12-10T17:52:19.464Z · atılan 0
+18:22:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10088 milliseconds
+  [a1_k4acik] yığın 3: 501 olay · 49.7 olay/s işlendi · 10086 ms · watermark 2026-12-10T17:52:30.509Z · atılan 0
+18:23:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13091 milliseconds
+  [a1_k4acik] yığın 4: 501 olay · 38.3 olay/s işlendi · 13087 ms · watermark 2026-12-10T17:52:40.545Z · atılan 0
+  [a1_k4acik] yığın 5: 651 olay · 81.5 olay/s işlendi · 7988 ms · watermark 2026-12-10T17:52:50.584Z · atılan 0
+  [a1_k4acik] yığın 6: 401 olay · 44.9 olay/s işlendi · 8936 ms · watermark 2026-12-10T17:53:03.642Z · atılan 0
+  [a1_k4acik] yığın 7: 454 olay · 54.7 olay/s işlendi · 8299 ms · watermark 2026-12-10T17:53:11.678Z · atılan 0
+18:23:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11388 milliseconds
+  [a1_k4acik] yığın 8: 451 olay · 39.6 olay/s işlendi · 11383 ms · watermark 2026-12-10T17:53:20.715Z · atılan 0
+  [a1_k4acik] yığın 9: 555 olay · 111.8 olay/s işlendi · 4965 ms · watermark 2026-12-10T17:53:29.743Z · atılan 0
+  [a1_k4acik] yığın 10: 454 olay · 53.5 olay/s işlendi · 8486 ms · watermark 2026-12-10T17:53:40.786Z · atılan 0
+  [a1_k4acik] yığın 11: 502 olay · 60.4 olay/s işlendi · 8306 ms · watermark 2026-12-10T17:53:49.817Z · atılan 0
+  [a1_k4acik] yığın 12: 502 olay · 53.5 olay/s işlendi · 9390 ms · watermark 2026-12-10T17:53:59.857Z · atılan 0
+  [a1_k4acik] yığın 13: 501 olay · 59.1 olay/s işlendi · 8476 ms · watermark 2026-12-10T17:54:09.894Z · atılan 0
+18:24:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12415 milliseconds
+  [a1_k4acik] yığın 14: 502 olay · 40.4 olay/s işlendi · 12413 ms · watermark 2026-12-10T17:54:19.927Z · atılan 0

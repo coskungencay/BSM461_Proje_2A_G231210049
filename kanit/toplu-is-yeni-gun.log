@@ -1,0 +1,28 @@
+işlenecek günler: 2026-12-09 … 2026-12-09 (1 gün)
+ham satır 214,295 · tekrar 425 · kusurlu 422 · karantina 162
+Parquet yazıldı: s3a://islenmis/log/ (3.48 s)
+toplulaştırmalar yazıldı
++----------------+------------+-----+
+|rota            |kurum_turu  |hata |
++----------------+------------+-----+
+|/urun/:id       |veri-merkezi|23576|
+|/urun/:id       |ev          |7221 |
+|/urun/:id       |mobil       |3765 |
+|/               |veri-merkezi|3174 |
+|/giris          |veri-merkezi|3150 |
+|/urunler        |veri-merkezi|3130 |
+|/kampanya       |veri-merkezi|3125 |
+|/static/logo.png|veri-merkezi|3123 |
+|/static/app.js  |veri-merkezi|3111 |
+|/api/stok/:id   |veri-merkezi|3111 |
++----------------+------------+-----+
+only showing top 10 rows
+
+sorgu süresi 0.88 s
+analiz/veri/saatlik.csv (336 satır)
+analiz/veri/rota.csv (13 satır)
+analiz/veri/kaynak.csv (14 satır)
+analiz/veri/pencere_5dk.csv (20164 satır)
+MongoDB: toplu_saatlik 336 · toplu_rota 13 belge (upsert: 349)
+✓ toplu iş bitti (143.05 s)
+cikis 0

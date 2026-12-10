@@ -1,0 +1,110 @@
+# T2 sorgu · sort-merge join (broadcast kapalı), 8 shuffle bölümü · ayarlar: {'spark.sql.autoBroadcastJoinThreshold': '-1', 'spark.sql.shuffle.partitions': '8', 'spark.sql.adaptive.coalescePartitions.enabled': 'true'}
+
+== Physical Plan ==
+AdaptiveSparkPlan (18)
++- Sort (17)
+   +- Exchange (16)
+      +- HashAggregate (15)
+         +- Exchange (14)
+            +- HashAggregate (13)
+               +- Project (12)
+                  +- SortMergeJoin LeftOuter (11)
+                     :- Sort (5)
+                     :  +- Exchange (4)
+                     :     +- Project (3)
+                     :        +- Filter (2)
+                     :           +- Scan parquet  (1)
+                     +- Sort (10)
+                        +- Exchange (9)
+                           +- Project (8)
+                              +- Filter (7)
+                                 +- Scan csv  (6)
+
+
+(1) Scan parquet 
+Output [4]: [durum#813, rota#819, ip_takma#824, tarih#825]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/log]
+PartitionFilters: [isnotnull(tarih#825), (tarih#825 > 2026-12-02)]
+PushedFilters: [IsNotNull(durum), GreaterThanOrEqual(durum,500)]
+ReadSchema: struct<durum:int,rota:string,ip_takma:string>
+
+(2) Filter
+Input [4]: [durum#813, rota#819, ip_takma#824, tarih#825]
+Condition : (isnotnull(durum#813) AND (durum#813 >= 500))
+
+(3) Project
+Output [2]: [rota#819, ip_takma#824]
+Input [4]: [durum#813, rota#819, ip_takma#824, tarih#825]
+
+(4) Exchange
+Input [2]: [rota#819, ip_takma#824]
+Arguments: hashpartitioning(ip_takma#824, 8), ENSURE_REQUIREMENTS, [plan_id=1559]
+
+(5) Sort
+Input [2]: [rota#819, ip_takma#824]
+Arguments: [ip_takma#824 ASC NULLS FIRST], false, 0
+
+(6) Scan csv 
+Output [2]: [ip#866, kurum_turu#868]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/log/ip_bilgisi.csv]
+ReadSchema: struct<ip:string,kurum_turu:string>
+
+(7) Filter
+Input [2]: [ip#866, kurum_turu#868]
+Condition : isnotnull(substring(sha2(cast(concat(<IP_TUZ>, ip#866) as binary), 256), 1, 16))
+
+(8) Project
+Output [2]: [substring(sha2(cast(concat(<IP_TUZ>, ip#866) as binary), 256), 1, 16) AS ip_takma#872, kurum_turu#868]
+Input [2]: [ip#866, kurum_turu#868]
+
+(9) Exchange
+Input [2]: [ip_takma#872, kurum_turu#868]
+Arguments: hashpartitioning(ip_takma#872, 8), ENSURE_REQUIREMENTS, [plan_id=1560]
+
+(10) Sort
+Input [2]: [ip_takma#872, kurum_turu#868]
+Arguments: [ip_takma#872 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin
+Left keys [1]: [ip_takma#824]
+Right keys [1]: [ip_takma#872]
+Join type: LeftOuter
+Join condition: None
+
+(12) Project
+Output [2]: [rota#819, kurum_turu#868]
+Input [4]: [rota#819, ip_takma#824, ip_takma#872, kurum_turu#868]
+
+(13) HashAggregate
+Input [2]: [rota#819, kurum_turu#868]
+Keys [2]: [rota#819, kurum_turu#868]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#922L]
+Results [3]: [rota#819, kurum_turu#868, count#923L]
+
+(14) Exchange
+Input [3]: [rota#819, kurum_turu#868, count#923L]
+Arguments: hashpartitioning(rota#819, kurum_turu#868, 8), ENSURE_REQUIREMENTS, [plan_id=1567]
+
+(15) HashAggregate
+Input [3]: [rota#819, kurum_turu#868, count#923L]
+Keys [2]: [rota#819, kurum_turu#868]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#917L]
+Results [3]: [rota#819, kurum_turu#868, count(1)#917L AS hata#918L]
+
+(16) Exchange
+Input [3]: [rota#819, kurum_turu#868, hata#918L]
+Arguments: rangepartitioning(hata#918L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=1570]
+
+(17) Sort
+Input [3]: [rota#819, kurum_turu#868, hata#918L]
+Arguments: [hata#918L DESC NULLS LAST], true, 0
+
+(18) AdaptiveSparkPlan
+Output [3]: [rota#819, kurum_turu#868, hata#918L]
+Arguments: isFinalPlan=false
+
+

@@ -26,6 +26,7 @@ db.yavas_rota.create_index([("pencere_bas", -1), ("p95_ms", -1)])
 db.yavas_rota.create_index([("rota", 1), ("pencere_bas", -1)])
 db.yavas_rota.create_index("yazma_zamani", expireAfterSeconds=SAKLAMA_S)
 db.toplu_saatlik.create_index([("tarih", 1), ("saat_tr", 1)])
+db.toplu_rota.create_index([("hata_5xx", -1)])                                     # S5: en çok 5xx sıralaması
 print("✓ indeksler hazır")
 
 son_pencere = db.yavas_rota.find_one(sort=[("pencere_bas", -1)])
@@ -52,6 +53,8 @@ PLANLAR = {
     "S2 son pencerede en yavaş 5 rota": lambda: db.yavas_rota.find({"pencere_bas": P}).sort("p95_ms", -1).limit(5),
     "S3 bir rotanın son 24 saatlik p95 geçmişi":
         lambda: db.yavas_rota.find({"rota": "/api/arama", "pencere_bas": {"$gte": P - timedelta(hours=24)}}).sort("pencere_bas", 1),
+    "S4 bir günün saatlik trafik profili (toplu)": lambda: db.toplu_saatlik.find({"tarih": GUN}).sort("saat_tr", 1),
+    "S5 en çok 5xx üreten 5 rota (toplu)": lambda: db.toplu_rota.find().sort("hata_5xx", -1).limit(5),
 }
 
 

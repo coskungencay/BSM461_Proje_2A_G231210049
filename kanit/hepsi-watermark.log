@@ -1,0 +1,152 @@
+════ watermark deneyi: kart (geç oranı 0.15) ════
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~50 olay · geç oranı 0.15 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+  3.000 olay gönderildi
+  3.500 olay gönderildi
+  4.000 olay gönderildi
+  4.500 olay gönderildi
+  5.000 olay gönderildi
+  5.500 olay gönderildi
+  6.000 olay gönderildi
+  6.500 olay gönderildi
+  7.000 olay gönderildi
+  7.500 olay gönderildi
+  8.000 olay gönderildi
+  8.500 olay gönderildi
+  9.000 olay gönderildi
+  9.500 olay gönderildi
+  10.000 olay gönderildi
+  10.500 olay gönderildi
+  11.000 olay gönderildi
+  11.500 olay gönderildi
+  12.000 olay gönderildi
+  12.500 olay gönderildi
+  13.000 olay gönderildi
+  13.500 olay gönderildi
+  14.000 olay gönderildi
+  14.500 olay gönderildi
+✓ toplam 15.000 olay
+→ üretici bitti: gönderilen 15000 · konuda 15028 kayıt — Spark'ın yetişmesi bekleniyor
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -608
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm28dk",
+  "watermark_dk": 28.0,
+  "girdi": 15028,
+  "sayilan": 14944,
+  "atilan": 35,
+  "atilan_orani_%": 0.233,
+  "teorik_%": 1.017,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -56
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm30dk",
+  "watermark_dk": 30.0,
+  "girdi": 15028,
+  "sayilan": 15017,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": 17
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm30dk_tekrarsiz",
+  "watermark_dk": 30.0,
+  "girdi": 15028,
+  "sayilan": 14989,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -11
+ }
+]
+════ watermark deneyi: gec03 (geç oranı 0.3) ════
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~50 olay · geç oranı 0.3 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+  3.000 olay gönderildi
+  3.500 olay gönderildi
+  4.000 olay gönderildi
+  4.500 olay gönderildi
+  5.000 olay gönderildi
+  5.500 olay gönderildi
+  6.000 olay gönderildi
+  6.500 olay gönderildi
+  7.000 olay gönderildi
+  7.500 olay gönderildi
+  8.000 olay gönderildi
+  8.500 olay gönderildi
+  9.000 olay gönderildi
+  9.500 olay gönderildi
+  10.000 olay gönderildi
+  10.500 olay gönderildi
+  11.000 olay gönderildi
+  11.500 olay gönderildi
+  12.000 olay gönderildi
+  12.500 olay gönderildi
+  13.000 olay gönderildi
+  13.500 olay gönderildi
+  14.000 olay gönderildi
+  14.500 olay gönderildi
+✓ toplam 15.000 olay
+→ üretici bitti: gönderilen 15000 · konuda 15040 kayıt — Spark'ın yetişmesi bekleniyor
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -1265
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm28dk",
+  "watermark_dk": 28.0,
+  "girdi": 15040,
+  "sayilan": 14864,
+  "atilan": 44,
+  "atilan_orani_%": 0.293,
+  "teorik_%": 2.034,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -136
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm30dk",
+  "watermark_dk": 30.0,
+  "girdi": 15040,
+  "sayilan": 15032,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": 32
+ },
+ {
+  "etiket": "gec03",
+  "sorgu": "wm30dk_tekrarsiz",
+  "watermark_dk": 30.0,
+  "girdi": 15040,
+  "sayilan": 14992,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -8
+ }
+]

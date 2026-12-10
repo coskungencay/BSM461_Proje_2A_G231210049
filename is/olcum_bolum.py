@@ -19,7 +19,7 @@ from hat.olcum import kaydet
 from log_ortak import SEMA
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--tekrar", type=int, default=3)
+ap.add_argument("--tekrar", type=int, default=5)
 a = ap.parse_args()
 spark = (SparkSession.builder.appName("olcum-bolum")
          .config("spark.sql.adaptive.coalescePartitions.enabled", "false")   # 8 bölüm sabit kalsın: çarpıklık görünsün
@@ -72,7 +72,7 @@ for ad, anahtar in [("önce: partitionBy(ip)", ["ip_takma"]), ("sonra: partition
         t = time.time()
         ardisik(anahtar)
         sureler.append(time.time() - t)
-    kaydet("Z3", f"IP başına ardışık aralık işi · {ad}", statistics.mean(sureler), "s", a.tekrar,
+    kaydet("Z3", f"IP başına ardışık aralık işi · {ad}", statistics.median(sureler), "s", a.tekrar,
            f"shuffle 8 bölüm, AQE birleştirme kapalı · {[round(x, 2) for x in sureler]}")
     gorev = olay.repartition(8, *anahtar).groupBy(F.spark_partition_id().alias("p")).count().collect()
     s = [r["count"] for r in gorev]

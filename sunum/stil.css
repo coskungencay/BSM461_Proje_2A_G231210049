@@ -1,0 +1,30 @@
+@page { size: 338.67mm 190.5mm; margin: 0; }
+:root { --mavi: #2f5d8c; --koyu: #17202a; --kirmizi: #c23b3b; --turuncu: #d9822b; --gri: #6b7280; --zemin: #f7f8fa; --cizgi: #dde2e8; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: var(--koyu); }
+.slayt { width: 338.67mm; height: 190.5mm; padding: 13mm 16mm 11mm; position: relative; overflow: hidden; break-after: page; background: #fff; }
+.slayt::after { content: attr(data-no); position: absolute; right: 12mm; bottom: 6mm; font-size: 9pt; color: var(--gri); }
+.slayt .ust { position: absolute; left: 16mm; bottom: 6mm; font-size: 9pt; color: var(--gri); }
+h1 { font-size: 27pt; margin: 0 0 4mm; letter-spacing: -.01em; }
+h2 { font-size: 21pt; margin: 0 0 5mm; color: var(--mavi); letter-spacing: -.01em; }
+h3 { font-size: 14pt; margin: 0 0 2mm; }
+p, li { font-size: 13.5pt; line-height: 1.38; }
+ul { margin: 0; padding-left: 7mm; }
+li { margin-bottom: 2mm; }
+.kucuk, .kucuk li, .kucuk p { font-size: 11pt; }
+.not { font-size: 10pt; color: var(--gri); }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; align-items: start; }
+.iki-genis { display: grid; grid-template-columns: 1.35fr 1fr; gap: 9mm; align-items: start; }
+.kutu { background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 3mm; padding: 4mm 5mm; }
+.kutu.kirmizi { border-left: 4px solid var(--kirmizi); }
+.kutu.mavi { border-left: 4px solid var(--mavi); }
+.sayi { font-size: 30pt; font-weight: 700; color: var(--mavi); line-height: 1; }
+.sayi.kirmizi { color: var(--kirmizi); }
+.sayi-alt { font-size: 10.5pt; color: var(--gri); margin-top: 1.5mm; }
+table { border-collapse: collapse; width: 100%; font-size: 11.5pt; }
+th, td { border-bottom: 1px solid var(--cizgi); padding: 1.6mm 2.5mm; text-align: left; vertical-align: top; }
+th { color: var(--gri); font-weight: 600; font-size: 10pt; text-transform: uppercase; letter-spacing: .03em; }
+td.s { text-align: right; font-variant-numeric: tabular-nums; }
+img { max-width: 100%; }
+.kim { display: inline-block; font-size: 9.5pt; background: #eef2f6; color: var(--mavi); padding: .6mm 2.5mm; border-radius: 2mm; margin-left: 3mm; vertical-align: middle; font-weight: 600; }
+code { font-family: "JetBrains Mono", Menlo, monospace; font-size: .9em; background: #f0f2f5; padding: 0 1.2mm; border-radius: 1mm; }

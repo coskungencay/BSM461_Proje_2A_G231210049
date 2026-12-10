@@ -1,0 +1,58 @@
+indekslerdeki son olay: 2026-12-09T23:59:59.223Z
+belge sayısı: 2,991,337
+'/api/stok/45' → yol_hiyerarsi: ['/api', '/api/stok', '/api/stok/45']
+'/api/stok/45' → standard: ['api', 'stok', '45']
+
+# Aynı sorgu iki analizörle: '/api/stok' altındaki istekler
+  match yol.hiyerarsi = '/api/stok' → 154,011 belge
+  match yol.standart = '/api/stok' → 308,148 belge
+  doğru cevap (keyword prefix '/api/stok/') → 154,011 belge
+
+# Arama: son 24 saat · /api altı · 5xx · >1000 ms · 10.22.0.0/16 bloğu
+{"bool": {"filter": [{"range": {"olay_zamani": {"gte": "2026-12-09T23:59:59.223Z||-1d"}}}, {"match": {"yol.hiyerarsi": "/api"}}, {"term": {"durum_sinifi": "5xx"}}, {"range": {"sure_ms": {"gt": 1000}}}, {"term": {"ip": "10.22.0.0/16"}}]}}
+  13 sonuç (77 ms); en yavaş 5:
+    {'olay_zamani': '2026-12-09T05:40:58.474Z', 'ip': '10.22.239.0', 'yol': '/api/arama', 'durum': 500, 'sure_ms': 4477.5, 'kurum_turu': 'veri-merkezi'}
+    {'olay_zamani': '2026-12-09T06:50:42.882Z', 'ip': '10.22.239.0', 'yol': '/api/arama', 'durum': 500, 'sure_ms': 2392.8, 'kurum_turu': 'veri-merkezi'}
+    {'olay_zamani': '2026-12-09T20:40:58.675Z', 'ip': '10.22.239.0', 'yol': '/api/arama', 'durum': 500, 'sure_ms': 2006.0, 'kurum_turu': 'veri-merkezi'}
+    {'olay_zamani': '2026-12-09T03:09:26.582Z', 'ip': '10.22.239.0', 'yol': '/api/arama', 'durum': 500, 'sure_ms': 1622.7, 'kurum_turu': 'veri-merkezi'}
+    {'olay_zamani': '2026-12-09T03:04:56.165Z', 'ip': '10.22.239.0', 'yol': '/api/arama', 'durum': 503, 'sure_ms': 1504.9, 'kurum_turu': 'veri-merkezi'}
+
+# Toplama: son 24 saat — saatlik 5xx oranı ve rota başına p95 (181 ms)
+  2026-12-09T00:00:00.000Z  istek  1,299  5xx %6.0
+  2026-12-09T01:00:00.000Z  istek  1,266  5xx %5.3
+  2026-12-09T02:00:00.000Z  istek  2,572  5xx %6.2
+  2026-12-09T03:00:00.000Z  istek  3,923  5xx %18.5
+  2026-12-09T04:00:00.000Z  istek  6,495  5xx %6.1
+  2026-12-09T05:00:00.000Z  istek  9,276  5xx %6.1
+  2026-12-09T06:00:00.000Z  istek 10,465  5xx %6.5
+  2026-12-09T07:00:00.000Z  istek 10,571  5xx %5.7
+  2026-12-09T08:00:00.000Z  istek 10,618  5xx %5.7
+  2026-12-09T09:00:00.000Z  istek 11,848  5xx %6.0
+  2026-12-09T10:00:00.000Z  istek 10,601  5xx %6.2
+  2026-12-09T11:00:00.000Z  istek 10,565  5xx %5.8
+  2026-12-09T12:00:00.000Z  istek 10,344  5xx %5.9
+  2026-12-09T13:00:00.000Z  istek 10,419  5xx %5.9
+  2026-12-09T14:00:00.000Z  istek 11,730  5xx %5.8
+  2026-12-09T15:00:00.000Z  istek 13,125  5xx %5.6
+  2026-12-09T16:00:00.000Z  istek 15,705  5xx %6.1
+  2026-12-09T17:00:00.000Z  istek 16,970  5xx %6.1
+  2026-12-09T18:00:00.000Z  istek 17,059  5xx %5.9
+  2026-12-09T19:00:00.000Z  istek 13,178  5xx %6.2
+  2026-12-09T20:00:00.000Z  istek  7,869  5xx %5.6
+  2026-12-09T21:00:00.000Z  istek  3,888  5xx %6.5
+  2026-12-09T22:00:00.000Z  istek  2,617  5xx %6.2
+  2026-12-09T23:00:00.000Z  istek  1,305  5xx %5.6
+  rota p95 (ms):
+    /api/arama          617.0 ms  (11,081 istek)
+    /urunler            405.5 ms  (11,171 istek)
+    /urun/:id           208.0 ms  (81,902 istek)
+    /sepet              136.2 ms  (11,021 istek)
+    /giris              135.1 ms  (11,047 istek)
+    /odeme              134.1 ms  (10,795 istek)
+    /static/logo.png    133.8 ms  (10,791 istek)
+    /yardim             132.7 ms  (11,010 istek)
+    /api/stok/:id       132.5 ms  (10,798 istek)
+    /                   130.9 ms  (11,012 istek)
+    /kampanya           130.2 ms  (10,871 istek)
+    /hesabim            129.3 ms  (11,130 istek)
+    /static/app.js      128.3 ms  (11,079 istek)

@@ -22,7 +22,7 @@ sys.path.insert(0, "/kit")
 from pyspark.sql import SparkSession, functions as F
 from pyspark import StorageLevel
 
-from hat.proje import (HAM, BOYUT_IP, PARQUET, DELTA, KARANTINA, SAATLIK, ROTA, KAYNAK, PENCERE5, GRUP)
+from hat.proje import (HAM, BOYUT_IP, PARQUET, DELTA, KARANTINA, SAATLIK, ROTA, KAYNAK, PENCERE5, GRUP, gizle)
 from hat.olcum import kaydet
 from log_ortak import ayristir, zenginlestir_ve_maskele, boyut_ip
 
@@ -36,7 +36,6 @@ ap.add_argument("--mongo-yok", action="store_true")
 a = ap.parse_args()
 
 spark = (SparkSession.builder.appName("toplu-log")
-         .config("spark.sql.sources.partitionOverwriteMode", "dynamic")
          .config("spark.sql.parquet.compression.codec", a.kodek)
          .getOrCreate())
 spark.sparkContext.setLogLevel("WARN")
@@ -103,9 +102,9 @@ temiz = temiz.repartition("tarih")
 t1 = time.time()
 yazici = temiz.write.mode("overwrite").partitionBy("tarih")
 if a.gun:
-    yazici.parquet(PARQUET)            # dinamik bölüm üzerine yazma: yalnızca o günün klasörü değişir
+    yazici.option("partitionOverwriteMode", "dynamic").parquet(PARQUET)   # yalnızca o günün klasörü değişir
 else:
-    yazici.option("partitionOverwriteMode", "static").parquet(PARQUET)
+    yazici.parquet(PARQUET)
 parquet_sure = sure(t1)
 print(f"Parquet yazıldı: {PARQUET} ({parquet_sure} s)")
 
@@ -177,7 +176,7 @@ if not a.gun:
     with open("/kit/kanit/explain-1.txt", "w", encoding="utf-8") as f:
         f.write("# Sorgu: son 7 günde 5xx hatalarını rota × kurum türüne göre say, çoktan aza sırala\n")
         f.write("# Kaynak: is/toplu_is.py §6 · spark.sql.shuffle.partitions=8 · AQE açık (varsayılan)\n\n")
-        f.write(tampon.getvalue())
+        f.write(gizle(tampon.getvalue()))            # plan tuzu düz metin içerir — depoya girmesin
     print("explain → kanit/explain-1.txt")
 t1 = time.time()
 sorgu.show(10, truncate=False)

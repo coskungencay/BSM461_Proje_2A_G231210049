@@ -1,0 +1,53 @@
+işlenecek günler: 2026-11-26 … 2026-12-08 (13 gün)
+ham satır 2,785,705 · tekrar 5,689 · kusurlu 5,547 · karantina 2,387
+  📏 [Z10] ham satır sayısı: 2785705 satır  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] birebir tekrar eden satır: 5689 satır  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] tekrar oranı: 0.2042 %  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusurlu kayıt (eksik ya da boş alan): 5547 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] karantinaya alınan kayıt: 2387 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:ajan: 393 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:bayt: 403 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:durum: 392 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:ip: 387 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:sure_ms: 394 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:yol: 419 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur bos:yontem: 387 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:ajan: 422 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:bayt: 377 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:durum: 388 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:ip: 366 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:sure_ms: 386 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:yol: 408 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] kusur eksik:yontem: 425 kayıt  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+16:39:50 WARN TaskMemoryManager: Failed to allocate a page (33554432 bytes), try again.
+Parquet yazıldı: s3a://islenmis/log/ (24.77 s)
+  📏 [Z5] temizle + maskele + Parquet yaz süresi: 24.77 s  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z7] Parquet → Delta yazma süresi: 15.55 s  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+  📏 [Z10] temiz olay sayısı: 2777629 olay  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+toplulaştırmalar yazıldı
+explain → kanit/explain-1.txt
++-------------+------------+-----+
+|rota         |kurum_turu  |hata |
++-------------+------------+-----+
+|/urun/:id    |veri-merkezi|23369|
+|/urun/:id    |ev          |7206 |
+|/urun/:id    |mobil       |3725 |
+|/            |veri-merkezi|3170 |
+|/giris       |veri-merkezi|3142 |
+|/kampanya    |veri-merkezi|3120 |
+|/urunler     |veri-merkezi|3119 |
+|/odeme       |veri-merkezi|3106 |
+|/sepet       |veri-merkezi|3100 |
+|/api/stok/:id|veri-merkezi|3099 |
++-------------+------------+-----+
+only showing top 10 rows
+
+sorgu süresi 1.72 s
+analiz/veri/saatlik.csv (312 satır)
+analiz/veri/rota.csv (13 satır)
+analiz/veri/kaynak.csv (14 satır)
+analiz/veri/pencere_5dk.csv (18724 satır)
+✓ toplu iş bitti (137.56 s)
+  📏 [Z5] toplu iş toplam süre: 137.56 s  · grup G231210049 · local[*] · 10 çekirdek · kodek zstd
+Spark UI http://localhost:4040 — 100 s açık
+cikis 0

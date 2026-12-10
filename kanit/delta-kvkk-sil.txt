@@ -1,0 +1,4 @@
+silme talebi: ip_takma=003519ac750a5ca9 (200 satır)
+önceki sürüm 1
+güncel sürümde: 0 satır
+versionAsOf 1: 200 satır (hâlâ okunabiliyor)

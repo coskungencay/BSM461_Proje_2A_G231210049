@@ -1,0 +1,162 @@
+18:00:34 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:00:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:00:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:00:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:00:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:00:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ deney başladı: sorgular canlı, üretici başlatılabilir
+  okunan ofsetler: {'wm2dk': 0, 'wm10dk': 0, 'wm20dk': 0, 'wm28dk': 0, 'wm30dk': 0, 'wm30dk_tekrarsiz': 0} / hedef None
+  okunan ofsetler: {'wm2dk': 101, 'wm10dk': 101, 'wm20dk': 152, 'wm28dk': 101, 'wm30dk': 101, 'wm30dk_tekrarsiz': 152} / hedef None
+  okunan ofsetler: {'wm2dk': 101, 'wm10dk': 101, 'wm20dk': 152, 'wm28dk': 101, 'wm30dk': 101, 'wm30dk_tekrarsiz': 152} / hedef None
+  okunan ofsetler: {'wm2dk': 603, 'wm10dk': 603, 'wm20dk': 603, 'wm28dk': 603, 'wm30dk': 603, 'wm30dk_tekrarsiz': 603} / hedef None
+  okunan ofsetler: {'wm2dk': 603, 'wm10dk': 603, 'wm20dk': 603, 'wm28dk': 603, 'wm30dk': 603, 'wm30dk_tekrarsiz': 603} / hedef None
+  okunan ofsetler: {'wm2dk': 1103, 'wm10dk': 1103, 'wm20dk': 1103, 'wm28dk': 1103, 'wm30dk': 1103, 'wm30dk_tekrarsiz': 1103} / hedef None
+  okunan ofsetler: {'wm2dk': 1103, 'wm10dk': 1103, 'wm20dk': 1103, 'wm28dk': 1103, 'wm30dk': 1103, 'wm30dk_tekrarsiz': 1103} / hedef None
+  okunan ofsetler: {'wm2dk': 1604, 'wm10dk': 1604, 'wm20dk': 1604, 'wm28dk': 1604, 'wm30dk': 1604, 'wm30dk_tekrarsiz': 1604} / hedef None
+  okunan ofsetler: {'wm2dk': 1604, 'wm10dk': 1604, 'wm20dk': 1604, 'wm28dk': 1604, 'wm30dk': 1604, 'wm30dk_tekrarsiz': 1604} / hedef None
+  okunan ofsetler: {'wm2dk': 2105, 'wm10dk': 2105, 'wm20dk': 2105, 'wm28dk': 2105, 'wm30dk': 2105, 'wm30dk_tekrarsiz': 2105} / hedef None
+  okunan ofsetler: {'wm2dk': 2105, 'wm10dk': 2105, 'wm20dk': 2105, 'wm28dk': 2105, 'wm30dk': 2105, 'wm30dk_tekrarsiz': 2105} / hedef None
+  okunan ofsetler: {'wm2dk': 2605, 'wm10dk': 2605, 'wm20dk': 2605, 'wm28dk': 2605, 'wm30dk': 2605, 'wm30dk_tekrarsiz': 2605} / hedef None
+  okunan ofsetler: {'wm2dk': 2605, 'wm10dk': 2605, 'wm20dk': 2605, 'wm28dk': 2605, 'wm30dk': 2605, 'wm30dk_tekrarsiz': 2605} / hedef None
+  okunan ofsetler: {'wm2dk': 3109, 'wm10dk': 3109, 'wm20dk': 3109, 'wm28dk': 3109, 'wm30dk': 3109, 'wm30dk_tekrarsiz': 3109} / hedef None
+  okunan ofsetler: {'wm2dk': 3109, 'wm10dk': 3109, 'wm20dk': 3109, 'wm28dk': 3109, 'wm30dk': 3109, 'wm30dk_tekrarsiz': 3109} / hedef None
+  okunan ofsetler: {'wm2dk': 3610, 'wm10dk': 3610, 'wm20dk': 3610, 'wm28dk': 3610, 'wm30dk': 3610, 'wm30dk_tekrarsiz': 3610} / hedef None
+  okunan ofsetler: {'wm2dk': 3610, 'wm10dk': 3610, 'wm20dk': 3610, 'wm28dk': 3610, 'wm30dk': 3610, 'wm30dk_tekrarsiz': 3610} / hedef None
+  okunan ofsetler: {'wm2dk': 4110, 'wm10dk': 4110, 'wm20dk': 4110, 'wm28dk': 4110, 'wm30dk': 4110, 'wm30dk_tekrarsiz': 4110} / hedef None
+  okunan ofsetler: {'wm2dk': 4110, 'wm10dk': 4110, 'wm20dk': 4110, 'wm28dk': 4110, 'wm30dk': 4110, 'wm30dk_tekrarsiz': 4110} / hedef None
+  okunan ofsetler: {'wm2dk': 4613, 'wm10dk': 4613, 'wm20dk': 4613, 'wm28dk': 4613, 'wm30dk': 4613, 'wm30dk_tekrarsiz': 4613} / hedef None
+  okunan ofsetler: {'wm2dk': 4613, 'wm10dk': 4613, 'wm20dk': 5115, 'wm28dk': 4613, 'wm30dk': 5115, 'wm30dk_tekrarsiz': 4613} / hedef None
+  okunan ofsetler: {'wm2dk': 5115, 'wm10dk': 5115, 'wm20dk': 5115, 'wm28dk': 5115, 'wm30dk': 5115, 'wm30dk_tekrarsiz': 5115} / hedef None
+  okunan ofsetler: {'wm2dk': 5115, 'wm10dk': 5615, 'wm20dk': 5115, 'wm28dk': 5115, 'wm30dk': 5115, 'wm30dk_tekrarsiz': 5115} / hedef None
+  okunan ofsetler: {'wm2dk': 5615, 'wm10dk': 5615, 'wm20dk': 5615, 'wm28dk': 5615, 'wm30dk': 5615, 'wm30dk_tekrarsiz': 5615} / hedef None
+  okunan ofsetler: {'wm2dk': 5615, 'wm10dk': 5615, 'wm20dk': 5615, 'wm28dk': 5615, 'wm30dk': 5615, 'wm30dk_tekrarsiz': 5615} / hedef None
+  okunan ofsetler: {'wm2dk': 6116, 'wm10dk': 6116, 'wm20dk': 6116, 'wm28dk': 6116, 'wm30dk': 6116, 'wm30dk_tekrarsiz': 6116} / hedef None
+  okunan ofsetler: {'wm2dk': 6116, 'wm10dk': 6116, 'wm20dk': 6116, 'wm28dk': 6116, 'wm30dk': 6116, 'wm30dk_tekrarsiz': 6116} / hedef None
+  okunan ofsetler: {'wm2dk': 6618, 'wm10dk': 6618, 'wm20dk': 6618, 'wm28dk': 6618, 'wm30dk': 6618, 'wm30dk_tekrarsiz': 6618} / hedef None
+  okunan ofsetler: {'wm2dk': 6618, 'wm10dk': 6618, 'wm20dk': 6618, 'wm28dk': 6618, 'wm30dk': 6618, 'wm30dk_tekrarsiz': 6618} / hedef None
+  okunan ofsetler: {'wm2dk': 7118, 'wm10dk': 7118, 'wm20dk': 7118, 'wm28dk': 7118, 'wm30dk': 7118, 'wm30dk_tekrarsiz': 7118} / hedef None
+  okunan ofsetler: {'wm2dk': 7118, 'wm10dk': 7118, 'wm20dk': 7118, 'wm28dk': 7118, 'wm30dk': 7118, 'wm30dk_tekrarsiz': 7118} / hedef None
+  okunan ofsetler: {'wm2dk': 7620, 'wm10dk': 7620, 'wm20dk': 7620, 'wm28dk': 7620, 'wm30dk': 7620, 'wm30dk_tekrarsiz': 7620} / hedef None
+  okunan ofsetler: {'wm2dk': 7620, 'wm10dk': 7620, 'wm20dk': 7620, 'wm28dk': 7620, 'wm30dk': 7620, 'wm30dk_tekrarsiz': 7620} / hedef None
+  okunan ofsetler: {'wm2dk': 8120, 'wm10dk': 8120, 'wm20dk': 8120, 'wm28dk': 8120, 'wm30dk': 8120, 'wm30dk_tekrarsiz': 8120} / hedef None
+  okunan ofsetler: {'wm2dk': 8120, 'wm10dk': 8120, 'wm20dk': 8120, 'wm28dk': 8120, 'wm30dk': 8120, 'wm30dk_tekrarsiz': 8120} / hedef None
+  okunan ofsetler: {'wm2dk': 8620, 'wm10dk': 8620, 'wm20dk': 8620, 'wm28dk': 8620, 'wm30dk': 8620, 'wm30dk_tekrarsiz': 8620} / hedef None
+  okunan ofsetler: {'wm2dk': 8620, 'wm10dk': 8620, 'wm20dk': 8620, 'wm28dk': 8620, 'wm30dk': 8620, 'wm30dk_tekrarsiz': 8620} / hedef None
+  okunan ofsetler: {'wm2dk': 9120, 'wm10dk': 9120, 'wm20dk': 9120, 'wm28dk': 9120, 'wm30dk': 9120, 'wm30dk_tekrarsiz': 9120} / hedef None
+  okunan ofsetler: {'wm2dk': 9120, 'wm10dk': 9120, 'wm20dk': 9120, 'wm28dk': 9120, 'wm30dk': 9120, 'wm30dk_tekrarsiz': 9120} / hedef None
+  okunan ofsetler: {'wm2dk': 9621, 'wm10dk': 9621, 'wm20dk': 9621, 'wm28dk': 9621, 'wm30dk': 9621, 'wm30dk_tekrarsiz': 9621} / hedef None
+  okunan ofsetler: {'wm2dk': 9621, 'wm10dk': 9621, 'wm20dk': 9621, 'wm28dk': 9621, 'wm30dk': 9621, 'wm30dk_tekrarsiz': 9621} / hedef None
+  okunan ofsetler: {'wm2dk': 10122, 'wm10dk': 10122, 'wm20dk': 10122, 'wm28dk': 10122, 'wm30dk': 10122, 'wm30dk_tekrarsiz': 10122} / hedef None
+  okunan ofsetler: {'wm2dk': 10122, 'wm10dk': 10122, 'wm20dk': 10122, 'wm28dk': 10122, 'wm30dk': 10122, 'wm30dk_tekrarsiz': 10122} / hedef None
+  okunan ofsetler: {'wm2dk': 10573, 'wm10dk': 10573, 'wm20dk': 10573, 'wm28dk': 10573, 'wm30dk': 10573, 'wm30dk_tekrarsiz': 10573} / hedef None
+  okunan ofsetler: {'wm2dk': 10573, 'wm10dk': 11074, 'wm20dk': 10573, 'wm28dk': 11074, 'wm30dk': 11074, 'wm30dk_tekrarsiz': 10573} / hedef None
+  okunan ofsetler: {'wm2dk': 11074, 'wm10dk': 11074, 'wm20dk': 11074, 'wm28dk': 11074, 'wm30dk': 11074, 'wm30dk_tekrarsiz': 11074} / hedef None
+  okunan ofsetler: {'wm2dk': 11074, 'wm10dk': 11074, 'wm20dk': 11574, 'wm28dk': 11574, 'wm30dk': 11574, 'wm30dk_tekrarsiz': 11074} / hedef None
+  okunan ofsetler: {'wm2dk': 11574, 'wm10dk': 11574, 'wm20dk': 11574, 'wm28dk': 11574, 'wm30dk': 11574, 'wm30dk_tekrarsiz': 11574} / hedef None
+  okunan ofsetler: {'wm2dk': 11574, 'wm10dk': 11574, 'wm20dk': 11574, 'wm28dk': 11574, 'wm30dk': 11574, 'wm30dk_tekrarsiz': 11574} / hedef None
+  okunan ofsetler: {'wm2dk': 12074, 'wm10dk': 12074, 'wm20dk': 12074, 'wm28dk': 12074, 'wm30dk': 12074, 'wm30dk_tekrarsiz': 12074} / hedef None
+  okunan ofsetler: {'wm2dk': 12074, 'wm10dk': 12575, 'wm20dk': 12074, 'wm28dk': 12074, 'wm30dk': 12575, 'wm30dk_tekrarsiz': 12074} / hedef None
+  okunan ofsetler: {'wm2dk': 12575, 'wm10dk': 12575, 'wm20dk': 12575, 'wm28dk': 12575, 'wm30dk': 12575, 'wm30dk_tekrarsiz': 12575} / hedef None
+  okunan ofsetler: {'wm2dk': 12575, 'wm10dk': 12575, 'wm20dk': 13075, 'wm28dk': 13075, 'wm30dk': 13075, 'wm30dk_tekrarsiz': 12575} / hedef None
+  okunan ofsetler: {'wm2dk': 13075, 'wm10dk': 13075, 'wm20dk': 13075, 'wm28dk': 13075, 'wm30dk': 13075, 'wm30dk_tekrarsiz': 13075} / hedef None
+  okunan ofsetler: {'wm2dk': 13575, 'wm10dk': 13575, 'wm20dk': 13075, 'wm28dk': 13075, 'wm30dk': 13075, 'wm30dk_tekrarsiz': 13575} / hedef None
+  okunan ofsetler: {'wm2dk': 13575, 'wm10dk': 13575, 'wm20dk': 13575, 'wm28dk': 13575, 'wm30dk': 13575, 'wm30dk_tekrarsiz': 13575} / hedef None
+  okunan ofsetler: {'wm2dk': 13575, 'wm10dk': 14075, 'wm20dk': 14075, 'wm28dk': 13575, 'wm30dk': 14075, 'wm30dk_tekrarsiz': 13575} / hedef None
+  okunan ofsetler: {'wm2dk': 14075, 'wm10dk': 14075, 'wm20dk': 14075, 'wm28dk': 14075, 'wm30dk': 14075, 'wm30dk_tekrarsiz': 14075} / hedef None
+  okunan ofsetler: {'wm2dk': 14575, 'wm10dk': 14575, 'wm20dk': 14075, 'wm28dk': 14075, 'wm30dk': 14575, 'wm30dk_tekrarsiz': 14075} / hedef None
+  okunan ofsetler: {'wm2dk': 14575, 'wm10dk': 14575, 'wm20dk': 14575, 'wm28dk': 14575, 'wm30dk': 14575, 'wm30dk_tekrarsiz': 14575} / hedef None
+→ üretici bitti: konuda 15028 kayıt, üretici 'gönderilen' 15000
+  okunan ofsetler: {'wm2dk': 15028, 'wm10dk': 14575, 'wm20dk': 15028, 'wm28dk': 15028, 'wm30dk': 14575, 'wm30dk_tekrarsiz': 14575} / hedef 15028
+  okunan ofsetler: {'wm2dk': 15028, 'wm10dk': 15028, 'wm20dk': 15028, 'wm28dk': 15028, 'wm30dk': 15028, 'wm30dk_tekrarsiz': 15028} / hedef 15028
+  📏 [Z8] watermark deneyi [kart] wm2dk: sayıma girmeyen: 713 olay  · geç oranı 0.15 · watermark 2 dk · girdi 15028
+  📏 [Z8] watermark deneyi [kart] wm2dk: sayıma girmeyen oranı: 4.744 %  · geç oranı 0.15 · watermark 2 dk · teorik %14.237
+  📏 [Z8] watermark deneyi [kart] wm2dk: çıktıdaki toplam: 13142 olay  · geç oranı 0.15 · watermark 2 dk · üreticinin gönderdiği 15000
+  📏 [Z8] watermark deneyi [kart] wm10dk: sayıma girmeyen: 497 olay  · geç oranı 0.15 · watermark 10 dk · girdi 15028
+  📏 [Z8] watermark deneyi [kart] wm10dk: sayıma girmeyen oranı: 3.307 %  · geç oranı 0.15 · watermark 10 dk · teorik %10.169
+  📏 [Z8] watermark deneyi [kart] wm10dk: çıktıdaki toplam: 13715 olay  · geç oranı 0.15 · watermark 10 dk · üreticinin gönderdiği 15000
+  📏 [Z8] watermark deneyi [kart] wm20dk: sayıma girmeyen: 239 olay  · geç oranı 0.15 · watermark 20 dk · girdi 15028
+  📏 [Z8] watermark deneyi [kart] wm20dk: sayıma girmeyen oranı: 1.59 %  · geç oranı 0.15 · watermark 20 dk · teorik %5.085
+  📏 [Z8] watermark deneyi [kart] wm20dk: çıktıdaki toplam: 14392 olay  · geç oranı 0.15 · watermark 20 dk · üreticinin gönderdiği 15000
+  📏 [Z8] watermark deneyi [kart] wm28dk: sayıma girmeyen: 35 olay  · geç oranı 0.15 · watermark 28 dk · girdi 15028
+  📏 [Z8] watermark deneyi [kart] wm28dk: sayıma girmeyen oranı: 0.233 %  · geç oranı 0.15 · watermark 28 dk · teorik %1.017
+  📏 [Z8] watermark deneyi [kart] wm28dk: çıktıdaki toplam: 14944 olay  · geç oranı 0.15 · watermark 28 dk · üreticinin gönderdiği 15000
+  📏 [Z8] watermark deneyi [kart] wm30dk: sayıma girmeyen: 0 olay  · geç oranı 0.15 · watermark 30 dk · girdi 15028
+  📏 [Z8] watermark deneyi [kart] wm30dk: sayıma girmeyen oranı: 0.0 %  · geç oranı 0.15 · watermark 30 dk · teorik %0.0
+  📏 [Z8] watermark deneyi [kart] wm30dk: çıktıdaki toplam: 15017 olay  · geç oranı 0.15 · watermark 30 dk · üreticinin gönderdiği 15000
+  📏 [Z8] watermark deneyi [kart] wm30dk_tekrarsiz: sayıma girmeyen: 0 olay  · geç oranı 0.15 · watermark 30 dk · tekrar ayıklı · girdi 15028
+  📏 [Z8] watermark deneyi [kart] wm30dk_tekrarsiz: sayıma girmeyen oranı: 0.0 %  · geç oranı 0.15 · watermark 30 dk · tekrar ayıklı · teorik %0.0
+  📏 [Z8] watermark deneyi [kart] wm30dk_tekrarsiz: çıktıdaki toplam: 14989 olay  · geç oranı 0.15 · watermark 30 dk · tekrar ayıklı · üreticinin gönderdiği 15000
+[
+ {
+  "etiket": "kart",
+  "sorgu": "wm2dk",
+  "watermark_dk": 2.0,
+  "girdi": 15028,
+  "sayilan": 13142,
+  "atilan": 713,
+  "atilan_orani_%": 4.744,
+  "teorik_%": 14.237,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -1858
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm10dk",
+  "watermark_dk": 10.0,
+  "girdi": 15028,
+  "sayilan": 13715,
+  "atilan": 497,
+  "atilan_orani_%": 3.307,
+  "teorik_%": 10.169,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -1285
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm20dk",
+  "watermark_dk": 20.0,
+  "girdi": 15028,
+  "sayilan": 14392,
+  "atilan": 239,
+  "atilan_orani_%": 1.59,
+  "teorik_%": 5.085,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -608
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm28dk",
+  "watermark_dk": 28.0,
+  "girdi": 15028,
+  "sayilan": 14944,
+  "atilan": 35,
+  "atilan_orani_%": 0.233,
+  "teorik_%": 1.017,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -56
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm30dk",
+  "watermark_dk": 30.0,
+  "girdi": 15028,
+  "sayilan": 15017,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": 17
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm30dk_tekrarsiz",
+  "watermark_dk": 30.0,
+  "girdi": 15028,
+  "sayilan": 14989,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -11
+ }
+]

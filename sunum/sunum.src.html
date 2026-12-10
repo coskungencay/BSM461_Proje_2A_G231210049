@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>BSM461_Proje_2A_G231210049_sunum</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+  .sema img { width: 100%; margin-top: -2mm; }
+  .zaman { position: absolute; right: 16mm; top: 13mm; font-size: 10pt; color: var(--gri); }
+  .demo li { font-size: 12.5pt; }
+  .buyuk-tablo td, .buyuk-tablo th { font-size: 12.5pt; }
+</style>
+</head>
+<body>
+
+<!-- 0–2 dk · şema -->
+<section class="slayt" data-no="1">
+  <h2 style="margin-bottom:1mm">Web sunucu log analizi — doldurulmuş omurga <span class="kim">İsmail</span></h2>
+  <div class="sema"><img src="../rapor/mimari.svg" alt="Doldurulmuş omurga şeması"></div>
+  <div class="ust">BSM 461 · Şablon 1 · 2A · G231210049 — İsmail Hakkı Uludağ (G231210049) · Süleyman Gencay Coşkun (G231210073)</div>
+  <div class="zaman">0:00–2:00</div>
+</section>
+
+<section class="slayt" data-no="2">
+  <h2>Ne soruyoruz, kart ne istiyor? <span class="kim">İsmail</span></h2>
+  <div class="iki">
+    <div>
+      <h3>Akış (30 s içinde)</h3>
+      <ul>
+        <li><b>A1</b> Son 5 dk'da 5xx oranı eşiği (%{{seçilen A1 eşiği|1}}) aştı mı?</li>
+        <li><b>A2</b> Son 5 dk'da en yavaş rota hangisi?</li>
+      </ul>
+      <h3 style="margin-top:5mm">Toplu (14 gün)</h3>
+      <ul>
+        <li><b>T1</b> Trafik ve hata patlamaları günün hangi saatinde?</li>
+        <li><b>T2</b> En çok hata üreten rota ve kaynak; bot payı?</li>
+      </ul>
+    </div>
+    <div class="kutu mavi">
+      <h3>Senaryo kartı</h3>
+      <table>
+        <tr><td>Ortalama / tepe</td><td class="s">1.500 / 12.000 istek/s</td></tr>
+        <tr><td>Uyarı süresi</td><td class="s">≤ 30 s</td></tr>
+        <tr><td>Geç veri</td><td class="s">%15, ≤ 30 dk</td></tr>
+        <tr><td>Kayıp sınırı</td><td class="s">≤ %1</td></tr>
+        <tr><td>Saklama</td><td class="s">30 gün → ~{{hesap:saklanan_ham_gb|0}} GB ham</td></tr>
+        <tr><td>Servis p99</td><td class="s">≤ 50 ms</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 2–5 dk · iki karar -->
+<section class="slayt" data-no="3">
+  <h2>Karar 1 — watermark 30 dk + update kipi <span class="kim">Gencay</span></h2>
+  <div class="zaman">2:00–3:30</div>
+  <div class="iki-genis">
+    <div>
+      <p>Kayıp ≈ 0,15 × (30 − W) ÷ 29,5 ≤ %1 → <b>W ≥ {{hesap:wm_alt_sinir_dk|1}} dk</b>. 30 dk seçtik.</p>
+      <p><code>append</code> kipinde uyarı watermark kadar gecikirdi (~35 dk). <code>update</code> kipi her 10 s'de güncel değeri
+      yazar; geç olay pencereyi sonradan düzeltir (Mongo upsert).</p>
+      <table class="buyuk-tablo">
+        <tr><th>Watermark</th><th class="s">Kart (%15 geç)</th><th class="s">%30 geç</th></tr>
+        <tr><td>2 dk</td><td class="s">%{{hesap:wm_kayip_kart_2|1}}</td><td class="s">%{{hesap:wm_kayip_gec03_2|1}}</td></tr>
+        <tr><td>20 dk</td><td class="s">%{{hesap:wm_kayip_kart_20|1}}</td><td class="s">%{{hesap:wm_kayip_gec03_20|1}}</td></tr>
+        <tr><td>28 dk</td><td class="s">%{{hesap:wm_kayip_kart_28|2}}</td><td class="s">%{{hesap:wm_kayip_gec03_28|2}}</td></tr>
+        <tr><td><b>30 dk</b></td><td class="s"><b>%{{hesap:wm_kayip_kart_30|2}}</b></td><td class="s"><b>%{{hesap:wm_kayip_gec03_30|2}}</b></td></tr>
+      </table>
+      <p class="not">Canlı deney: aynı Kafka akışı, beş watermark sorgusu; sayıma girmeyen = 30 dk'nın saydığı − W'nın saydığı olay.</p>
+    </div>
+    <div class="kutu">
+      <div class="sayi">{{uyarı tazeliği p99 (üretim akışı)|1}} s</div>
+      <div class="sayi-alt">uyarı tazeliği p99 (son olayın varışından Mongo'ya yazılana kadar) · kart sınırı 30 s</div>
+      <div class="sayi" style="margin-top:7mm">{{[yeniden başlatma (SIGKILL)] kayıp (Kafka − farklı bölüm/ofset)|0}} / {{[yeniden başlatma (SIGKILL)] iki kez yazılan (bronz − farklı bölüm/ofset)|0}}</div>
+      <div class="sayi-alt">SIGKILL + yeniden başlatma sonrası kayıp / çift yazılan kayıt (checkpoint + Delta havuzu + upsert)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slayt" data-no="4">
+  <h2>Karar 2 — toplu çıktı Delta tablosu, Parquet + zstd <span class="kim">İsmail</span></h2>
+  <div class="zaman">3:30–5:00</div>
+  <div class="iki">
+    <div>
+      <h3>Yarıda öldürülen 9 M satırlık üzerine yazma</h3>
+      <table class="buyuk-tablo">
+        <tr><th></th><th>Delta</th><th>Düz Parquet</th></tr>
+        <tr><td>Okuyunca</td><td><b>{{yarıda kesilen yazmadan sonra okunan satır · delta|b}} satır</b> (eski sürüm)</td><td><b>okunamıyor</b> — eski veri silinmiş</td></tr>
+        <tr><td>Klasörde</td><td>{{hesap:atomik_delta_yetim|0}} commit edilmemiş dosya (görünmez)</td><td>{{hesap:atomik_parquet_dosya|0}} yarım dosya <code>_temporary/</code></td></tr>
+      </table>
+      <p class="kucuk" style="margin-top:3mm">S3'te yeniden adlandırma yok: <code>overwrite</code> önce siler, sonra yazar. Delta'da yazma
+      tek bir günlük nesnesiyle görünür olur.</p>
+    </div>
+    <div>
+      <h3>Biçim ve kodek</h3>
+      <table class="buyuk-tablo">
+        <tr><td>JSON → Parquet (aynı içerik)</td><td class="s"><b>{{JSON ÷ Parquet boyut oranı (aynı içerik)|1}} kat</b> küçük</td></tr>
+        <tr><td>Sorgunun okuduğu bayt</td><td class="s">{{okunan bayt oranı JSON ÷ Parquet|0}} kat az</td></tr>
+        <tr><td>zstd ÷ snappy boyut</td><td class="s">%{{hesap:zstd_snappy_tasarruf|0}} küçük</td></tr>
+        <tr><td>KVKK: DELETE sonrası eski sürüm</td><td class="s">{{VACUUM öncesi: silinen kişinin eski sürümdeki satırı|0}} satır hâlâ var → VACUUM</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5–7 dk · canlı demo -->
+<section class="slayt" data-no="5">
+  <h2>Canlı demo <span class="kim">Gencay</span></h2>
+  <div class="zaman">5:00–7:00</div>
+  <div class="iki-genis">
+    <ol class="demo">
+      <li><code>./calistir.sh akis</code> — üretici → Kafka → Spark akış işi (10 s tetik)</li>
+      <li>Spark günlüğünde yığınlar: girdi, watermark, atılan</li>
+      <li>MongoDB: <code>alarm_5xx</code> son pencere ve <code>gecikme_s</code></li>
+      <li>Kibana panosu <code>bsm461-log-pano</code>: 5xx oranı, rota p95, arama</li>
+      <li>ES arama: <code>/api</code> altı, 5xx, &gt; 1 s, <code>10.22.0.0/16</code></li>
+    </ol>
+    <div class="kutu"><img src="../kanit/kibana-pano.png" alt="Kibana panosu"><div class="sayi-alt">Yedek: canlı demo çalışmazsa panonun ekran görüntüsü</div></div>
+  </div>
+</section>
+
+<!-- 7–9 dk · kırılma -->
+<section class="slayt" data-no="6">
+  <h2>Nerede kırılır? — denediklerimiz <span class="kim">İsmail</span></h2>
+  <div class="zaman">7:00–9:00</div>
+  <!--BEKLIYOR:SUNUM-KIRILMA-->
+</section>
+
+<!-- 9–10 dk · bulgu -->
+<section class="slayt" data-no="7">
+  <h2>Bulgu — hata patlaması her gün bir saate sıkışıyor <span class="kim">Gencay</span></h2>
+  <div class="zaman">9:00–10:00</div>
+  <div class="iki-genis">
+    <img src="../kanit/grafik-1-saat-deseni.png" alt="Saat × gün 5xx oranı">
+    <div>
+      <div class="sayi kirmizi">%{{hesap:gunluk_tepe_min|0}}–%{{hesap:gunluk_tepe_max|0}}</div>
+      <div class="sayi-alt">günün en kötü saatinde 5xx oranı · olağan saatlerde %{{patlama saatleri dışında 5xx oranı|1}}</div>
+      <p style="margin-top:6mm">Saat günden güne değişiyor: sabit saatli bir kural yakalayamaz, <b>akış alarmı gerekir</b>.
+      Eşik %{{seçilen A1 eşiği|1}}: 14 günde pencerelerin %{{eşiği aşan pencere oranı (14 gün)|2}}'i alarm veriyor.</p>
+      <p class="kucuk">Ayrıca: trafiğin %{{trafik payı · veri-merkezi|0}}'i 15 IP'den, %{{bot trafiği oranı (ajan alanına göre)|0}}'ü bot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slayt" data-no="8">
+  <h2>Sorular</h2>
+  <p>Depo: <code>github.com/coskungencay/BSM461_Proje_2A_G231210049</code> — <code>./calistir.sh kur</code> ile sıfırdan.</p>
+  <p>Her sayı <code>kanit/olcumler.csv</code>'de: zaman, değer, birim, tekrar, betik, koşul.</p>
+  <div class="ust">İsmail Hakkı Uludağ · Süleyman Gencay Coşkun</div>
+</section>
+
+</body>
+</html>

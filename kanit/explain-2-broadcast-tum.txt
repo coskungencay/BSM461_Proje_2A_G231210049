@@ -1,0 +1,78 @@
+# zenginleştirme join · broadcast hash join, 8 shuffle bölümü · ayarlar: {'spark.sql.autoBroadcastJoinThreshold': '10485760', 'spark.sql.shuffle.partitions': '8', 'spark.sql.adaptive.coalescePartitions.enabled': 'true'}
+
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- BroadcastHashJoin LeftOuter BuildRight (7)
+               :- Project (2)
+               :  +- Scan parquet  (1)
+               +- BroadcastExchange (6)
+                  +- Project (5)
+                     +- Filter (4)
+                        +- Scan csv  (3)
+
+
+(1) Scan parquet 
+Output [4]: [saat_tr#2324, hata_5xx#2327, ip_takma#2330, tarih#2331]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/log]
+ReadSchema: struct<saat_tr:int,hata_5xx:int,ip_takma:string>
+
+(2) Project
+Output [3]: [saat_tr#2324, hata_5xx#2327, ip_takma#2330]
+Input [4]: [saat_tr#2324, hata_5xx#2327, ip_takma#2330, tarih#2331]
+
+(3) Scan csv 
+Output [2]: [ip#2348, kurum_turu#2350]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/log/ip_bilgisi.csv]
+ReadSchema: struct<ip:string,kurum_turu:string>
+
+(4) Filter
+Input [2]: [ip#2348, kurum_turu#2350]
+Condition : isnotnull(substring(sha2(cast(concat(<IP_TUZ>, ip#2348) as binary), 256), 1, 16))
+
+(5) Project
+Output [2]: [substring(sha2(cast(concat(<IP_TUZ>, ip#2348) as binary), 256), 1, 16) AS ip_takma#2354, kurum_turu#2350]
+Input [2]: [ip#2348, kurum_turu#2350]
+
+(6) BroadcastExchange
+Input [2]: [ip_takma#2354, kurum_turu#2350]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=4853]
+
+(7) BroadcastHashJoin
+Left keys [1]: [ip_takma#2330]
+Right keys [1]: [ip_takma#2354]
+Join type: LeftOuter
+Join condition: None
+
+(8) Project
+Output [3]: [saat_tr#2324, hata_5xx#2327, kurum_turu#2350]
+Input [5]: [saat_tr#2324, hata_5xx#2327, ip_takma#2330, ip_takma#2354, kurum_turu#2350]
+
+(9) HashAggregate
+Input [3]: [saat_tr#2324, hata_5xx#2327, kurum_turu#2350]
+Keys [2]: [kurum_turu#2350, saat_tr#2324]
+Functions [2]: [partial_count(1), partial_sum(hata_5xx#2327)]
+Aggregate Attributes [2]: [count#2408L, sum#2409L]
+Results [4]: [kurum_turu#2350, saat_tr#2324, count#2410L, sum#2411L]
+
+(10) Exchange
+Input [4]: [kurum_turu#2350, saat_tr#2324, count#2410L, sum#2411L]
+Arguments: hashpartitioning(kurum_turu#2350, saat_tr#2324, 8), ENSURE_REQUIREMENTS, [plan_id=4858]
+
+(11) HashAggregate
+Input [4]: [kurum_turu#2350, saat_tr#2324, count#2410L, sum#2411L]
+Keys [2]: [kurum_turu#2350, saat_tr#2324]
+Functions [2]: [count(1), sum(hata_5xx#2327)]
+Aggregate Attributes [2]: [count(1)#2400L, sum(hata_5xx#2327)#2402L]
+Results [4]: [kurum_turu#2350, saat_tr#2324, count(1)#2400L AS istek#2401L, sum(hata_5xx#2327)#2402L AS hata#2403L]
+
+(12) AdaptiveSparkPlan
+Output [4]: [kurum_turu#2350, saat_tr#2324, istek#2401L, hata#2403L]
+Arguments: isFinalPlan=false
+
+

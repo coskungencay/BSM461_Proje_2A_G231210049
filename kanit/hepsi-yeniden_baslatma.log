@@ -1,0 +1,22 @@
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+→ [1] akış işi başlıyor (bronz + a1), checkpoint s3a://islenmis/_checkpoint/akis_yb/
+→ [2] üretici: 240 s, saniyede 50 olay
+→ [3] 21:13:46 akış işi SIGKILL ile öldürülüyor (yığın ortasında olabilir)
+→ [4] 21:14:20 aynı checkpoint ile yeniden başlıyor
+→ [5] üretici bitti (gönderilen 12000); işin yetişmesi için 60 s
+→ [6] doğrulama
+Kafka 12,029 · bronz 12,029 · farklı (bölüm, ofset) 12,029 · farklı mesaj 12,000
+  📏 [Z8] [yeniden başlatma (SIGKILL)] Kafka'daki kayıt: 12029 kayıt  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] bronz tablodaki satır: 12029 satır  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] kayıp (Kafka − farklı bölüm/ofset): 0 kayıt  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] iki kez yazılan (bronz − farklı bölüm/ofset): 0 satır  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] farklı mesaj (üretici tekrarı ayıklanmış): 12000 mesaj  · deney: yeniden başlatma (SIGKILL) · üretici 'gönderilen' 12000
+  📏 [Z8] [yeniden başlatma (SIGKILL)] üretici gönderilen − farklı mesaj: 0 olay  · deney: yeniden başlatma (SIGKILL)
+A1 pencereleri: MongoDB 39 · bronzdan 39 · ortak 39 · farklı 0
+  📏 [Z8] [yeniden başlatma (SIGKILL)] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap: 0 pencere  · 39 ortak pencere karşılaştırıldı
+  [bronz_yb] yığın 11: 502 olay · 79.1 olay/s işlendi · 6345 ms · watermark None · atılan 0
+  [bronz_yb] yığın 12: 2507 olay · 1170.4 olay/s işlendi · 2142 ms · watermark None · atılan 0
+  [a1_yb] yığın 11: 2709 olay · 401.7 olay/s işlendi · 6744 ms · watermark 2026-12-10T17:43:39.523Z · atılan 0
+  [a1_yb] yığın 12: 300 olay · 64.0 olay/s işlendi · 4691 ms · watermark 2026-12-10T17:44:33.723Z · atılan 0
+  [bronz_yb] yığın 13: 500 olay · 118.9 olay/s işlendi · 4205 ms · watermark None · atılan 0

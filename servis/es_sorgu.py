@@ -34,8 +34,10 @@ yaz(f"indekslerdeki son olay: {son}")
 yaz(f"belge sayısı: {es.count(index=IDX)['count']:,}")
 
 # ── 1. Analizör: aynı yol nasıl belirteçlere ayrılıyor? ───────────────────
+# _analyze joker (*) kabul etmez: şablonun uygulandığı somut bir günlük indeks verilir (analizör tanımı oradadır)
+somut = sorted(es.indices.get(index=IDX).keys())[-1]
 for alan, analizor in [("hiyerarsi", "yol_hiyerarsi"), ("standart", "standard")]:
-    b = es.indices.analyze(index="web-loglari-*", analyzer=analizor, text="/api/stok/45")["tokens"]
+    b = es.indices.analyze(index=somut, analyzer=analizor, text="/api/stok/45")["tokens"]
     yaz(f"'/api/stok/45' → {analizor}: {[t['token'] for t in b]}")
 
 yaz("\n# Aynı sorgu iki analizörle: '/api/stok' altındaki istekler")

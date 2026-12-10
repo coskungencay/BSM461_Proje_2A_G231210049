@@ -11,6 +11,7 @@ import csv, os, sys, socket
 from datetime import datetime, timezone
 
 DOSYA = os.environ.get("OLCUM_DOSYASI", "/kit/kanit/olcumler.csv")
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # depo kökü (kapsayıcıda /kit)
 ALANLAR = ["zaman_utc", "bilesen", "olcum", "deger", "birim", "tekrar", "kaynak", "kosul"]
 
 
@@ -23,7 +24,7 @@ def kaydet(bilesen, olcum, deger, birim, tekrar=1, kosul=""):
     satir = {
         "zaman_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "bilesen": bilesen, "olcum": olcum, "deger": deger, "birim": birim, "tekrar": tekrar,
-        "kaynak": os.path.relpath(os.path.abspath(sys.argv[0]), "/kit") if sys.argv and sys.argv[0] else socket.gethostname(),
+        "kaynak": os.path.relpath(os.path.abspath(sys.argv[0]), KOK) if sys.argv and sys.argv[0] else socket.gethostname(),
         "kosul": kosul,
     }
     with open(DOSYA, "a", newline="", encoding="utf-8") as f:

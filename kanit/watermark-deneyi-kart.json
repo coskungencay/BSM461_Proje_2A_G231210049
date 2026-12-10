@@ -1,0 +1,74 @@
+[
+ {
+  "etiket": "kart",
+  "sorgu": "wm2dk",
+  "watermark_dk": 2.0,
+  "girdi": 15028,
+  "sayilan": 13142,
+  "atilan": 713,
+  "atilan_orani_%": 4.744,
+  "teorik_%": 14.237,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -1858
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm10dk",
+  "watermark_dk": 10.0,
+  "girdi": 15028,
+  "sayilan": 13715,
+  "atilan": 497,
+  "atilan_orani_%": 3.307,
+  "teorik_%": 10.169,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -1285
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm20dk",
+  "watermark_dk": 20.0,
+  "girdi": 15028,
+  "sayilan": 14392,
+  "atilan": 239,
+  "atilan_orani_%": 1.59,
+  "teorik_%": 5.085,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -608
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm28dk",
+  "watermark_dk": 28.0,
+  "girdi": 15028,
+  "sayilan": 14944,
+  "atilan": 35,
+  "atilan_orani_%": 0.233,
+  "teorik_%": 1.017,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -56
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm30dk",
+  "watermark_dk": 30.0,
+  "girdi": 15028,
+  "sayilan": 15017,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": 17
+ },
+ {
+  "etiket": "kart",
+  "sorgu": "wm30dk_tekrarsiz",
+  "watermark_dk": 30.0,
+  "girdi": 15028,
+  "sayilan": 14989,
+  "atilan": 0,
+  "atilan_orani_%": 0.0,
+  "teorik_%": 0.0,
+  "gonderilen": 15000,
+  "cikti_eksi_gonderilen": -11
+ }
+]

@@ -1,0 +1,32 @@
+  📏 [Z3] [ip (özet)] farklı anahtar sayısı: 2001 anahtar
+  📏 [Z3] [ip (özet)] en büyük anahtarın payı: 23.9122 %
+  📏 [Z3] [ip (özet)] 8 bölümde en dolu ÷ ortalama: 3.0778 kat
+  📏 [Z3] [rota] farklı anahtar sayısı: 13 anahtar
+  📏 [Z3] [rota] en büyük anahtarın payı: 38.4462 %
+  📏 [Z3] [rota] 8 bölümde en dolu ÷ ortalama: 3.0757 kat
+  📏 [Z3] [yol] farklı anahtar sayısı: 1011 anahtar
+  📏 [Z3] [yol] en büyük anahtarın payı: 5.1528 %
+  📏 [Z3] [yol] 8 bölümde en dolu ÷ ortalama: 1.6596 kat
+  📏 [Z3] [tarih] farklı anahtar sayısı: 14 anahtar
+  📏 [Z3] [tarih] en büyük anahtarın payı: 7.1442 %
+  📏 [Z3] [tarih] 8 bölümde en dolu ÷ ortalama: 1.7145 kat
+  📏 [Z3] [saat_tr] farklı anahtar sayısı: 24 anahtar
+  📏 [Z3] [saat_tr] en büyük anahtarın payı: 7.9899 %
+  📏 [Z3] [saat_tr] 8 bölümde en dolu ÷ ortalama: 1.7175 kat
+  📏 [Z3] [durum] farklı anahtar sayısı: 6 anahtar
+  📏 [Z3] [durum] en büyük anahtarın payı: 80.0126 %
+  📏 [Z3] [durum] 8 bölümde en dolu ÷ ortalama: 6.775 kat
+  📏 [Z3] [ip + tarih (bileşik)] farklı anahtar sayısı: 27957 anahtar
+  📏 [Z3] [ip + tarih (bileşik)] en büyük anahtarın payı: 1.7181 %
+  📏 [Z3] [ip + tarih (bileşik)] 8 bölümde en dolu ÷ ortalama: 1.3996 kat
+  📏 [Z3] [ip + tuz(8)] farklı anahtar sayısı: 16007 anahtar
+  📏 [Z3] [ip + tuz(8)] en büyük anahtarın payı: 3.0048 %
+  📏 [Z3] [ip + tuz(8)] 8 bölümde en dolu ÷ ortalama: 1.3825 kat
+  📏 [Z3] en yoğun 15 IP'nin trafik payı: 62.7735 %
+  📏 [Z3] IP başına ardışık aralık işi · önce: partitionBy(ip): 2.3966 s  (n=5)  · shuffle 8 bölüm, AQE birleştirme kapalı · [2.4, 2.58, 2.09, 2.56, 1.85]
+  📏 [Z3] görev başına satır en çok ÷ ortalama · önce: partitionBy(ip): 3.0778 kat
+  📏 [Z3] IP başına ardışık aralık işi · sonra: partitionBy(ip, tarih): 2.0458 s  (n=5)  · shuffle 8 bölüm, AQE birleştirme kapalı · [1.99, 1.87, 2.33, 2.05, 2.49]
+  📏 [Z3] görev başına satır en çok ÷ ortalama · sonra: partitionBy(ip, tarih): 1.2866 kat
+  📏 [Z3] 5xx sayısı · tekrar ayıklanmadan: 193357 olay
+  📏 [Z3] 5xx sayısı · tekrar ayıklandıktan sonra: 192941 olay
+  📏 [Z3] tekrarın 5xx sayısına etkisi: 0.2156 %

@@ -1,0 +1,10 @@
+21:19:14 → 5 gelecek zamanlı olay (+120 dk)
+✓ 5 olay gönderildi: olay_zamani = şimdi + 120 dk (2026-12-10T20:19:14.503Z)
+── koruma kapali: yığın başına watermark ve atılan satır ──
+koruma kapali: 20 dolu yığın · en büyük watermark sıçraması 29948748.0 dk (yığın 2)
+  sıçramadan sonra: girdi 9732 · watermark ile atılan 5208
+  bütün deney: girdi 10033 · atılan 5208
+  📏 [Z11] saat kayması [koruma kapali]: en büyük watermark sıçraması: 29948747.9833 dk  · 5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın
+  📏 [Z11] saat kayması [koruma kapali]: watermark ile atılan olay: 5208 olay  · 5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · girdi 10033
+  📏 [Z11] saat kayması [koruma kapali]: atılan oranı: 51.9087 %  · 5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın
+  📏 [Z11] saat kayması [koruma kapali]: sıçramadan sonra atılan oranı: 53.5142 %  · 5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · sıçrama sonrası girdi 9732

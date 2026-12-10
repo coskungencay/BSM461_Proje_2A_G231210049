@@ -1,0 +1,9 @@
+Kafka 12,029 · bronz 12,029 · farklı (bölüm, ofset) 12,029 · farklı mesaj 12,000
+  📏 [Z8] [yeniden başlatma (SIGKILL)] Kafka'daki kayıt: 12029 kayıt  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] bronz tablodaki satır: 12029 satır  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] kayıp (Kafka − farklı bölüm/ofset): 0 kayıt  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] iki kez yazılan (bronz − farklı bölüm/ofset): 0 satır  · deney: yeniden başlatma (SIGKILL)
+  📏 [Z8] [yeniden başlatma (SIGKILL)] farklı mesaj (üretici tekrarı ayıklanmış): 12000 mesaj  · deney: yeniden başlatma (SIGKILL) · üretici 'gönderilen' 12000
+  📏 [Z8] [yeniden başlatma (SIGKILL)] üretici gönderilen − farklı mesaj: 0 olay  · deney: yeniden başlatma (SIGKILL)
+A1 pencereleri: MongoDB 39 · bronzdan 39 · ortak 39 · farklı 0
+  📏 [Z8] [yeniden başlatma (SIGKILL)] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap: 0 pencere  · 39 ortak pencere karşılaştırıldı

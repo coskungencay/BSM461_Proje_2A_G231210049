@@ -1,0 +1,7 @@
+boyut tablosu: 2000 IP (özetlenmiş)
+✓ 2,991,337 belge indekslendi, 0 hata · 121.8 s · indekslerde 2,991,337 belge
+  📏 [Z9] Parquet → ES geçmiş indeksleme süresi: 121.7519 s  · 2991337 belge · 4 iş parçacığı · 5000'lik bulk
+  📏 [Z9] ES indeksleme hızı: 24569.1202 belge/s  · tek düğüm ES 8.15, 768 MB yığın
+  📏 [Z9] ES'teki log belgesi: 2991337 belge
+  📏 [Z9] ES web-loglari-* toplam boyut: 485.7499 MB
+cikis 0

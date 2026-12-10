@@ -7,9 +7,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 CHROME=${CHROME:-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}
 UI=http://localhost:4040
+PROFIL=$(mktemp -d)   # geçici Chrome profili; çıkışta silinir (Caches altında scoped_dir birikmesin)
+trap 'rm -rf "$PROFIL"' EXIT
 until curl -sf "$UI/api/v1/applications" >/dev/null; do sleep 2; done
 APP=$(curl -s "$UI/api/v1/applications" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['id'])")
-cek() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size="$3" --virtual-time-budget=4000 \
+cek() { "$CHROME" --headless=new --user-data-dir="$PROFIL" --disable-gpu --hide-scrollbars --window-size="$3" --virtual-time-budget=4000 \
           --screenshot="$2" "$1" 2>/dev/null; echo "✓ $2"; }
 cek "$UI/jobs/" kanit/spark-ui-isler.png 1600,1100
 cek "$UI/stages/" kanit/spark-ui-asamalar.png 1600,1400

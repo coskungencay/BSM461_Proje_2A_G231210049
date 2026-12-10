@@ -1,0 +1,24 @@
+18:12:05 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:12:06 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ akış başladı: bronz_yb, a1_yb · watermark 30 dk · tetik 10 s · eşik %21.4 · gelecek koruması acik
+  [bronz_yb] yığın 1: 150 olay · 20.6 olay/s işlendi · 7266 ms · watermark None · atılan 0
+  [bronz_yb] yığın 2: 502 olay · 140.5 olay/s işlendi · 3572 ms · watermark None · atılan 0
+  [a1_yb] yığın 1: 301 olay · 31.2 olay/s işlendi · 9655 ms · watermark 1970-01-01T00:00:00.000Z · atılan 0
+18:12:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12135 milliseconds
+  [a1_yb] yığın 2: 501 olay · 41.3 olay/s işlendi · 12133 ms · watermark 2026-12-10T17:42:12.125Z · atılan 0
+  [bronz_yb] yığın 3: 501 olay · 60.4 olay/s işlendi · 8298 ms · watermark None · atılan 0
+  [a1_yb] yığın 3: 601 olay · 101.4 olay/s işlendi · 5925 ms · watermark 2026-12-10T17:42:22.165Z · atılan 0
+  [bronz_yb] yığın 4: 501 olay · 198.1 olay/s işlendi · 2529 ms · watermark None · atılan 0
+  [a1_yb] yığın 4: 301 olay · 40.2 olay/s işlendi · 7483 ms · watermark 2026-12-10T17:42:34.226Z · atılan 0
+  [bronz_yb] yığın 5: 501 olay · 109.2 olay/s işlendi · 4588 ms · watermark None · atılan 0
+18:13:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11888 milliseconds
+  [a1_yb] yığın 5: 451 olay · 37.9 olay/s işlendi · 11886 ms · watermark 2026-12-10T17:42:40.242Z · atılan 0
+  [bronz_yb] yığın 6: 500 olay · 72.4 olay/s işlendi · 6906 ms · watermark None · atılan 0
+  [a1_yb] yığın 6: 601 olay · 77.2 olay/s işlendi · 7781 ms · watermark 2026-12-10T17:42:49.271Z · atılan 0
+  [bronz_yb] yığın 7: 503 olay · 84.8 olay/s işlendi · 5929 ms · watermark None · atılan 0
+  [a1_yb] yığın 7: 402 olay · 40.2 olay/s işlendi · 9991 ms · watermark 2026-12-10T17:43:01.357Z · atılan 0
+  [bronz_yb] yığın 8: 502 olay · 102.7 olay/s işlendi · 4889 ms · watermark None · atılan 0
+  [a1_yb] yığın 8: 502 olay · 58.4 olay/s işlendi · 8592 ms · watermark 2026-12-10T17:43:09.393Z · atılan 0
+  [bronz_yb] yığın 9: 500 olay · 85.4 olay/s işlendi · 5856 ms · watermark None · atılan 0
+  [a1_yb] yığın 9: 500 olay · 71.6 olay/s işlendi · 6985 ms · watermark 2026-12-10T17:43:19.434Z · atılan 0
+  [a1_yb] yığın 10: 504 olay · 98.9 olay/s işlendi · 5098 ms · watermark 2026-12-10T17:43:29.471Z · atılan 0

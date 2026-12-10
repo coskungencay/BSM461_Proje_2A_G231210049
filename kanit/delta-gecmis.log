@@ -1,0 +1,11 @@
+sürüm 0  2026-12-10 16:40:20  WRITE    parametre={'mode': 'Overwrite', 'partitionBy': '["tarih"]'} eklenen_satır=2777629 silinen_satır=- eklenen_dosya=13 çıkarılan_dosya=-
+sürüm 1  2026-12-10 16:43:42  WRITE    parametre={'mode': 'Overwrite', 'partitionBy': '[]', 'predicate': "tarih = '2026-12-09'"} eklenen_satır=213708 silinen_satır=0 eklenen_dosya=1 çıkarılan_dosya=0
+sürüm 2  2026-12-10 17:26:38  DELETE   parametre={'predicate': '["(ip_takma#1213 = 003519ac750a5ca9)"]'} eklenen_satır=- silinen_satır=200 eklenen_dosya=14 çıkarılan_dosya=14
+
+# zaman yolculuğu (versionAsOf):
+  versionAsOf 0: 2,777,629 satır, 13 gün
+  📏 [Z7] Delta sürüm 0 satır sayısı (zaman yolculuğu): 2777629 satır  · 13 gün · WRITE
+  versionAsOf 1: 2,991,337 satır, 14 gün
+  📏 [Z7] Delta sürüm 1 satır sayısı (zaman yolculuğu): 2991337 satır  · 14 gün · WRITE
+  versionAsOf 2: 2,991,137 satır, 14 gün
+  📏 [Z7] Delta sürüm 2 satır sayısı (zaman yolculuğu): 2991137 satır  · 14 gün · DELETE

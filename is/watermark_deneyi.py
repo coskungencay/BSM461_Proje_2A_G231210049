@@ -94,6 +94,15 @@ while time.time() - bas < 3600:
         break
 
 gmax, gmin = KART["gec_en_fazla_dk"] * 60, 30
+# Temiz olay sayısı (sorguların toplamaya giren girdisi): konuyu toplu okuyup aynı temizlikten geçirerek.
+# numRowsDroppedByWatermark OLAY saymaz: toplama öncesi kısmi toplanmış satırları sayar (pencere × bölüm başına bir).
+# Bu yüzden asıl kayıp ölçüsü: temiz olay − çıktıda sayılan.
+ham = (spark.read.format("kafka").option("kafka.bootstrap.servers", "kafka:29092").option("subscribe", KONU)
+       .option("startingOffsets", "earliest").option("endingOffsets", "latest").load()
+       .select(F.col("value").cast("string").alias("value"), F.col("timestamp").alias("islem_zamani")))
+temiz = zenginlestir_ve_maskele(ayristir(ham).withColumn("ozet", F.xxhash64("value")).drop("value")) \
+    .filter(~F.col("karantina")).count()
+print(f"→ konudaki temiz olay: {temiz}", flush=True)
 satirlar = []
 for ad, w, q in sorgular:
     ilerleme = q.recentProgress
@@ -107,11 +116,17 @@ for ad, w, q in sorgular:
              "cikti_eksi_gonderilen": sayilan - a.gonderilen if a.gonderilen else None}
     satirlar.append(satir)
     k = f"geç oranı {a.gec_orani} · watermark {w:g} dk" + (" · tekrar ayıklı" if "tekrarsiz" in ad else "")
-    kaydet("Z8", f"watermark deneyi [{a.etiket}] {ad}: sayıma girmeyen", atilan, "olay", kosul=k + f" · girdi {girdi}")
+    kaydet("Z8", f"watermark deneyi [{a.etiket}] {ad}: sayıma girmeyen", atilan, "olay",
+           kosul=k + f" · girdi {girdi} · Spark numRowsDroppedByWatermark (kısmi toplanmış satır, olay değil)")
     kaydet("Z8", f"watermark deneyi [{a.etiket}] {ad}: sayıma girmeyen oranı", satir["atilan_orani_%"], "%",
            kosul=k + f" · teorik %{satir['teorik_%']}")
     kaydet("Z8", f"watermark deneyi [{a.etiket}] {ad}: çıktıdaki toplam", sayilan, "olay",
            kosul=k + f" · üreticinin gönderdiği {a.gonderilen}")
+    if "tekrarsiz" not in ad:
+        kaydet("Z8", f"watermark deneyi [{a.etiket}] {ad}: sayıma girmeyen olay (temiz − sayılan)", temiz - sayilan, "olay",
+               kosul=k + f" · temiz olay {temiz}")
+        kaydet("Z8", f"watermark deneyi [{a.etiket}] {ad}: sayıma girmeyen olay oranı", 100 * (temiz - sayilan) / temiz, "%",
+               kosul=k + f" · teorik %{satir['teorik_%']}")
     q.stop()
 
 with open(f"/kit/kanit/watermark-deneyi-{a.etiket}.json", "w", encoding="utf-8") as f:

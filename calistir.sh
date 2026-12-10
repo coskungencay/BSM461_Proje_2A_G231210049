@@ -7,7 +7,7 @@
 #   ./calistir.sh arama     geçmiş logları Elasticsearch'e indeksler + arama/toplama sorguları + Kibana panosu
 #   ./calistir.sh akis      canlı hat: üretici + Spark akış işi + ES indeksleyici (Ctrl+C ile durur)
 #   ./calistir.sh olcumler  Z2–Z5, Z7 ölçümleri (biçim, bölümleme, performans, Delta)  ~15 dk
-#   ./calistir.sh deneyler  Z8 / Z11 deneyleri (watermark, yeniden başlatma, kırılmalar) ~60 dk
+#   ./calistir.sh deneyler  Z8 / Z11 deneyleri + üretim akışı (Kibana görüntüsü, Mongo ölçümü) ~95 dk
 #   ./calistir.sh hepsi     kur + veri + toplu + arama (akış ve deneyler ayrı çalıştırılır)
 #
 # Windows (PowerShell): bash yok — README.md'deki komutları sırayla çalıştırın (bu betik yalnızca onları sıralar).
@@ -18,6 +18,8 @@ SABLON=log
 DC="docker compose --profile arama --profile pano --profile servis"
 
 kur() {
+  # IP takma adı tuzu: bir kez rastgele üretilir, .env'de kalır (.gitignore), depoya girmez
+  [ -f .env ] || { echo "IP_TUZ=$(python3 -c 'import secrets;print(secrets.token_hex(16))')" > .env; echo "→ .env oluşturuldu (IP_TUZ)"; }
   $DC up -d --build
   echo "→ Elasticsearch bekleniyor"
   until docker compose exec -T araclar python -c "import urllib.request;urllib.request.urlopen('http://elasticsearch:9200/_cluster/health?wait_for_status=yellow&timeout=5s')" 2>/dev/null; do sleep 3; done
@@ -67,11 +69,8 @@ olcumler() {
 }
 
 deneyler() {
-  deney/watermark.sh
-  deney/yeniden_baslatma.sh
-  deney/kirilma_saat_kaymasi.sh
-  deney/kirilma_kafka.sh
-  deney/kirilma_tepe_yuk.sh
+  # watermark, yeniden başlatma, K4 saat kayması, K1 Kafka 60 s ve 360 s, K2 tepe yük, sonda üretim akışı
+  deney/hepsi.sh
 }
 
 case "${1:-}" in

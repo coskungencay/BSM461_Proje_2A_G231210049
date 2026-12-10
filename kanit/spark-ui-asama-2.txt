@@ -1,0 +1,1 @@
+aşama 2 görev süresi (ms) min/p25/medyan/p75/max: [17531, 17602, 17665, 17711, 17776]

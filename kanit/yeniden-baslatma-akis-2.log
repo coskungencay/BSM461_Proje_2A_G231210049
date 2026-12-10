@@ -1,0 +1,88 @@
+18:14:33 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:14:33 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ akış başladı: bronz_yb, a1_yb · watermark 30 dk · tetik 10 s · eşik %21.4 · gelecek koruması acik
+  [bronz_yb] yığın 11: 502 olay · 79.1 olay/s işlendi · 6345 ms · watermark None · atılan 0
+  [bronz_yb] yığın 12: 2507 olay · 1170.4 olay/s işlendi · 2142 ms · watermark None · atılan 0
+  [a1_yb] yığın 11: 2709 olay · 401.7 olay/s işlendi · 6744 ms · watermark 2026-12-10T17:43:39.523Z · atılan 0
+  [a1_yb] yığın 12: 300 olay · 64.0 olay/s işlendi · 4691 ms · watermark 2026-12-10T17:44:33.723Z · atılan 0
+  [bronz_yb] yığın 13: 500 olay · 118.9 olay/s işlendi · 4205 ms · watermark None · atılan 0
+  [a1_yb] yığın 13: 500 olay · 57.6 olay/s işlendi · 8682 ms · watermark 2026-12-10T17:44:39.797Z · atılan 0
+  [bronz_yb] yığın 14: 500 olay · 115.9 olay/s işlendi · 4313 ms · watermark None · atılan 0
+  [a1_yb] yığın 14: 500 olay · 59.8 olay/s işlendi · 8362 ms · watermark 2026-12-10T17:44:49.829Z · atılan 0
+  [bronz_yb] yığın 15: 500 olay · 95.7 olay/s işlendi · 5223 ms · watermark None · atılan 0
+  [a1_yb] yığın 15: 500 olay · 59.8 olay/s işlendi · 8360 ms · watermark 2026-12-10T17:44:59.866Z · atılan 0
+  [bronz_yb] yığın 16: 502 olay · 80.6 olay/s işlendi · 6226 ms · watermark None · atılan 0
+  [a1_yb] yığın 16: 502 olay · 95.0 olay/s işlendi · 5282 ms · watermark 2026-12-10T17:45:09.939Z · atılan 0
+  [bronz_yb] yığın 17: 451 olay · 70.2 olay/s işlendi · 6428 ms · watermark None · atılan 0
+  [a1_yb] yığın 17: 451 olay · 82.4 olay/s işlendi · 5472 ms · watermark 2026-12-10T17:45:19.978Z · atılan 0
+  [bronz_yb] yığın 18: 502 olay · 78.4 olay/s işlendi · 6406 ms · watermark None · atılan 0
+  [a1_yb] yığın 18: 502 olay · 66.7 olay/s işlendi · 7529 ms · watermark 2026-12-10T17:45:29.008Z · atılan 0
+  [bronz_yb] yığın 19: 501 olay · 150.7 olay/s işlendi · 3325 ms · watermark None · atılan 0
+18:16:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11219 milliseconds
+  [a1_yb] yığın 19: 501 olay · 44.7 olay/s işlendi · 11218 ms · watermark 2026-12-10T17:45:39.054Z · atılan 0
+  [bronz_yb] yığın 20: 500 olay · 68.8 olay/s işlendi · 7267 ms · watermark None · atılan 0
+18:16:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10407 milliseconds
+  [a1_yb] yığın 20: 600 olay · 57.7 olay/s işlendi · 10405 ms · watermark 2026-12-10T17:45:49.097Z · atılan 0
+  [bronz_yb] yığın 21: 400 olay · 64.6 olay/s işlendi · 6192 ms · watermark None · atılan 0
+  [a1_yb] yığın 21: 300 olay · 56.9 olay/s işlendi · 5276 ms · watermark 2026-12-10T17:46:01.141Z · atılan 0
+18:16:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11847 milliseconds
+Traceback (most recent call last):
+  File "/kit/is/akis_is.py", line 214, in <module>
+    q.stop()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 372, in stop
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o316.stop.
+: java.lang.IllegalStateException: Cannot call methods on a stopped SparkContext.
+This stopped SparkContext was created at:
+
+org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+py4j.Gateway.invoke(Gateway.java:238)
+py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+java.base/java.lang.Thread.run(Thread.java:840)
+
+The currently active SparkContext was created at:
+
+org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+py4j.Gateway.invoke(Gateway.java:238)
+py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+java.base/java.lang.Thread.run(Thread.java:840)
+         
+	at org.apache.spark.SparkContext.assertNotStopped(SparkContext.scala:122)
+	at org.apache.spark.SparkContext.cancelJobGroup(SparkContext.scala:2572)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.stop(MicroBatchExecution.scala:207)
+	at org.apache.spark.sql.execution.streaming.StreamingQueryWrapper.stop(StreamingQueryWrapper.scala:61)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+

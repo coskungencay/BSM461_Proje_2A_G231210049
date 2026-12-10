@@ -1,0 +1,22 @@
+── Kapsayıcılar ─────────────────────────────────────────────
+NAME             IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+bsm461-araclar   bsm461-araclar:proje       "sleep infinity"         araclar   15 seconds ago   Up 7 seconds              
+bsm461-kafka     apache/kafka:4.0.0         "/__cacert_entrypoin…"   kafka     3 minutes ago    Up 3 minutes (healthy)    0.0.0.0:9092->9092/tcp
+bsm461-s3        chrislusf/seaweedfs:4.48   "/entrypoint.sh serv…"   s3        57 seconds ago   Up 38 seconds (healthy)   7333/tcp, 8080/tcp, 8888/tcp, 9333/tcp, 18080/tcp, 18888/tcp, 19333/tcp, 0.0.0.0:8333->8333/tcp
+bsm461-spark     bsm461-spark:proje         "/opt/entrypoint.sh …"   spark     3 minutes ago    Up 28 seconds             0.0.0.0:4040->4040/tcp
+
+── Servis denemeleri ────────────────────────────────────────
+
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ➖  Elasticsearch (yalnızca --profile arama ile)   kapalı — açmak için: docker compose --profile arama up -d
+  ➖  MongoDB (yalnızca --profile servis ile)        kapalı — açmak için: docker compose --profile servis up -d
+
+  🎉 Çekirdek kit çalışıyor.
+
+── Spark denemesi (ilk seferde kütüphaneler indirilir) ──────
+✅ Spark → S3 Parquet yazdı ve okudu (1000 satır)
+✅ Delta Lake: 2 sürüm · zaman yolculuğu (sürüm 0) 1000 satır
+✅ Spark → Kafka okudu ('kit-dogrulama' konusunda 1 mesaj)
+🎉 Spark tarafı çalışıyor.

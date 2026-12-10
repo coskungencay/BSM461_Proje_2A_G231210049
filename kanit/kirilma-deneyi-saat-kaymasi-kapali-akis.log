@@ -1,0 +1,41 @@
+18:17:52 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ akış başladı: a1_k4kapali · watermark 30 dk · tetik 10 s · eşik %21.4 · gelecek koruması kapali
+  [a1_k4kapali] yığın 1: 301 olay · 32.3 olay/s işlendi · 9311 ms · watermark 1970-01-01T00:00:00.000Z · atılan 0
+18:18:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10226 milliseconds
+  [a1_k4kapali] yığın 2: 501 olay · 49.0 olay/s işlendi · 10222 ms · watermark 2026-12-10T17:47:59.553Z · atılan 0
+18:18:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11139 milliseconds
+  [a1_k4kapali] yığın 3: 502 olay · 45.1 olay/s işlendi · 11137 ms · watermark 2026-12-10T17:48:09.586Z · atılan 0
+  [a1_k4kapali] yığın 4: 551 olay · 78.1 olay/s işlendi · 7058 ms · watermark 2026-12-10T17:48:19.622Z · atılan 0
+  [a1_k4kapali] yığın 5: 451 olay · 54.8 olay/s işlendi · 8235 ms · watermark 2026-12-10T17:48:30.659Z · atılan 0
+  [a1_k4kapali] yığın 6: 500 olay · 97.2 olay/s işlendi · 5145 ms · watermark 2026-12-10T17:48:39.704Z · atılan 0
+  [a1_k4kapali] yığın 7: 504 olay · 53.5 olay/s işlendi · 9422 ms · watermark 2026-12-10T17:48:49.744Z · atılan 0
+  [a1_k4kapali] yığın 8: 500 olay · 53.4 olay/s işlendi · 9356 ms · watermark 2026-12-10T17:48:59.786Z · atılan 0
+  [a1_k4kapali] yığın 9: 505 olay · 111.5 olay/s işlendi · 4528 ms · watermark 2026-12-10T17:49:09.835Z · atılan 0
+  [a1_k4kapali] yığın 10: 503 olay · 57.9 olay/s işlendi · 8679 ms · watermark 2026-12-10T19:49:14.503Z · atılan 0
+  [a1_k4kapali] yığın 11: 452 olay · 61.3 olay/s işlendi · 7371 ms · watermark 2026-12-10T19:49:14.503Z · atılan 450
+  [a1_k4kapali] yığın 12: 500 olay · 51.6 olay/s işlendi · 9698 ms · watermark 2026-12-10T19:49:14.503Z · atılan 499
+  [a1_k4kapali] yığın 13: 502 olay · 59.4 olay/s işlendi · 8448 ms · watermark 2026-12-10T19:49:14.503Z · atılan 502
+18:20:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12694 milliseconds
+  [a1_k4kapali] yığın 14: 501 olay · 39.5 olay/s işlendi · 12690 ms · watermark 2026-12-10T19:49:14.503Z · atılan 501
+18:20:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12010 milliseconds
+  [a1_k4kapali] yığın 15: 652 olay · 54.3 olay/s işlendi · 12008 ms · watermark 2026-12-10T19:49:14.503Z · atılan 651
+  [a1_k4kapali] yığın 16: 602 olay · 75.5 olay/s işlendi · 7971 ms · watermark 2026-12-10T19:49:14.503Z · atılan 600
+18:20:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13030 milliseconds
+  [a1_k4kapali] yığın 17: 402 olay · 30.9 olay/s işlendi · 13028 ms · watermark 2026-12-10T19:49:14.503Z · atılan 402
+18:21:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14195 milliseconds
+  [a1_k4kapali] yığın 18: 651 olay · 45.9 olay/s işlendi · 14193 ms · watermark 2026-12-10T19:49:14.503Z · atılan 651
+  [a1_k4kapali] yığın 19: 702 olay · 101.4 olay/s işlendi · 6920 ms · watermark 2026-12-10T19:49:14.503Z · atılan 702
+18:21:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13138 milliseconds
+  [a1_k4kapali] yığın 20: 251 olay · 19.1 olay/s işlendi · 13135 ms · watermark 2026-12-10T19:49:14.503Z · atılan 250
+→ 240 s doldu, duruyor
+18:21:54 WARN StateStore: Error running maintenance thread
+java.lang.IllegalStateException: SparkEnv not active, cannot do maintenance on StateStores
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.doMaintenance(StateStore.scala:632) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$startMaintenanceIfNeeded$1(StateStore.scala:610) [spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$MaintenanceTask$$anon$1.run(StateStore.scala:453) [spark-sql_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) [?:?]
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) [?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
