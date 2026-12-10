@@ -55,7 +55,7 @@ akis() {
   echo "Üç terminal açın (ya da bu betik hepsini arka planda başlatır; Ctrl+C hepsini durdurur):"
   docker compose exec -T araclar python araclar/uretici.py --grup $GRUP --sablon $SABLON --hiz 50 > kanit/akis-uretici.log 2>&1 &
   docker compose exec -T araclar python servis/es_indeksle.py --kafka > kanit/akis-es-indeksleyici.log 2>&1 &
-  trap 'docker compose exec -T araclar pkill -INT -f uretici.py; docker compose exec -T araclar pkill -INT -f es_indeksle.py; docker compose exec -T spark pkill -INT -f akis_is.py' INT
+  trap 'docker compose exec -T araclar python deney/durdur.py uretici.py; docker compose exec -T araclar python deney/durdur.py es_indeksle.py; docker compose exec -T spark pkill -INT -f akis_is.py' INT
   docker compose exec -T spark spark-submit is/akis_is.py
 }
 

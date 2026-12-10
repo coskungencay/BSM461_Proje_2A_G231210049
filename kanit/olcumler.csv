@@ -335,7 +335,235 @@ zaman_utc,bilesen,olcum,deger,birim,tekrar,kaynak,kosul
 2026-12-10T18:17:33Z,Z8,[yeniden başlatma (SIGKILL)] farklı mesaj (üretici tekrarı ayıklanmış),12000,mesaj,1,is/dogrula_akis.py,deney: yeniden başlatma (SIGKILL) · üretici 'gönderilen' 12000
 2026-12-10T18:17:33Z,Z8,[yeniden başlatma (SIGKILL)] üretici gönderilen − farklı mesaj,0,olay,1,is/dogrula_akis.py,deney: yeniden başlatma (SIGKILL)
 2026-12-10T18:17:36Z,Z8,[yeniden başlatma (SIGKILL)] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap,0,pencere,1,is/dogrula_akis.py,39 ortak pencere karşılaştırıldı
-2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: en büyük watermark sıçraması,29948747.9833,dk,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın
-2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: watermark ile atılan olay,5208,olay,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · girdi 10033
-2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: atılan oranı,51.9087,%,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın
-2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: sıçramadan sonra atılan oranı,53.5142,%,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · sıçrama sonrası girdi 9732
+2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: en büyük watermark sıçraması,29948747.9833,dk,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · GEÇERSİZ: özet betiği Spark'ın 1970 başlangıç watermark'ını sıçrama saydı ve kısmi toplam satırını olay sandı — düzeltilip yeniden çalıştırıldı
+2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: watermark ile atılan olay,5208,olay,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · girdi 10033 · GEÇERSİZ: özet betiği Spark'ın 1970 başlangıç watermark'ını sıçrama saydı ve kısmi toplam satırını olay sandı — düzeltilip yeniden çalıştırıldı
+2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: atılan oranı,51.9087,%,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · GEÇERSİZ: özet betiği Spark'ın 1970 başlangıç watermark'ını sıçrama saydı ve kısmi toplam satırını olay sandı — düzeltilip yeniden çalıştırıldı
+2026-12-10T18:21:55Z,Z11,saat kayması [koruma kapali]: sıçramadan sonra atılan oranı,53.5142,%,1,deney/saat_kaymasi_ozet.py,5 olay +120 dk · gelecek koruması kapali · hız 50 olay/s · 20 dolu yığın · sıçrama sonrası girdi 9732 · GEÇERSİZ: özet betiği Spark'ın 1970 başlangıç watermark'ını sıçrama saydı ve kısmi toplam satırını olay sandı — düzeltilip yeniden çalıştırıldı
+2026-12-10T18:26:16Z,Z11,saat kayması [koruma acik]: en büyük watermark sıçraması,0.25,dk,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay"
+2026-12-10T18:26:16Z,Z11,saat kayması [koruma acik]: enjeksiyondan sonra güncellenen A1 penceresi,36,pencere,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay"
+2026-12-10T18:26:16Z,Z11,saat kayması [koruma acik]: enjeksiyondan sonraki girdi,5261,olay,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay"
+2026-12-10T18:26:16Z,Z11,saat kayması [koruma acik]: gelecekteki sahte A1 penceresi,0,pencere,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay"
+2026-12-10T18:26:16Z,Z11,saat kayması [koruma acik]: numRowsDroppedByWatermark (enjeksiyondan sonra),0,kısmi toplam satırı,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay"
+2026-12-10T18:26:21Z,Z11,saat kayması [koruma kapali]: en büyük watermark sıçraması,120.0833,dk,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması kapali · 50 olay/s · enjeksiyon 2026-12-10T18:19:14Z · sonrasında 11 yığın, 5718 olay"
+2026-12-10T18:26:21Z,Z11,saat kayması [koruma kapali]: enjeksiyondan sonra güncellenen A1 penceresi,0,pencere,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması kapali · 50 olay/s · enjeksiyon 2026-12-10T18:19:14Z · sonrasında 11 yığın, 5718 olay"
+2026-12-10T18:26:21Z,Z11,saat kayması [koruma kapali]: enjeksiyondan sonraki girdi,5718,olay,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması kapali · 50 olay/s · enjeksiyon 2026-12-10T18:19:14Z · sonrasında 11 yığın, 5718 olay"
+2026-12-10T18:26:21Z,Z11,saat kayması [koruma kapali]: gelecekteki sahte A1 penceresi,5,pencere,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması kapali · 50 olay/s · enjeksiyon 2026-12-10T18:19:14Z · sonrasında 11 yığın, 5718 olay"
+2026-12-10T18:26:21Z,Z11,saat kayması [koruma kapali]: numRowsDroppedByWatermark (enjeksiyondan sonra),5208,kısmi toplam satırı,1,deney/saat_kaymasi_ozet.py,"5 olay +120 dk · gelecek koruması kapali · 50 olay/s · enjeksiyon 2026-12-10T18:19:14Z · sonrasında 11 yığın, 5718 olay"
+2026-12-10T18:34:21Z,Z11,Kafka 60 s kapalı: akış işi kesintide durdu mu,1,1=evet 0=hayır,1,deney/kirilma_kafka.sh,durduysa aynı checkpoint ile yeniden başlatıldı
+2026-12-10T18:34:38Z,Z8,[Kafka 60 s kapalı] Kafka'daki kayıt,15035,kayıt,1,is/dogrula_akis.py,deney: Kafka 60 s kapalı
+2026-12-10T18:34:38Z,Z8,[Kafka 60 s kapalı] bronz tablodaki satır,15035,satır,1,is/dogrula_akis.py,deney: Kafka 60 s kapalı
+2026-12-10T18:34:38Z,Z8,[Kafka 60 s kapalı] kayıp (Kafka − farklı bölüm/ofset),0,kayıt,1,is/dogrula_akis.py,deney: Kafka 60 s kapalı
+2026-12-10T18:34:38Z,Z8,[Kafka 60 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset),0,satır,1,is/dogrula_akis.py,deney: Kafka 60 s kapalı
+2026-12-10T18:34:38Z,Z8,[Kafka 60 s kapalı] farklı mesaj (üretici tekrarı ayıklanmış),15000,mesaj,1,is/dogrula_akis.py,deney: Kafka 60 s kapalı · üretici 'gönderilen' 15000
+2026-12-10T18:34:38Z,Z8,[Kafka 60 s kapalı] üretici gönderilen − farklı mesaj,0,olay,1,is/dogrula_akis.py,deney: Kafka 60 s kapalı
+2026-12-10T18:34:39Z,Z8,[Kafka 60 s kapalı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap,0,pencere,1,is/dogrula_akis.py,40 ortak pencere karşılaştırıldı
+2026-12-10T18:38:31Z,Z11,Kafka 60 s kapalı: akış işinin ölmesine kadar geçen süre,71.0,s,1,deney/kafka_kesinti_ozet.py,docker compose stop kafka → ilk sorgu 'terminated with error' · sebep ConfigException: No resolvable bootstrap urls given in bootstrap.servers · local[*] (görev yeniden denenmez)
+2026-12-10T18:38:31Z,Z11,Kafka 60 s kapalı: Kafka'nın yeniden hazır olması,22.0,s,1,deney/kafka_kesinti_ozet.py,docker compose start → kafka-broker-api-versions cevap veriyor
+2026-12-10T18:38:31Z,Z11,Kafka 60 s kapalı: yeniden başlatmada ilk yığın,12179,olay,1,deney/kafka_kesinti_ozet.py,bronz · checkpoint'ten · yığın 7 · 9.3 s sürdü · tetik 10 s
+2026-12-10T18:38:31Z,Z11,Kafka 60 s kapalı: üretici günlüğünde teslim zaman aşımı satırı,0,satır,1,deney/kafka_kesinti_ozet.py,üretici on_delivery dinlemiyor · 7 bağlantı hatası satırı (librdkafka FAIL)
+2026-12-10T18:47:46Z,Z11,Kafka 360 s kapalı: akış işi kesintide durdu mu,1,1=evet 0=hayır,1,deney/kirilma_kafka.sh,durduysa aynı checkpoint ile yeniden başlatıldı
+2026-12-10T18:48:03Z,Z8,[Kafka 360 s kapalı] Kafka'daki kayıt,26038,kayıt,1,is/dogrula_akis.py,deney: Kafka 360 s kapalı
+2026-12-10T18:48:03Z,Z8,[Kafka 360 s kapalı] bronz tablodaki satır,26038,satır,1,is/dogrula_akis.py,deney: Kafka 360 s kapalı
+2026-12-10T18:48:03Z,Z8,[Kafka 360 s kapalı] kayıp (Kafka − farklı bölüm/ofset),0,kayıt,1,is/dogrula_akis.py,deney: Kafka 360 s kapalı
+2026-12-10T18:48:03Z,Z8,[Kafka 360 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset),0,satır,1,is/dogrula_akis.py,deney: Kafka 360 s kapalı
+2026-12-10T18:48:03Z,Z8,[Kafka 360 s kapalı] farklı mesaj (üretici tekrarı ayıklanmış),26000,mesaj,1,is/dogrula_akis.py,deney: Kafka 360 s kapalı · üretici 'gönderilen' 30000
+2026-12-10T18:48:03Z,Z8,[Kafka 360 s kapalı] üretici gönderilen − farklı mesaj,4000,olay,1,is/dogrula_akis.py,deney: Kafka 360 s kapalı
+2026-12-10T18:48:04Z,Z8,[Kafka 360 s kapalı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap,0,pencere,1,is/dogrula_akis.py,44 ortak pencere karşılaştırıldı
+2026-12-10T18:48:08Z,Z11,Kafka 360 s kapalı: akış işinin ölmesine kadar geçen süre,67.0,s,1,deney/kafka_kesinti_ozet.py,docker compose stop kafka → ilk sorgu 'terminated with error' · sebep ConfigException: No resolvable bootstrap urls given in bootstrap.servers · local[*] (görev yeniden denenmez)
+2026-12-10T18:48:08Z,Z11,Kafka 360 s kapalı: Kafka'nın yeniden hazır olması,22.0,s,1,deney/kafka_kesinti_ozet.py,docker compose start → kafka-broker-api-versions cevap veriyor
+2026-12-10T18:48:08Z,Z11,Kafka 360 s kapalı: yeniden başlatmada ilk yığın,23333,olay,1,deney/kafka_kesinti_ozet.py,bronz · checkpoint'ten · yığın 7 · 10.1 s sürdü · tetik 10 s
+2026-12-10T18:48:08Z,Z11,Kafka 360 s kapalı: üretici günlüğünde teslim zaman aşımı satırı,0,satır,1,deney/kafka_kesinti_ozet.py,üretici on_delivery dinlemiyor · 15 bağlantı hatası satırı (librdkafka FAIL)
+2026-12-10T18:57:19Z,Z11,tepe yük 50/s: gerçekleşen üretici hızı,50.0,olay/s,1,deney/tepe_yuk_ozet.py,hedef 50 olay/s · gerçekleşen 50 olay/s · 90 s
+2026-12-10T18:57:19Z,Z11,tepe yük 50/s: en uzun yığın süresi (a1),14.06,s,1,deney/tepe_yuk_ozet.py,hedef 50 olay/s · gerçekleşen 50 olay/s · 90 s · tetik 10 s
+2026-12-10T18:57:19Z,Z11,tepe yük 50/s: uyarı tazeliği p99,0.372,s,2,deney/tepe_yuk_ozet.py,"hedef 50 olay/s · gerçekleşen 50 olay/s · 90 s · kart sınırı 30 s · GEÇERSİZ: MongoDB'de pencerenin yalnız son hâli var, adıma 1–2 pencere düştü ve p99 formülü n=2'de en küçüğü verdi → is/tazelik_olcum.py (olay başına) yerine geçti"
+2026-12-10T18:57:19Z,Z11,tepe yük 400/s: gerçekleşen üretici hızı,400.0,olay/s,1,deney/tepe_yuk_ozet.py,hedef 400 olay/s · gerçekleşen 400 olay/s · 90 s
+2026-12-10T18:57:19Z,Z11,tepe yük 400/s: en uzun yığın süresi (a1),13.493,s,1,deney/tepe_yuk_ozet.py,hedef 400 olay/s · gerçekleşen 400 olay/s · 90 s · tetik 10 s
+2026-12-10T18:57:19Z,Z11,tepe yük 400/s: uyarı tazeliği p99,5.922,s,1,deney/tepe_yuk_ozet.py,"hedef 400 olay/s · gerçekleşen 400 olay/s · 90 s · kart sınırı 30 s · GEÇERSİZ: MongoDB'de pencerenin yalnız son hâli var, adıma 1–2 pencere düştü ve p99 formülü n=2'de en küçüğü verdi → is/tazelik_olcum.py (olay başına) yerine geçti"
+2026-12-10T18:57:19Z,Z11,tepe yük 1500/s: gerçekleşen üretici hızı,1451.6129,olay/s,1,deney/tepe_yuk_ozet.py,hedef 1500 olay/s · gerçekleşen 1452 olay/s · 93 s
+2026-12-10T18:57:19Z,Z11,tepe yük 1500/s: en uzun yığın süresi (a1),10.384,s,1,deney/tepe_yuk_ozet.py,hedef 1500 olay/s · gerçekleşen 1452 olay/s · 93 s · tetik 10 s
+2026-12-10T18:57:19Z,Z11,tepe yük 1500/s: uyarı tazeliği p99,4.208,s,1,deney/tepe_yuk_ozet.py,"hedef 1500 olay/s · gerçekleşen 1452 olay/s · 93 s · kart sınırı 30 s · GEÇERSİZ: MongoDB'de pencerenin yalnız son hâli var, adıma 1–2 pencere düştü ve p99 formülü n=2'de en küçüğü verdi → is/tazelik_olcum.py (olay başına) yerine geçti"
+2026-12-10T18:57:19Z,Z11,tepe yük 3000/s: gerçekleşen üretici hızı,2872.3404,olay/s,1,deney/tepe_yuk_ozet.py,hedef 3000 olay/s · gerçekleşen 2872 olay/s · 94 s
+2026-12-10T18:57:19Z,Z11,tepe yük 3000/s: en uzun yığın süresi (a1),10.857,s,1,deney/tepe_yuk_ozet.py,hedef 3000 olay/s · gerçekleşen 2872 olay/s · 94 s · tetik 10 s
+2026-12-10T18:57:19Z,Z11,tepe yük 3000/s: uyarı tazeliği p99,3.175,s,2,deney/tepe_yuk_ozet.py,"hedef 3000 olay/s · gerçekleşen 2872 olay/s · 94 s · kart sınırı 30 s · GEÇERSİZ: MongoDB'de pencerenin yalnız son hâli var, adıma 1–2 pencere düştü ve p99 formülü n=2'de en küçüğü verdi → is/tazelik_olcum.py (olay başına) yerine geçti"
+2026-12-10T18:57:19Z,Z11,tepe yük 6000/s: gerçekleşen üretici hızı,5192.3077,olay/s,1,deney/tepe_yuk_ozet.py,hedef 6000 olay/s · gerçekleşen 5192 olay/s · 104 s
+2026-12-10T18:57:19Z,Z11,tepe yük 6000/s: en uzun yığın süresi (a1),18.616,s,1,deney/tepe_yuk_ozet.py,hedef 6000 olay/s · gerçekleşen 5192 olay/s · 104 s · tetik 10 s
+2026-12-10T18:57:19Z,Z11,tepe yük 6000/s: uyarı tazeliği p99,5.387,s,2,deney/tepe_yuk_ozet.py,"hedef 6000 olay/s · gerçekleşen 5192 olay/s · 104 s · kart sınırı 30 s · GEÇERSİZ: MongoDB'de pencerenin yalnız son hâli var, adıma 1–2 pencere düştü ve p99 formülü n=2'de en küçüğü verdi → is/tazelik_olcum.py (olay başına) yerine geçti"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] addBatch · medyan,6.002,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] walCommit · medyan,0.065,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] commitOffsets · medyan,0.026,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] latestOffset · medyan,0.018,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] queryPlanning · medyan,0.044,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] getBatch · medyan,0.0,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a1_k2] toplam · medyan,7.159,s,45,deney/yigin_suresi_ozet.py,ilerleme_k2.jsonl · tetik 10 s
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] addBatch · medyan,4.878,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] walCommit · medyan,0.121,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] commitOffsets · medyan,0.025,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] latestOffset · medyan,0.023,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] queryPlanning · medyan,0.049,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] getBatch · medyan,0.0,s,45,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [a2_k2] toplam · medyan,5.528,s,45,deney/yigin_suresi_ozet.py,ilerleme_k2.jsonl · tetik 10 s
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] addBatch · medyan,3.393,s,46,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] walCommit · medyan,0.0695,s,46,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] commitOffsets · medyan,0.024,s,46,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] latestOffset · medyan,0.024,s,46,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] queryPlanning · medyan,0.0305,s,46,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] getBatch · medyan,0.0,s,46,deney/yigin_suresi_ozet.py,"ilerleme_k2.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T18:57:20Z,Z11,yığın süresi kırılımı [bronz_k2] toplam · medyan,3.795,s,46,deney/yigin_suresi_ozet.py,ilerleme_k2.jsonl · tetik 10 s
+2026-12-10T20:41:26Z,Z8,[üretim akışı] Kafka'daki kayıt,45084,kayıt,1,is/dogrula_akis.py,deney: üretim akışı
+2026-12-10T20:41:26Z,Z8,[üretim akışı] bronz tablodaki satır,45084,satır,1,is/dogrula_akis.py,deney: üretim akışı
+2026-12-10T20:41:26Z,Z8,[üretim akışı] kayıp (Kafka − farklı bölüm/ofset),0,kayıt,1,is/dogrula_akis.py,deney: üretim akışı
+2026-12-10T20:41:26Z,Z8,[üretim akışı] iki kez yazılan (bronz − farklı bölüm/ofset),0,satır,1,is/dogrula_akis.py,deney: üretim akışı
+2026-12-10T20:41:26Z,Z8,[üretim akışı] farklı mesaj (üretici tekrarı ayıklanmış),45000,mesaj,1,is/dogrula_akis.py,deney: üretim akışı · üretici 'gönderilen' 45000
+2026-12-10T20:41:26Z,Z8,[üretim akışı] üretici gönderilen − farklı mesaj,0,olay,1,is/dogrula_akis.py,deney: üretim akışı
+2026-12-10T20:41:31Z,Z8,[üretim akışı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap,0,pencere,1,is/dogrula_akis.py,50 ortak pencere karşılaştırıldı
+2026-12-10T20:41:34Z,Z6,S1 son pencerenin 5xx oranı ve alarm durumu · p50,0.109,ms,2000,servis/mongo_olcum.py,"araclar → mongo kapsayıcısı, sıralı istek"
+2026-12-10T20:41:34Z,Z6,S1 son pencerenin 5xx oranı ve alarm durumu · p99,0.2621,ms,2000,servis/mongo_olcum.py,kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+2026-12-10T20:41:34Z,Z6,S2 son pencerede en yavaş 5 rota · p50,0.1058,ms,2000,servis/mongo_olcum.py,"araclar → mongo kapsayıcısı, sıralı istek"
+2026-12-10T20:41:34Z,Z6,S2 son pencerede en yavaş 5 rota · p99,0.3145,ms,2000,servis/mongo_olcum.py,kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+2026-12-10T20:41:34Z,Z6,S3 bir rotanın son 24 saatlik p95 geçmişi · p50,0.1835,ms,2000,servis/mongo_olcum.py,"araclar → mongo kapsayıcısı, sıralı istek"
+2026-12-10T20:41:34Z,Z6,S3 bir rotanın son 24 saatlik p95 geçmişi · p99,0.3278,ms,2000,servis/mongo_olcum.py,kart sınırı 50 ms · plan FETCH→IXSCAN
+2026-12-10T20:41:35Z,Z6,S4 bir günün saatlik trafik profili (toplu) · p50,0.1392,ms,2000,servis/mongo_olcum.py,"araclar → mongo kapsayıcısı, sıralı istek"
+2026-12-10T20:41:35Z,Z6,S4 bir günün saatlik trafik profili (toplu) · p99,1.2366,ms,2000,servis/mongo_olcum.py,kart sınırı 50 ms · plan FETCH→IXSCAN
+2026-12-10T20:41:35Z,Z6,S5 en çok 5xx üreten 5 rota (toplu) · p50,0.137,ms,2000,servis/mongo_olcum.py,"araclar → mongo kapsayıcısı, sıralı istek"
+2026-12-10T20:41:35Z,Z6,S5 en çok 5xx üreten 5 rota (toplu) · p99,0.6593,ms,2000,servis/mongo_olcum.py,kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+2026-12-10T20:41:38Z,Z8,uyarı tazeliği p50 (üretim akışı),13.022,s,50,analiz/akis_grafik.py,A1 pencere yazımları · tetik 10 s
+2026-12-10T20:41:38Z,Z8,uyarı tazeliği p99 (üretim akışı),14.025,s,50,analiz/akis_grafik.py,kart sınırı 30 s
+2026-12-10T20:41:38Z,Z8,uyarı tazeliği en kötü (üretim akışı),14.025,s,50,analiz/akis_grafik.py,kart sınırı 30 s
+2026-12-10T20:41:38Z,Z8,uyarı tazeliği 30 s'yi aşan pencere (üretim akışı),0,pencere,50,analiz/akis_grafik.py,kart sınırı 30 s
+2026-12-10T20:41:38Z,Z8,üretim akışında alarm veren pencere,0,pencere,1,analiz/akis_grafik.py,50 pencere içinde
+2026-12-10T20:41:39Z,Z11,durum deposu [a1]: en çok satır (üretim akışı),45004,satır,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a1]: bellek (üretim akışı),19.4661,MB,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a1]: satır başına bellek,432.5413,B/satır,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+2026-12-10T20:41:39Z,Z11,durum deposu [a1]: RocksDB SST dosyaları (üretim akışı),0.9492,MB,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a1]: satır başına disk,21.0906,B/satır,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a2]: en çok satır (üretim akışı),45424,satır,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a2]: bellek (üretim akışı),95.6975,MB,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a2]: satır başına bellek,2106.7603,B/satır,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+2026-12-10T20:41:39Z,Z11,durum deposu [a2]: RocksDB SST dosyaları (üretim akışı),3.6763,MB,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,durum deposu [a2]: satır başına disk,80.9319,B/satır,1,deney/durum_ozet.py,üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] addBatch · medyan,6.358,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] walCommit · medyan,0.072,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] commitOffsets · medyan,0.0305,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] latestOffset · medyan,0.018,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] queryPlanning · medyan,0.0505,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] getBatch · medyan,0.0,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a1] toplam · medyan,7.0815,s,90,deney/yigin_suresi_ozet.py,ilerleme.jsonl · tetik 10 s
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] addBatch · medyan,6.511,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] walCommit · medyan,0.1705,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] commitOffsets · medyan,0.029,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] latestOffset · medyan,0.019,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] queryPlanning · medyan,0.0435,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] getBatch · medyan,0.0,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [a2] toplam · medyan,7.16,s,90,deney/yigin_suresi_ozet.py,ilerleme.jsonl · tetik 10 s
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] addBatch · medyan,5.8675,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] walCommit · medyan,0.1555,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] commitOffsets · medyan,0.0295,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] latestOffset · medyan,0.0195,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] queryPlanning · medyan,0.0315,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] getBatch · medyan,0.0,s,90,deney/yigin_suresi_ozet.py,"ilerleme.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:41:39Z,Z11,yığın süresi kırılımı [bronz] toplam · medyan,6.719,s,90,deney/yigin_suresi_ozet.py,ilerleme.jsonl · tetik 10 s
+2026-12-10T20:41:40Z,Z11,ana makine swap kullanımı,17.1968,GB,1,deney/kaynak_baskisi.py,"ana makine 16 GB RAM · Docker'a 12,5 GB · üretim akışı sonunda (ES + Kibana açık) · swap dosyaları toplam 18.0 GB"
+2026-12-10T20:41:40Z,Z11,ana makine boş disk,8.0544,GB,1,deney/kaynak_baskisi.py,"ana makine 16 GB RAM · Docker'a 12,5 GB · üretim akışı sonunda (ES + Kibana açık)"
+2026-12-10T20:42:32Z,Z8,olay başına uyarı tazeliği p50 (üretim akışı),12.418,s,45053,is/tazelik_olcum.py,olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:42:32Z,Z8,olay başına uyarı tazeliği p99 (üretim akışı),21.777,s,45053,is/tazelik_olcum.py,olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:42:32Z,Z8,olay başına uyarı tazeliği en kötü (üretim akışı),23.739,s,45053,is/tazelik_olcum.py,olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:42:32Z,Z8,olay başına uyarı tazeliği 30 s'yi aşan olay oranı (üretim akışı),0.0,%,45053,is/tazelik_olcum.py,olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:09Z,Z11,tepe yük 50/s: olay başına uyarı tazeliği p50,12.875,s,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:09Z,Z11,tepe yük 50/s: olay başına uyarı tazeliği p99,23.54,s,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:09Z,Z11,tepe yük 50/s: olay başına uyarı tazeliği en kötü,23.54,s,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:09Z,Z11,tepe yük 50/s: A1 işleme hızı (medyan),60.2,olay/s,9,is/tazelik_olcum.py,"hedef 50 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:43:10Z,Z11,tepe yük 400/s: olay başına uyarı tazeliği p50,13.372,s,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:10Z,Z11,tepe yük 400/s: olay başına uyarı tazeliği p99,23.106,s,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:10Z,Z11,tepe yük 400/s: olay başına uyarı tazeliği en kötü,23.109,s,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:10Z,Z11,tepe yük 400/s: A1 işleme hızı (medyan),495.8,olay/s,9,is/tazelik_olcum.py,"hedef 400 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:43:10Z,Z11,tepe yük 1500/s: olay başına uyarı tazeliği p50,12.141,s,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:10Z,Z11,tepe yük 1500/s: olay başına uyarı tazeliği p99,19.873,s,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:10Z,Z11,tepe yük 1500/s: olay başına uyarı tazeliği en kötü,19.919,s,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:10Z,Z11,tepe yük 1500/s: A1 işleme hızı (medyan),1894.6,olay/s,9,is/tazelik_olcum.py,"hedef 1500 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:43:11Z,Z11,tepe yük 3000/s: olay başına uyarı tazeliği p50,10.172,s,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:11Z,Z11,tepe yük 3000/s: olay başına uyarı tazeliği p99,20.11,s,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:11Z,Z11,tepe yük 3000/s: olay başına uyarı tazeliği en kötü,20.21,s,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:11Z,Z11,tepe yük 3000/s: A1 işleme hızı (medyan),5871.3,olay/s,9,is/tazelik_olcum.py,"hedef 3000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:43:11Z,Z11,tepe yük 6000/s: olay başına uyarı tazeliği p50,12.412,s,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:11Z,Z11,tepe yük 6000/s: olay başına uyarı tazeliği p99,28.1,s,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:11Z,Z11,tepe yük 6000/s: olay başına uyarı tazeliği en kötü,28.168,s,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:43:11Z,Z11,tepe yük 6000/s: A1 işleme hızı (medyan),7180.85,olay/s,10,is/tazelik_olcum.py,"hedef 6000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:44:17Z,Z11,durum deposu [a1_k2]: en çok satır (tepe yük deneyi),984692,satır,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1502.2 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a1_k2]: bellek (tepe yük deneyi),64.2977,MB,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1502.2 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a1_k2]: satır başına bellek,65.2973,B/satır,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1502.2 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+2026-12-10T20:44:17Z,Z11,durum deposu [a1_k2]: RocksDB SST dosyaları (tepe yük deneyi),11.1632,MB,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1502.2 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a1_k2]: satır başına disk,11.3367,B/satır,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1502.2 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a2_k2]: en çok satır (tepe yük deneyi),985124,satır,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1503.0 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a2_k2]: bellek (tepe yük deneyi),170.736,MB,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1503.0 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a2_k2]: satır başına bellek,173.3143,B/satır,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1503.0 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+2026-12-10T20:44:17Z,Z11,durum deposu [a2_k2]: RocksDB SST dosyaları (tepe yük deneyi),22.742,MB,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1503.0 olay/s · watermark 30 dk
+2026-12-10T20:44:17Z,Z11,durum deposu [a2_k2]: satır başına disk,23.0854,B/satır,1,deney/durum_ozet.py,tepe yük deneyi · yığın 47 · medyan girdi hızı 1503.0 olay/s · watermark 30 dk
+2026-12-10T20:50:25Z,Z11,"Kafka 60 s kapalı, sabır 30: akış işi kesintide durdu mu",0,1=evet 0=hayır,1,deney/kirilma_kafka.sh,durduysa aynı checkpoint ile yeniden başlatıldı
+2026-12-10T20:51:00Z,Z8,"[Kafka 60 s kapalı, sabır 30] Kafka'daki kayıt",15029,kayıt,1,is/dogrula_akis.py,"deney: Kafka 60 s kapalı, sabır 30"
+2026-12-10T20:51:00Z,Z8,"[Kafka 60 s kapalı, sabır 30] bronz tablodaki satır",15029,satır,1,is/dogrula_akis.py,"deney: Kafka 60 s kapalı, sabır 30"
+2026-12-10T20:51:00Z,Z8,"[Kafka 60 s kapalı, sabır 30] kayıp (Kafka − farklı bölüm/ofset)",0,kayıt,1,is/dogrula_akis.py,"deney: Kafka 60 s kapalı, sabır 30"
+2026-12-10T20:51:00Z,Z8,"[Kafka 60 s kapalı, sabır 30] iki kez yazılan (bronz − farklı bölüm/ofset)",0,satır,1,is/dogrula_akis.py,"deney: Kafka 60 s kapalı, sabır 30"
+2026-12-10T20:51:00Z,Z8,"[Kafka 60 s kapalı, sabır 30] farklı mesaj (üretici tekrarı ayıklanmış)",15000,mesaj,1,is/dogrula_akis.py,"deney: Kafka 60 s kapalı, sabır 30 · üretici 'gönderilen' 15000"
+2026-12-10T20:51:00Z,Z8,"[Kafka 60 s kapalı, sabır 30] üretici gönderilen − farklı mesaj",0,olay,1,is/dogrula_akis.py,"deney: Kafka 60 s kapalı, sabır 30"
+2026-12-10T20:51:03Z,Z8,"[Kafka 60 s kapalı, sabır 30] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap",0,pencere,1,is/dogrula_akis.py,40 ortak pencere karşılaştırıldı
+2026-12-10T20:51:04Z,Z11,"Kafka 60 s kapalı, sabır 30: akış işinin ölmesine kadar geçen süre",-1,s,1,deney/kafka_kesinti_ozet.py,-1 = ölmedi: günlükte 'terminated with error' yok · fetchOffset.numRetries 30 × 10 s
+2026-12-10T20:51:04Z,Z11,"Kafka 60 s kapalı, sabır 30: Kafka'nın yeniden hazır olması",23.0,s,1,deney/kafka_kesinti_ozet.py,docker compose start → kafka-broker-api-versions cevap veriyor
+2026-12-10T20:51:04Z,Z11,"Kafka 60 s kapalı, sabır 30: kesintiden sonraki ilk yığın",4163,olay,1,deney/kafka_kesinti_ozet.py,bronz · iş durmadan · yığın 8 · 4.0 s sürdü · tetik 10 s
+2026-12-10T20:51:04Z,Z11,"Kafka 60 s kapalı, sabır 30: üretici günlüğünde teslim zaman aşımı satırı",0,satır,1,deney/kafka_kesinti_ozet.py,üretici on_delivery dinlemiyor · 7 bağlantı hatası satırı (librdkafka FAIL)
+2026-12-10T20:54:19Z,Z11,tepe yük 12000/s: gerçekleşen üretici hızı,9908.2569,olay/s,1,deney/tepe_yuk_ozet.py,hedef 12000 olay/s · gerçekleşen 9908 olay/s · 109 s · 3 üretici paralel
+2026-12-10T20:54:19Z,Z11,tepe yük 12000/s: en uzun yığın süresi (a1),17.89,s,1,deney/tepe_yuk_ozet.py,hedef 12000 olay/s · gerçekleşen 9908 olay/s · 109 s · 3 üretici paralel · tetik 10 s
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] addBatch · medyan,12.2755,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] walCommit · medyan,0.2755,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] commitOffsets · medyan,0.1695,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] latestOffset · medyan,0.053,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] queryPlanning · medyan,0.423,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] getBatch · medyan,0.0,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a1_k2t] toplam · medyan,13.3965,s,6,deney/yigin_suresi_ozet.py,ilerleme_k2t.jsonl · tetik 10 s
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] addBatch · medyan,14.119,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] walCommit · medyan,0.148,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] commitOffsets · medyan,0.188,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] latestOffset · medyan,0.0345,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] queryPlanning · medyan,0.2065,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] getBatch · medyan,0.0,s,6,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [a2_k2t] toplam · medyan,15.201,s,6,deney/yigin_suresi_ozet.py,ilerleme_k2t.jsonl · tetik 10 s
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] addBatch · medyan,12.65,s,5,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] walCommit · medyan,0.248,s,5,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] commitOffsets · medyan,0.247,s,5,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] latestOffset · medyan,0.062,s,5,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] queryPlanning · medyan,0.101,s,5,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] getBatch · medyan,0.001,s,5,deney/yigin_suresi_ozet.py,"ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç"
+2026-12-10T20:54:20Z,Z11,yığın süresi kırılımı [bronz_k2t] toplam · medyan,13.025,s,5,deney/yigin_suresi_ozet.py,ilerleme_k2t.jsonl · tetik 10 s
+2026-12-10T20:54:57Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği p50,21.379,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:54:57Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği p99,34.243,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:54:57Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği en kötü,35.507,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:54:57Z,Z11,tepe yük 12000/s: A1 işleme hızı (medyan),9647.5,olay/s,7,is/tazelik_olcum.py,"hedef 12000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:56:15Z,Z11,tepe yük 50/s: olay başına uyarı tazeliği p50,12.875,s,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 50/s: olay başına uyarı tazeliği p99,23.54,s,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 50/s: olay başına uyarı tazeliği en kötü,23.54,s,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 50/s: 30 s'yi aşan olay oranı,0.0,%,4458,is/tazelik_olcum.py,hedef 50 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 50/s: A1 işleme hızı (medyan),60.2,olay/s,9,is/tazelik_olcum.py,"hedef 50 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:56:15Z,Z11,tepe yük 400/s: olay başına uyarı tazeliği p50,13.372,s,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 400/s: olay başına uyarı tazeliği p99,23.106,s,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 400/s: olay başına uyarı tazeliği en kötü,23.109,s,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 400/s: 30 s'yi aşan olay oranı,0.0,%,35697,is/tazelik_olcum.py,hedef 400 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:15Z,Z11,tepe yük 400/s: A1 işleme hızı (medyan),495.8,olay/s,9,is/tazelik_olcum.py,"hedef 400 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:56:16Z,Z11,tepe yük 1500/s: olay başına uyarı tazeliği p50,12.141,s,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 1500/s: olay başına uyarı tazeliği p99,19.873,s,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 1500/s: olay başına uyarı tazeliği en kötü,19.919,s,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 1500/s: 30 s'yi aşan olay oranı,0.0,%,135562,is/tazelik_olcum.py,hedef 1500 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 1500/s: A1 işleme hızı (medyan),1894.6,olay/s,9,is/tazelik_olcum.py,"hedef 1500 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:56:16Z,Z11,tepe yük 3000/s: olay başına uyarı tazeliği p50,10.172,s,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 3000/s: olay başına uyarı tazeliği p99,20.11,s,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 3000/s: olay başına uyarı tazeliği en kötü,20.21,s,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 3000/s: 30 s'yi aşan olay oranı,0.0,%,267288,is/tazelik_olcum.py,hedef 3000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:16Z,Z11,tepe yük 3000/s: A1 işleme hızı (medyan),5871.3,olay/s,9,is/tazelik_olcum.py,"hedef 3000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:56:17Z,Z11,tepe yük 6000/s: olay başına uyarı tazeliği p50,12.412,s,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:17Z,Z11,tepe yük 6000/s: olay başına uyarı tazeliği p99,28.1,s,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:17Z,Z11,tepe yük 6000/s: olay başına uyarı tazeliği en kötü,28.168,s,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:17Z,Z11,tepe yük 6000/s: 30 s'yi aşan olay oranı,0.0,%,543600,is/tazelik_olcum.py,hedef 6000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:17Z,Z11,tepe yük 6000/s: A1 işleme hızı (medyan),7180.85,olay/s,10,is/tazelik_olcum.py,"hedef 6000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"
+2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği p50,21.379,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği p99,34.243,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: olay başına uyarı tazeliği en kötü,35.507,s,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: 30 s'yi aşan olay oranı,6.373,%,1081179,is/tazelik_olcum.py,hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+2026-12-10T20:56:41Z,Z11,tepe yük 12000/s: A1 işleme hızı (medyan),9647.5,olay/s,7,is/tazelik_olcum.py,"hedef 12000 olay/s · Spark processedRowsPerSecond, dolu yığınlar"

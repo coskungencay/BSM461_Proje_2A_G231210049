@@ -1,0 +1,56 @@
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+12000 2026-12-10T20:51:24 2026-12-10T20:53:13 1080000
+ hedef   gerçek  a1 işleme  en uzun yığın
+ 12000     9908       9648           17.9
+  📏 [Z11] tepe yük 12000/s: gerçekleşen üretici hızı: 9908.2569 olay/s  · hedef 12000 olay/s · gerçekleşen 9908 olay/s · 109 s · 3 üretici paralel
+  📏 [Z11] tepe yük 12000/s: en uzun yığın süresi (a1): 17.89 s  · hedef 12000 olay/s · gerçekleşen 9908 olay/s · 109 s · 3 üretici paralel · tetik 10 s
+a1_k2t: 6 yığın · medyan yığın süresi 13.4 s
+   addBatch       medyan   12276 ms
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] addBatch · medyan: 12.2755 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     276 ms
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] walCommit · medyan: 0.2755 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan     170 ms
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] commitOffsets · medyan: 0.1695 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      53 ms
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] latestOffset · medyan: 0.053 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan     423 ms
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] queryPlanning · medyan: 0.423 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] getBatch · medyan: 0.0 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [a1_k2t] toplam · medyan: 13.3965 s  (n=6)  · ilerleme_k2t.jsonl · tetik 10 s
+a2_k2t: 6 yığın · medyan yığın süresi 15.2 s
+   addBatch       medyan   14119 ms
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] addBatch · medyan: 14.119 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     148 ms
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] walCommit · medyan: 0.148 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan     188 ms
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] commitOffsets · medyan: 0.188 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      34 ms
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] latestOffset · medyan: 0.0345 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan     206 ms
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] queryPlanning · medyan: 0.2065 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] getBatch · medyan: 0.0 s  (n=6)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [a2_k2t] toplam · medyan: 15.201 s  (n=6)  · ilerleme_k2t.jsonl · tetik 10 s
+bronz_k2t: 5 yığın · medyan yığın süresi 13.0 s
+   addBatch       medyan   12650 ms
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] addBatch · medyan: 12.65 s  (n=5)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     248 ms
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] walCommit · medyan: 0.248 s  (n=5)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan     247 ms
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] commitOffsets · medyan: 0.247 s  (n=5)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      62 ms
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] latestOffset · medyan: 0.062 s  (n=5)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan     101 ms
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] queryPlanning · medyan: 0.101 s  (n=5)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       1 ms
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] getBatch · medyan: 0.001 s  (n=5)  · ilerleme_k2t.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [bronz_k2t] toplam · medyan: 13.025 s  (n=5)  · ilerleme_k2t.jsonl · tetik 10 s
+a1_k2t: 11 yığın · 48 (yığın, bölüm) ofset aralığı
+ hedef     olay    p50    p99  en kötü  >30 s   A1 işleme (medyan)
+ 12000  1081179   21.4   34.2     35.5   6.4%                 9648
+  📏 [Z11] tepe yük 12000/s: olay başına uyarı tazeliği p50: 21.379 s  (n=1081179)  · hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+  📏 [Z11] tepe yük 12000/s: olay başına uyarı tazeliği p99: 34.243 s  (n=1081179)  · hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+  📏 [Z11] tepe yük 12000/s: olay başına uyarı tazeliği en kötü: 35.507 s  (n=1081179)  · hedef 12000 olay/s · olay başına: A1 yığınının bitişi − Kafka zaman damgası · kart sınırı 30 s
+  📏 [Z11] tepe yük 12000/s: A1 işleme hızı (medyan): 9647.5 olay/s  (n=7)  · hedef 12000 olay/s · Spark processedRowsPerSecond, dolu yığınlar

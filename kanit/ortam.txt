@@ -1,0 +1,27 @@
+$ ./dogrula.sh --tam        # 2026-12-10T20:59:38Z
+── Kapsayıcılar ─────────────────────────────────────────────
+NAME             IMAGE                                                  COMMAND                  SERVICE         CREATED       STATUS                        PORTS
+bsm461-araclar   bsm461-araclar:proje                                   "sleep infinity"         araclar         4 hours ago   Up 4 hours                    
+bsm461-es        docker.elastic.co/elasticsearch/elasticsearch:8.15.3   "/bin/tini -- /usr/l…"   elasticsearch   2 hours ago   Up About a minute (healthy)   0.0.0.0:9200->9200/tcp, 9300/tcp
+bsm461-kafka     apache/kafka:4.0.0                                     "/__cacert_entrypoin…"   kafka           5 hours ago   Up 13 minutes (healthy)       0.0.0.0:9092->9092/tcp
+bsm461-kibana    docker.elastic.co/kibana/kibana:8.15.3                 "/bin/tini -- /usr/l…"   kibana          4 hours ago   Up About a minute             0.0.0.0:5601->5601/tcp
+bsm461-mongo     mongo:7.0                                              "docker-entrypoint.s…"   mongo           4 hours ago   Up 4 hours                    0.0.0.0:27017->27017/tcp
+bsm461-s3        chrislusf/seaweedfs:4.48                               "/entrypoint.sh serv…"   s3              5 hours ago   Up 5 hours (healthy)          7333/tcp, 8080/tcp, 8888/tcp, 9333/tcp, 18080/tcp, 18888/tcp, 19333/tcp, 0.0.0.0:8333->8333/tcp
+bsm461-s3-kur    bsm461-araclar:proje                                   "python /kit/araclar…"   s3-kur          5 hours ago   Up 1 second                   
+bsm461-spark     bsm461-spark:proje                                     "/opt/entrypoint.sh …"   spark           4 hours ago   Up 4 hours                    0.0.0.0:4040->4040/tcp
+
+── Servis denemeleri ────────────────────────────────────────
+
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ✅  Elasticsearch (yalnızca --profile arama ile)   küme durumu: green
+  ✅  MongoDB (yalnızca --profile servis ile)        MongoDB 7.0.50
+
+  🎉 Çekirdek kit çalışıyor.
+
+── Spark denemesi (ilk seferde kütüphaneler indirilir) ──────
+✅ Spark → S3 Parquet yazdı ve okudu (1000 satır)
+✅ Delta Lake: 6 sürüm · zaman yolculuğu (sürüm 0) 1000 satır
+✅ Spark → Kafka okudu ('kit-dogrulama' konusunda 3 mesaj)
+🎉 Spark tarafı çalışıyor.

@@ -1,2 +1,9 @@
 21:23:35 → 5 gelecek zamanlı olay (+120 dk)
 ✓ 5 olay gönderildi: olay_zamani = şimdi + 120 dk (2026-12-10T20:23:35.266Z)
+── koruma acik: yığın başına watermark ve atılan satır ──
+koruma acik: en büyük watermark sıçraması 0.2 dk · enjeksiyondan sonra 9 dolu yığın, girdi 5261 · güncellenen gerçek A1 penceresi 36 · gelecekteki sahte pencere 0 · numRowsDroppedByWatermark 0
+  📏 [Z11] saat kayması [koruma acik]: en büyük watermark sıçraması: 0.25 dk  · 5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay
+  📏 [Z11] saat kayması [koruma acik]: enjeksiyondan sonra güncellenen A1 penceresi: 36 pencere  · 5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay
+  📏 [Z11] saat kayması [koruma acik]: enjeksiyondan sonraki girdi: 5261 olay  · 5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay
+  📏 [Z11] saat kayması [koruma acik]: gelecekteki sahte A1 penceresi: 0 pencere  · 5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay
+  📏 [Z11] saat kayması [koruma acik]: numRowsDroppedByWatermark (enjeksiyondan sonra): 0 kısmi toplam satırı  · 5 olay +120 dk · gelecek koruması acik · 50 olay/s · enjeksiyon 2026-12-10T18:23:35Z · sonrasında 9 yığın, 5261 olay

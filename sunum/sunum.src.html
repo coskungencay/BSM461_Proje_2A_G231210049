@@ -7,8 +7,8 @@
 <style>
   .sema img { width: 100%; margin-top: -2mm; }
   .zaman { position: absolute; right: 16mm; top: 13mm; font-size: 10pt; color: var(--gri); }
-  .demo li { font-size: 12.5pt; }
-  .buyuk-tablo td, .buyuk-tablo th { font-size: 12.5pt; }
+  .demo li { font-size: 15pt; }
+  .buyuk-tablo td { font-size: 15pt; }
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@
 <section class="slayt" data-no="5">
   <h2>Canlı demo <span class="kim">Gencay</span></h2>
   <div class="zaman">5:00–7:00</div>
-  <div class="iki-genis">
+  <div class="iki-genis" style="grid-template-columns: 0.85fr 1.6fr">
     <ol class="demo">
       <li><code>./calistir.sh akis</code> — üretici → Kafka → Spark akış işi (10 s tetik)</li>
       <li>Spark günlüğünde yığınlar: girdi, watermark, atılan</li>
@@ -115,7 +115,7 @@
       <li>Kibana panosu <code>bsm461-log-pano</code>: 5xx oranı, rota p95, arama</li>
       <li>ES arama: <code>/api</code> altı, 5xx, &gt; 1 s, <code>10.22.0.0/16</code></li>
     </ol>
-    <div class="kutu"><img src="../kanit/kibana-pano.png" alt="Kibana panosu"><div class="sayi-alt">Yedek: canlı demo çalışmazsa panonun ekran görüntüsü</div></div>
+    <div class="kutu"><img src="../kanit/kibana-pano.png" alt="Kibana panosu" style="max-height:122mm; display:block; margin:0 auto"><div class="sayi-alt">Yedek: canlı demo çalışmazsa panonun ekran görüntüsü</div></div>
   </div>
 </section>
 
@@ -123,7 +123,33 @@
 <section class="slayt" data-no="6">
   <h2>Nerede kırılır? — denediklerimiz <span class="kim">İsmail</span></h2>
   <div class="zaman">7:00–9:00</div>
-  <!--BEKLIYOR:SUNUM-KIRILMA-->
+  <div class="uc">
+    <div class="kutu kirmizi">
+      <div class="etiket">K1 · Kafka durdu · denendi</div>
+      <div class="sayi kirmizi">{{[Kafka 360 s kapalı] üretici gönderilen − farklı mesaj|b}}</div>
+      <div class="sayi-alt">olay sessizce kayboldu (360 s kesinti, %{{hesap:k1_kayip_orani_360|1}})</div>
+      <p>Üretici "✓ 30.000 gönderildi" dedi; 300 s kuyrukta bekleyeni hatasız düşürdü. 60 s'de kayıp yok ama
+      <b>akış işi {{Kafka 60 s kapalı: akış işinin ölmesine kadar geçen süre|0}} s'de öldü</b>, alarm kör.</p>
+      <p class="kucuk">Çare denendi: <code>fetchOffset.numRetries</code> 30 → {{hesap:k1_sabir_kisa|-}}</p>
+    </div>
+    <div class="kutu kirmizi">
+      <div class="etiket">K4 · saati kaymış sunucu · denendi</div>
+      <div class="sayi kirmizi">5 olay</div>
+      <div class="sayi-alt">watermark {{saat kayması [koruma kapali]: en büyük watermark sıçraması|0}} dk ileri sıçradı</div>
+      <p>Sonraki {{saat kayması [koruma kapali]: enjeksiyondan sonraki girdi|b}} doğru olay "geç" sayılıp atıldı:
+      A1 <b>{{saat kayması [koruma kapali]: enjeksiyondan sonra güncellenen A1 penceresi|0}} pencere</b> güncelledi. Hata yok.</p>
+      <p class="kucuk">Gelecek koruması (varış + 60 s) ile {{saat kayması [koruma acik]: enjeksiyondan sonra güncellenen A1 penceresi|0}} pencere zamanında.</p>
+    </div>
+    <div class="kutu mavi">
+      <div class="etiket">K2 · tepe yük · denendi</div>
+      <div class="sayi">{{hesap:k2_en_yuksek_hiz|b}}</div>
+      <div class="sayi-alt">olay/s'de 30 s'lik uyarı sınırı kırıldı (p99 {{hesap:k2_en_yuksek_p99|1}} s)</div>
+      <p>{{tepe yük 6000/s: gerçekleşen üretici hızı|b}}/s'de tuttu (p99 {{tepe yük 6000/s: olay başına uyarı tazeliği p99|1}} s).
+      Üstünde Spark'ın işleme hızı girişin altına iniyor, iş birikiyor: olayların
+      %{{tepe yük 12000/s: 30 s'yi aşan olay oranı|1}}'i sınır dışı.</p>
+      <p class="kucuk">Darboğaz checkpoint değil, hesaplama: yığının {{yığın süresi kırılımı [a1_k2t] addBatch · medyan|1}} s'si <code>addBatch</code>. Kartın tepesi (12.000/s) tek makineyi aşıyor.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 9–10 dk · bulgu -->

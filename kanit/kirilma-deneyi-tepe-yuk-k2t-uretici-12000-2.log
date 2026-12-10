@@ -1,0 +1,12 @@
+%4|1796935885.278|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~4000 olay · geç oranı 0.15 (en fazla 30 dk) · Ctrl+C ile dur
+  40.000 olay gönderildi
+  80.000 olay gönderildi
+  120.000 olay gönderildi
+  160.000 olay gönderildi
+  200.000 olay gönderildi
+  240.000 olay gönderildi
+  280.000 olay gönderildi
+  320.000 olay gönderildi
+✓ toplam 360.000 olay

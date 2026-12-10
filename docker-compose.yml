@@ -150,6 +150,8 @@ services:
     profiles: ["pano"]
     environment:
       ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+      TELEMETRY_OPTIN: "false"                              # "Help us improve" afişi çıkmasın
+      XPACK_SECURITY_SHOWINSECURECLUSTERWARNING: "false"    # yerel kurulum: güvenlik uyarısı bildirimi çıkmasın
     ports:
       - "5601:5601"          # http://localhost:5601
     depends_on:

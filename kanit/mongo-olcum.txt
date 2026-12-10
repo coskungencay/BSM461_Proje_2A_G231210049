@@ -1,0 +1,6 @@
+belge sayıları: alarm_5xx 50 · yavas_rota 630 · toplu_saatlik 336 · toplu_rota 13
+S1 son pencerenin 5xx oranı ve alarm durumu: p50 0.11 ms · p99 0.26 ms · en kötü 0.74 ms · plan LIMIT→FETCH→IXSCAN
+S2 son pencerede en yavaş 5 rota: p50 0.11 ms · p99 0.31 ms · en kötü 2.13 ms · plan LIMIT→FETCH→IXSCAN
+S3 bir rotanın son 24 saatlik p95 geçmişi: p50 0.18 ms · p99 0.33 ms · en kötü 0.43 ms · plan FETCH→IXSCAN
+S4 bir günün saatlik trafik profili (toplu): p50 0.14 ms · p99 1.24 ms · en kötü 16.51 ms · plan FETCH→IXSCAN
+S5 en çok 5xx üreten 5 rota (toplu): p50 0.14 ms · p99 0.66 ms · en kötü 1.90 ms · plan LIMIT→FETCH→IXSCAN

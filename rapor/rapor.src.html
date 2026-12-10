@@ -40,7 +40,7 @@
 </section>
 
 <!-- ═════════════════════════ 2. ÖZET ═════════════════════════ -->
-<section class="bolum">
+<section class="bolum yeni-sayfa">
 <h1>2. Özet</h1>
 <p>Bir e-ticaret sitesinin web sunucu loglarını uçtan uca işleyen bir hat kurduk. Olaylar Kafka'ya yazılır; Spark
 Structured Streaming hataları ve yavaş istekleri saniyeler içinde yakalayıp MongoDB'ye ve Elasticsearch'e yazar;
@@ -70,7 +70,14 @@ IP'yi maskeler, boyut tablosuyla birleştirir ve Parquet ile Delta Lake tablolar
   <li><b>Yavaşlık iki rotada:</b> <code>/api/arama</code> p95 {{p95 süre · /api/arama|0}} ms ve <code>/urunler</code>
   p95 {{p95 süre · /urunler|0}} ms; öteki rotaların p95 medyanı {{rotaların p95 medyanı|0}} ms.</li>
 </ol>
-<!--BEKLIYOR:OZET-KIRILMA-->
+<p><b>Nerede kırılıyor (§11).</b> Tek Kafka düğümü 60 s durunca veri kaybolmadı, ama akış işi
+{{Kafka 60 s kapalı: akış işinin ölmesine kadar geçen süre|0}} s'de öldü; alarm, iş yeniden başlatılana kadar kör
+kaldı (çaresini denedik: Spark'ın Kafka'yı yeniden deneme sayısını artırınca iş ayakta kaldı). 360 s'lik kesintide
+üretici olayların %{{hesap:k1_kayip_orani_360|1}}'ini hiçbir hata vermeden düşürdü. Saati 2 saat ileri kaymış tek bir
+sunucudan gelen 5 olay, A1'i deney boyunca tek pencere güncelleyemez hâle getirdi; gelecek koruması bunu kapattı. Tepe
+yükte kartın 30 s'lik uyarı sınırı {{tepe yük 6000/s: gerçekleşen üretici hızı|b}} olay/s'de tuttu (p99
+{{tepe yük 6000/s: olay başına uyarı tazeliği p99|1}} s), {{tepe yük 12000/s: gerçekleşen üretici hızı|b}} olay/s'de kırıldı
+(p99 {{tepe yük 12000/s: olay başına uyarı tazeliği p99|1}} s). Kartın tepesi bu tek makinenin kapasitesinin üstünde.</p>
 </section>
 
 <!-- ═════════════════════════ 3. MİMARİ ═════════════════════════ -->
@@ -453,7 +460,7 @@ ekler; ağ hatasından sonra yeniden gönderilen mesajı aracı tanır ve ikinci
 bozulmaz. <b>Bedel:</b> her yazma en yavaş kopyayı bekler (gecikme), uçuştaki istek sayısı 5 ile sınırlı (verim) ve
 <code>min.insync.replicas=2</code> ile birlikte iki kopya kaybında yazma durur (kullanılabilirlik — CP seçimi, §3).
 <b>Senaryomuz için doğru seçim bu:</b> kayıp sınırı %1 ve sayım doğruluğu alarmın kendisi; tepe yükte en dolu bölüm
-~{{hesap:kafka_en_dolu_tepe|b}} olay/s taşır, birkaç milisaniyelik onay gecikmesi 30 s'lik uyarı bütçesinde önemsiz.
+~{{hesap:kafka_en_dolu_tepe|b}} olay/s taşır; onayın bedeli (kopyaya bir ağ gidiş-dönüşü) 30 s'lik uyarı bütçesinin yanında küçük.
 Kitte tek aracı olduğu için ISR yalnızca liderdir: <code>acks=all</code> ile <code>acks=1</code> burada aynı şeyi yapar,
 bu yüzden isteğe bağlı <code>--acks 1</code> karşılaştırmasını yapmadık — farkı ancak çok düğümlü kümede ölçülebilir.
 Not: idempotent üretici <i>uygulamanın</i> iki kez gönderdiği olayı ayıklamaz (üretici bunu bilerek yapıyor, §6.4);
@@ -465,7 +472,7 @@ o tekrarlar akış işinde ayıklanır.</p>
 <table>
 <caption>Tablo 8.1 — Akış işinin ayarları ve gerekçeleri</caption>
 <tr><th style="width:20%">Ayar</th><th style="width:22%">Değer</th><th>Gerekçe (kart)</th></tr>
-<tr><td>Pencere</td><td>Kayan: 5 dk boy, 1 dk kayma</td><td>Soru "son 5 dakika"; dakikada bir güncel cevap. Takla (tumbling) pencere bir patlamayı iki pencereye bölüp ikisinde de eşiğin altında bırakabilir</td></tr>
+<tr><td>Pencere</td><td>Kayan: 5 dk boy, 1 dk kayma</td><td>Soru "son 5 dakika"; dakikada bir güncel cevap. Sabit (tumbling) pencere bir patlamayı iki pencereye bölüp ikisinde de eşiğin altında bırakabilir</td></tr>
 <tr><td>Tetik</td><td>10 s</td><td>Uyarı süresi 30 s: tetik aralığı + yığın süresi + yazma bunun içinde kalmalı (§8.6'da ölçüldü)</td></tr>
 <tr><td>Çıktı kipi</td><td><code>update</code></td><td><code>append</code> pencereyi ancak watermark pencerenin sonunu geçince yazar: 30 dk watermark ile uyarı 35 dk gecikirdi. <code>update</code> her tetikte değişen pencerenin güncel değerini yazar; geç olay pencereyi sonradan düzeltir (Mongo upsert)</td></tr>
 <tr><td>Watermark</td><td><b>30 dk</b></td><td>Aşağıda türetildi</td></tr>
@@ -478,7 +485,7 @@ Watermark W dakika ise W'dan geç gelen olay sayıma girmez; kaybolan pay ≈ 0,
 → W ≥ {{hesap:wm_alt_sinir_dk|1}} dk. <b>30 dk seçtik</b>: kuramsal kayıp sıfır, alt sınırla aradaki 2 dakika
 gecikme dağılımının tahminindeki hata payı. Watermark'ı büyütmenin bedeli <i>gecikme değil</i> (update kipi sayesinde
 uyarı yine 10 s'de bir çıkar), <i>durum</i>: Spark 35 dakikalık pencerelerin durumunu bellekte tutar (A1: 35 pencere;
-A2: 35 × 13 rota). Bu durum RocksDB durum deposunda ve checkpoint'te; üretim akışında ölçülen durum boyutu §8.6'da.</p>
+A2: 35 × 13 rota). Bu durum RocksDB durum deposunda ve checkpoint'te; üretim akışında ölçülen durum boyutu ve kartın hızına ölçeklenmesi §11 K6'da.</p>
 
 <h2>8.4 🔴 Geç veri deneyi: watermark kaç olayı kaçırıyor?</h2>
 <p><code>deney/watermark.sh</code>: konu boşaltılır; üretici 300 s boyunca 50 olay/s gönderirken aynı Kafka akışını
@@ -555,17 +562,18 @@ Mongo upsert aynı belgeyi yeniden yazar.</p>
   günlük patlama saatlerinde.</span></figcaption>
 </figure>
 <p>Uyarı tazeliğini üretim akışında ölçtük (<code>deney/uretim_akisi.sh</code>: bütün hat birlikte — üretici 50 olay/s,
-akış işinin üç sorgusu, ES indeksleyici, Elasticsearch ve Kibana açık, 900 s). Tazelik = bir pencerenin son olayının
-Kafka'ya varışından, o pencerenin sonucunun MongoDB'ye yazılmasına kadar geçen süre (<code>gecikme_s</code>; her pencerenin
-Mongo'daki son hâlinden, n = {{hesap:uretim_a1_pencere|0}}). <b>p50 {{uyarı tazeliği p50 (üretim akışı)|1}} s, p99 {{uyarı tazeliği p99 (üretim akışı)|1}} s</b> — kartın
-30 s sınırının altında. Bütçenin dağılımı: tetik aralığı en kötü 10 s bekletir, yığının kendisi medyan
+akış işinin üç sorgusu, ES indeksleyici, Elasticsearch ve Kibana açık, 900 s). Tazelik <b>olay başına</b> ölçüldü: olayın Kafka zaman
+damgasından, onu işleyen A1 yığınının bitişine kadar (<code>is/tazelik_olcum.py</code>; yığınların ofset aralıkları Spark'ın
+ilerleme kaydından, olayların Kafka zamanı bronzdan; n = {{hesap:uretim_tazelik_n|b}} olay). <b>p50
+{{olay başına uyarı tazeliği p50 (üretim akışı)|1}} s, p99 {{olay başına uyarı tazeliği p99 (üretim akışı)|1}} s</b>
+— {{hesap:uretim_p99_yargi|-}}; en kötü olay {{olay başına uyarı tazeliği en kötü (üretim akışı)|1}} s. Bütçenin dağılımı: tetik aralığı en kötü 10 s bekletir, yığının kendisi medyan
 {{yığın süresi kırılımı [a1] toplam · medyan|1}} s sürer; bunun {{yığın süresi kırılımı [a1] addBatch · medyan|1}} s'si
 işin kendisi (durum deposu + Mongo/ES yazımı), {{hesap:a1_checkpoint_s|1}} s'si checkpoint'e (S3) ofset yazmak.</p>
 <figure>
   <img src="../kanit/grafik-5-akis.png" alt="" style="width:86%">
   <figcaption><b>Şekil 8.2 — Üretim akışı: A1 5xx oranı ve uyarı tazeliği (MongoDB'den).</b>
-  <span class="bulgu">{{hesap:uretim_a1_pencere|0}} pencerenin {{üretim akışında alarm veren pencere|0}}'i alarm verdi;
-  tazelik bütün akış boyunca 30 s'nin altında kaldı.</span></figcaption>
+  <span class="bulgu">{{hesap:uretim_alarm_cumle|-}};
+  {{hesap:uretim_enkotu_yargi|-}}. (b)'deki dağılım her pencerenin MongoDB'deki son yazımından.</span></figcaption>
 </figure>
 </section>
 
@@ -627,9 +635,10 @@ loglar Parquet'ten {{Parquet → ES geçmiş indeksleme süresi|0}} s'de geri do
 0 hata); canlı loglar ayrı tüketici grubuyla (<code>es-indeksleyici</code>) Kafka'dan gelir.</p>
 <figure>
   <img src="../kanit/kibana-pano.png" alt="Kibana panosu" style="width:92%">
-  <figcaption><b>Şekil 9.1 — Kibana panosu <code>bsm461-log-pano</code>, üretim akışı sırasında (son 30 dk).</b>
-  Beş panel: dakika başına istek ve 5xx oranı (<code>web-loglari-*</code>), A1 5xx oranı ve eşik, A2 en yavaş rotalar
-  (p95), uyarı tazeliği ve en çok 5xx üreten rotalar (<code>log-metrik</code>, akış işinin ES'e yazdığı sonuçlar).
+  <figcaption><b>Şekil 9.1 — Kibana panosu <code>bsm461-log-pano</code>, üretim akışının 20 dakikası (21.56–22.16).</b>
+  Beş panel: istek sayısı ve 5xx oranı, en çok 5xx üreten rotalar (<code>web-loglari-*</code>); A1 5xx oranı ve eşik,
+  A2 en yavaş rotalar (p95), uyarı tazeliği (<code>log-metrik</code>, akış işinin ES'e yazdığı sonuçlar). Loglardaki
+  kısa 5xx sıçramaları 5 dakikalık A1 penceresinde yumuşuyor ve eşiğin altında kalıyor (bu koşuda alarm yok).
   Pano 10 s'de bir yenilenir — akış tetiğiyle aynı; veri iki yoldan gelir: ham loglar ES indeksleyiciden (Kafka tüketici
   grubu <code>es-indeksleyici</code>), pencere sonuçları akış işinin <code>foreachBatch</code>'inden.</figcaption>
 </figure>
@@ -697,8 +706,8 @@ sayıları <code>olcumler.csv</code>'de.</p>
 <table>
 <caption>Tablo 11.1 — Kırılma noktaları</caption>
 <tr><th style="width:15%">Kırılma noktası</th><th style="width:17%">Tetikleyen</th><th style="width:30%">Belirti — neye bakınca görürsünüz</th><th>Ne yaparsınız</th></tr>
-<tr><td><b>K1</b> Tek Kafka düğümü <span class="etiket">denendi</span></td><td>Düğüm durur / ölür (60 s ve 360 s)</td><td>Üretici günlüğünde bağlantı hataları, yerel kuyruk büyür; akış işinde boş yığınlar; uyarı tazeliği artar. <b>300 s'yi aşan kesintide üretici olayları sessizce düşürür</b>: üretici sayacı ≠ Kafka'daki kayıt</td><td>3 düğüm, RF 3, <code>min.insync.replicas=2</code>; üreticide teslim geri çağrısı (<code>on_delivery</code>) + teslim edilemeyeni yerel dosyaya yazan log ajanı; "teslim hatası/s" metriğine alarm</td></tr>
-<tr><td><b>K2</b> Tepe yük <span class="etiket">denendi</span></td><td>Hız kartın tepesine ve ötesine çıkar</td><td>Yığın süresi tetik aralığını (10 s) aşar, Kafka tüketici gecikmesi birikir, <code>gecikme_s</code> (uyarı tazeliği) 30 s'yi geçer</td><td>Bölüm + yürütücü ekleyerek yatay ölçek; A2'nin pahalı <code>percentile_approx</code>'ını ayrı uygulamaya almak; <code>maxOffsetsPerTrigger</code> ile geri basınç</td></tr>
+<tr><td><b>K1</b> Tek Kafka düğümü <span class="etiket">denendi</span></td><td>Düğüm durur / ölür (60 s ve 360 s)</td><td><b>Akış işi ~70 s'de durur</b> (günlükte <code>terminated with error</code>), alarm kör kalır; üretici günlüğünde bağlantı hataları. <b>300 s'yi aşan kesintide üretici olayları sessizce düşürür</b>: üretici sayacı ≠ Kafka'daki kayıt</td><td>Akış işine sabır (<code>fetchOffset.numRetries</code>, denendi) + gözetmen; 3 düğüm, RF 3, <code>min.insync.replicas=2</code>; üreticide teslim geri çağrısı (<code>on_delivery</code>) + teslim edilemeyeni yerel dosyaya yazan log ajanı; "teslim hatası/s" metriğine alarm</td></tr>
+<tr><td><b>K2</b> Tepe yük <span class="etiket">denendi</span></td><td>Hız bu makinede {{tepe yük 6000/s: gerçekleşen üretici hızı|b}}–{{tepe yük 12000/s: gerçekleşen üretici hızı|b}} olay/s'yi aşar (kartın tepesi 12.000)</td><td>Yığın süresi tetik aralığını (10 s) aşar, Kafka tüketici gecikmesi birikir, olay başına uyarı tazeliği 30 s'yi geçer</td><td>Bölüm + yürütücü ekleyerek yatay ölçek; A2'nin pahalı <code>percentile_approx</code>'ını ayrı uygulamaya almak; <code>maxOffsetsPerTrigger</code> ile geri basınç</td></tr>
 <tr><td><b>K3</b> Tek makinenin belleği/diski <span class="etiket">yaşandı</span></td><td>16 GB RAM'de Docker 12,5 GB + Spark + ES; macOS swap'ı diske taşar</td><td>Boş disk 1 GB'a iner; Spark görevleri G/Ç'de takılır; aynı ölçüm tekrarlar arasında 10 kat oynar</td><td>Bileşenleri ayrı makinelere; disk ve swap için alarm; ölçümleri kaynak baskısından yalıtmak (bizim yaptığımız: ES kapalı, medyan, CPU metrikleri)</td></tr>
 <tr><td><b>K4</b> Saati kaymış tek kaynak <span class="etiket">denendi</span></td><td>Bir sunucunun saati 2 saat ileri gider (5 olay yeter)</td><td>Watermark ileri sıçrar; sonraki <i>doğru</i> olaylar "geç" sayılıp atılır (<code>numRowsDroppedByWatermark</code>); A1 sessizce eksik sayar — hata mesajı yok</td><td>Gelecek koruması: <code>olay_zamani</code> &gt; varış + 60 s olanları analizden ayır; NTP sapması izleme</td></tr>
 <tr><td><b>K5</b> Sıcak anahtar <span class="etiket">ölçüldü</span></td><td>Trafiğin %{{trafik payı · veri-merkezi|0}}'i 15 IP'den</td><td>En dolu bölüm ÷ ortalama: Kafka {{Kafka 6 bölüm, anahtar=ip: en dolu ÷ ortalama|2}}, Spark {{[ip (özet)] 8 bölümde en dolu ÷ ortalama|2}}; Spark UI'da tek görev geride</td><td>Toplu: anahtara tarih/tuz (§6.2, çarpıklık {{görev başına satır en çok ÷ ortalama · sonra: partitionBy(ip, tarih)|2}}'e indi); Kafka: 100×'te <code>ip + tuz</code></td></tr>
@@ -720,21 +729,88 @@ librdkafka varsayılanı 300 s) uzun. Sonra Kafka ↔ bronz ↔ üretici sayıml
 <tr><td>Kafka → bronz kayıp / çift yazma</td><td class="s">{{[Kafka 60 s kapalı] kayıp (Kafka − farklı bölüm/ofset)|0}} / {{[Kafka 60 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset)|0}}</td><td class="s">{{[Kafka 360 s kapalı] kayıp (Kafka − farklı bölüm/ofset)|0}} / {{[Kafka 360 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset)|0}}</td></tr>
 <tr><td>Akış işi kesintide durdu mu?</td><td class="s">{{hesap:k1_durdu_60|-}}</td><td class="s">{{hesap:k1_durdu_360|-}}</td></tr>
 </table>
-<!--BEKLIYOR:K1-YORUM-->
+<p><b>Kırılan Kafka değil, akış işi oldu.</b> İki kesintide de akış işi, Kafka durdurulduktan
+{{Kafka 60 s kapalı: akış işinin ölmesine kadar geçen süre|0}} s (60 s'lik kesinti) ve
+{{Kafka 360 s kapalı: akış işinin ölmesine kadar geçen süre|0}} s (360 s'lik) sonra durdu. Günlükteki sıra
+(<code>kanit/kirilma-deneyi-kafka-60s-akis.log</code>): Spark'ın Kafka kaynağı yeni yığın için ofset sorar; yönetici
+istemcisi 60 s cevap bekler (<code>default.api.timeout.ms</code>), sonra 1 s arayla iki kez daha dener
+(<code>fetchOffset.numRetries</code> = 3, Spark varsayılanı). Docker durdurulan kapsayıcının adını DNS'ten kaldırdığı için
+bu denemeler <code>No resolvable bootstrap urls</code> alır ve sorgu <code>terminated with error</code> ile biter.
+<code>local[*]</code>'ta görev yeniden denenmez, sürücüyü yeniden başlatan da yok: <b>hata günlükte, ama alarm biri işi
+yeniden başlatana kadar kör.</b> Yani tek düğümlü Kafka'yı bir dakikalığına yeniden başlatmak (sıradan bir bakım) bütün
+hattı durdurur.</p>
+<p><b>60 s'de veri kaybolmadı.</b> Üretici kesinti boyunca olayları kendi kuyruğunda tuttu, Kafka dönünce gönderdi. İşi
+aynı checkpoint'le yeniden başlattık; ilk yığın biriken {{Kafka 60 s kapalı: yeniden başlatmada ilk yığın|b}} olayı tek
+seferde işledi. Tablo 11.2'de üreticinin saydığı her olay bronzda, çift yazma yok, A1 pencereleri bronzdan yeniden
+hesapla birebir aynı ({{[Kafka 60 s kapalı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap|0}} fark). Kafka'daki kayıt
+farklı mesajdan {{hesap:k1_tekrar_60|0}} fazla: üretici bilerek az sayıda olayı iki kez gönderir, bronz bunları özetle
+ayıklar (§8.5). Teslim garantisi kesintiye dayandı; dayanmayan, işin <i>ayakta kalması</i>.</p>
+<p><b>360 s'de olaylar sessizce kayboldu.</b> Üretici günlüğünün son satırı "✓ toplam 30.000 olay"; tek bir teslim hatası
+yok ({{Kafka 360 s kapalı: üretici günlüğünde teslim zaman aşımı satırı|0}} satır). Kafka'ya ulaşan farklı mesaj ise
+{{[Kafka 360 s kapalı] farklı mesaj (üretici tekrarı ayıklanmış)|b}}: <b>{{[Kafka 360 s kapalı] üretici gönderilen − farklı mesaj|b}}
+olay (%{{hesap:k1_kayip_orani_360|1}}) yok oldu.</b> Bu, kesintinin ilk ~{{hesap:k1_kayip_sn_360|0}} saniyesinde üretilenlere
+denk (50 olay/s). Kafka 360 s + {{Kafka 360 s kapalı: Kafka'nın yeniden hazır olması|0}} s açılış sonra döndüğünde bu
+olaylar üreticinin kuyruğunda 300 s'den (<code>message.timeout.ms</code>) uzun beklemişti. librdkafka onları teslim
+edilemedi diye düşürür ve bunu yalnızca teslim geri çağrısına bildirir; kitin üreticisi bu geri çağrıyı dinlemiyor.
+Kafka'ya ulaşan her şey ise yine kayıpsız ve çiftsiz işlendi (Kafka → bronz 0 / 0). Kayıp hattın <i>önünde</i> oldu: hattın içindeki
+hiçbir sayaç (Kafka, Spark, bronz) bunu göstermez. Yalnızca üreticinin kendi sayacını Kafka'yla karşılaştırdığımız için
+gördük.</p>
+<p><b>Çareler ve denediğimiz.</b> (1) <i>Akış işi ayakta kalmalı.</i> Kafka kaynağına sabır verdik
+(<code>--kafka-sabir 30</code>: <code>fetchOffset.numRetries</code> = 30, <code>fetchOffset.retryIntervalMs</code> = 10 s,
+yani ~5 dk bekler) ve aynı 60 s'lik kesintiyi yeniden yaptık: <b>{{hesap:k1_sabir_yargi|-}}</b>; kayıp
+{{[Kafka 60 s kapalı, sabır 30] üretici gönderilen − farklı mesaj|0}}, çift yazma
+{{[Kafka 60 s kapalı, sabır 30] iki kez yazılan (bronz − farklı bölüm/ofset)|0}}. Bu yalnızca kısa kesintiyi örter.
+Ötesi için iş bir gözetmen altında çalışmalı (Kubernetes'te Spark Operator <code>restartPolicy: OnFailure</code>, YARN'da
+<code>spark.yarn.maxAppAttempts</code>). Checkpoint'ten yeniden başlatmanın güvenli olduğunu yukarıda iki kez ölçtük.
+Gerekli alarm: "son yığından bu yana geçen süre &gt; 3 × tetik". (2) <i>Üretici kaybını saymalı.</i> Teslim geri çağrısı
+(<code>on_delivery</code>) teslim edilemeyeni sayar ve yerel dosyaya yazar; "teslim hatası/s" metriğine alarm kurulur.
+<code>message.timeout.ms</code>'i büyütmek tek başına çözmez: üreticinin bellek kuyruğu (librdkafka varsayılanı
+100.000 mesaj) kartın tepe hızında (12.000 olay/s) ~{{hesap:kuyruk_dolma_s|0}} saniyede dolar, sonra
+<code>produce()</code> hata verir. Kalıcı tampon diskte olmalı. (3) <i>Tek düğüm olmamalı.</i> 3 broker, RF 3,
+<code>min.insync.replicas=2</code>: bir broker'ın bakımı ne üreticiyi ne akış işini durdurur (tek makinede deneyemedik).</p>
 
 <h2>11.2 K2 — Tepe yük (<code>deney/kirilma_tepe_yuk.sh</code>)</h2>
-<p>Akış işi üç sorguyla (bronz, A1, A2) tek makinede; üretici hızı adım adım artırıldı, her adım 90 s. Uyarı tazeliği =
-pencerenin son olayının Kafka'ya varışından sonucun MongoDB'ye yazılmasına kadar geçen süre (<code>gecikme_s</code>).</p>
+<p>Akış işi üç sorguyla (bronz, A1, A2) tek makinede; üretici hızı adım adım artırıldı, her adım 90 s. <b>Olay başına
+uyarı tazeliği</b> = olayın Kafka zaman damgasından, onu işleyen A1 yığınının bitişine kadar geçen süre
+(<code>is/tazelik_olcum.py</code>: yığınların ofset aralıkları Spark'ın ilerleme kaydından, olayların Kafka zamanı bronz
+tablodan). İçinde tetik aralığını beklemek, birikmiş iş ve yığının kendi süresi var.</p>
 <table>
-<caption>Tablo 11.3 — Hız arttıkça yığın süresi ve uyarı tazeliği (kart sınırı 30 s)</caption>
-<tr><th>Hedef hız</th><th class="s">Gerçekleşen üretici hızı</th><th class="s">En uzun yığın (A1)</th><th class="s">Uyarı tazeliği p99</th></tr>
-<tr><td>50 olay/s (kit tabanı)</td><td class="s">{{tepe yük 50/s: gerçekleşen üretici hızı|0}} olay/s</td><td class="s">{{tepe yük 50/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 50/s: uyarı tazeliği p99|1}} s</td></tr>
-<tr><td>400 olay/s (taban × 8)</td><td class="s">{{tepe yük 400/s: gerçekleşen üretici hızı|0}} olay/s</td><td class="s">{{tepe yük 400/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 400/s: uyarı tazeliği p99|1}} s</td></tr>
-<tr><td>1.500 olay/s (kartın ortalaması)</td><td class="s">{{tepe yük 1500/s: gerçekleşen üretici hızı|0}} olay/s</td><td class="s">{{tepe yük 1500/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 1500/s: uyarı tazeliği p99|1}} s</td></tr>
-<tr><td>3.000 olay/s</td><td class="s">{{tepe yük 3000/s: gerçekleşen üretici hızı|0}} olay/s</td><td class="s">{{tepe yük 3000/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 3000/s: uyarı tazeliği p99|1}} s</td></tr>
-<tr><td>6.000 olay/s</td><td class="s">{{tepe yük 6000/s: gerçekleşen üretici hızı|0}} olay/s</td><td class="s">{{tepe yük 6000/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 6000/s: uyarı tazeliği p99|1}} s</td></tr>
+<caption>Tablo 11.3 — Hız arttıkça işleme hızı, yığın süresi ve olay başına uyarı tazeliği (kart sınırı 30 s)</caption>
+<tr><th>Hedef hız</th><th class="s">Gerçekleşen</th><th class="s">A1 işleme hızı (medyan)</th><th class="s">En uzun A1 yığını</th><th class="s">Tazelik p50</th><th class="s">p99</th><th class="s">En kötü</th><th class="s">&gt; 30 s</th></tr>
+<tr><td>50 olay/s (kit tabanı)</td><td class="s">{{tepe yük 50/s: gerçekleşen üretici hızı|b}} olay/s</td><td class="s">{{tepe yük 50/s: A1 işleme hızı (medyan)|b}} olay/s</td><td class="s">{{tepe yük 50/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 50/s: olay başına uyarı tazeliği p50|1}} s</td><td class="s">{{tepe yük 50/s: olay başına uyarı tazeliği p99|1}} s</td><td class="s">{{tepe yük 50/s: olay başına uyarı tazeliği en kötü|1}} s</td><td class="s">%{{tepe yük 50/s: 30 s'yi aşan olay oranı|1}}</td></tr>
+<tr><td>400 (taban × 8)</td><td class="s">{{tepe yük 400/s: gerçekleşen üretici hızı|b}} olay/s</td><td class="s">{{tepe yük 400/s: A1 işleme hızı (medyan)|b}} olay/s</td><td class="s">{{tepe yük 400/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 400/s: olay başına uyarı tazeliği p50|1}} s</td><td class="s">{{tepe yük 400/s: olay başına uyarı tazeliği p99|1}} s</td><td class="s">{{tepe yük 400/s: olay başına uyarı tazeliği en kötü|1}} s</td><td class="s">%{{tepe yük 400/s: 30 s'yi aşan olay oranı|1}}</td></tr>
+<tr><td>1.500 (kartın ortalaması)</td><td class="s">{{tepe yük 1500/s: gerçekleşen üretici hızı|b}} olay/s</td><td class="s">{{tepe yük 1500/s: A1 işleme hızı (medyan)|b}} olay/s</td><td class="s">{{tepe yük 1500/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 1500/s: olay başına uyarı tazeliği p50|1}} s</td><td class="s">{{tepe yük 1500/s: olay başına uyarı tazeliği p99|1}} s</td><td class="s">{{tepe yük 1500/s: olay başına uyarı tazeliği en kötü|1}} s</td><td class="s">%{{tepe yük 1500/s: 30 s'yi aşan olay oranı|1}}</td></tr>
+<tr><td>3.000</td><td class="s">{{tepe yük 3000/s: gerçekleşen üretici hızı|b}} olay/s</td><td class="s">{{tepe yük 3000/s: A1 işleme hızı (medyan)|b}} olay/s</td><td class="s">{{tepe yük 3000/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 3000/s: olay başına uyarı tazeliği p50|1}} s</td><td class="s">{{tepe yük 3000/s: olay başına uyarı tazeliği p99|1}} s</td><td class="s">{{tepe yük 3000/s: olay başına uyarı tazeliği en kötü|1}} s</td><td class="s">%{{tepe yük 3000/s: 30 s'yi aşan olay oranı|1}}</td></tr>
+<tr><td>6.000</td><td class="s">{{tepe yük 6000/s: gerçekleşen üretici hızı|b}} olay/s</td><td class="s">{{tepe yük 6000/s: A1 işleme hızı (medyan)|b}} olay/s</td><td class="s">{{tepe yük 6000/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 6000/s: olay başına uyarı tazeliği p50|1}} s</td><td class="s">{{tepe yük 6000/s: olay başına uyarı tazeliği p99|1}} s</td><td class="s">{{tepe yük 6000/s: olay başına uyarı tazeliği en kötü|1}} s</td><td class="s">%{{tepe yük 6000/s: 30 s'yi aşan olay oranı|1}}</td></tr>
+<tr><td><b>12.000 (kartın tepesi, 3 üretici)</b></td><td class="s">{{tepe yük 12000/s: gerçekleşen üretici hızı|b}} olay/s</td><td class="s">{{tepe yük 12000/s: A1 işleme hızı (medyan)|b}} olay/s</td><td class="s">{{tepe yük 12000/s: en uzun yığın süresi (a1)|1}} s</td><td class="s">{{tepe yük 12000/s: olay başına uyarı tazeliği p50|1}} s</td><td class="s"><b>{{tepe yük 12000/s: olay başına uyarı tazeliği p99|1}} s</b></td><td class="s">{{tepe yük 12000/s: olay başına uyarı tazeliği en kötü|1}} s</td><td class="s"><b>%{{tepe yük 12000/s: 30 s'yi aşan olay oranı|1}}</b></td></tr>
 </table>
-<!--BEKLIYOR:K2-YORUM-->
+<p><b>Kırılma noktası {{tepe yük 6000/s: gerçekleşen üretici hızı|b}} ile {{tepe yük 12000/s: gerçekleşen üretici hızı|b}}
+olay/s arasında.</b> Tek üretici en çok
+{{tepe yük 6000/s: gerçekleşen üretici hızı|b}} olay/s üretebildi. O hıza kadar A1 her yığını tetik aralığı civarında
+bitirdi ve tazelik p99 {{tepe yük 1500/s: olay başına uyarı tazeliği p99|1}}–{{tepe yük 6000/s: olay başına uyarı tazeliği p99|1}} s
+arasında kaldı; ama 5.200 olay/s'de sınıra yalnızca {{hesap:k2_6000_pay|0}} s kaldı. Kartın tepesi için üç üreticiyi
+paralel çalıştırdık; makine {{tepe yük 12000/s: gerçekleşen üretici hızı|b}} olay/s üretebildi (hedef 12.000). Bu hızda
+A1'in medyan yığını {{yığın süresi kırılımı [a1_k2t] toplam · medyan|1}} s sürdü, yani tetikten uzun. Spark'ın işleme
+hızı ({{tepe yük 12000/s: A1 işleme hızı (medyan)|b}} olay/s) giriş hızının altına indi ve iş birikmeye başladı: tazelik
+p99 <b>{{tepe yük 12000/s: olay başına uyarı tazeliği p99|1}} s</b>, olayların
+%{{tepe yük 12000/s: 30 s'yi aşan olay oranı|1}}'i 30 s'yi aştı. <b>Kartın 30 s sınırı bu makinede kartın tepesinin (12.000 olay/s)
+altında kırılıyor.</b> Üç üretici de aynı makinede ~3 çekirdek kullandığı için ölçülen işleme hızı
+bir alt sınır.</p>
+<p><b>Darboğaz nerede?</b> Spark'ın ilerleme kaydındaki <code>durationMs</code> kırılımı: üretim akışında (50 olay/s)
+A1'in medyan yığını {{yığın süresi kırılımı [a1] toplam · medyan|1}} s, bunun {{yığın süresi kırılımı [a1] addBatch · medyan|1}} s'si
+<code>addBatch</code> (işin kendisi: ayrıştırma, tekrar ayıklama ve pencere durumu, Mongo yazımı). Checkpoint'e ofset
+yazmak (<code>walCommit</code> + <code>commitOffsets</code>) ~{{hesap:a1_checkpoint_s|1}} s. Yani düşük hızda bile
+yığının ~7 s'si sabit maliyet: üç sorgu (bronzun Delta yazımı, A1, A2'nin <code>percentile_approx</code>'ı) aynı
+10 çekirdeği paylaşıyor. Hız arttıkça bu sabit maliyetin üstüne gerçek iş biniyor: ~9.900 olay/s'de
+<code>addBatch</code> {{yığın süresi kırılımı [a1_k2t] addBatch · medyan|1}} s. Darboğaz checkpoint değil, hesaplama.
+Tazelik ≈ tetik beklemesi (≤ 10 s) + yığın süresi. Yığın tetikten uzun sürünce sonraki yığın hemen başlar ama bekleyen
+iş birikir ve tazelik sınırsız büyür.</p>
+<p><b>Ne yaparsınız?</b> (1) Yatay ölçek: Kafka bölümünü 6'dan 24'e çıkarmak, Spark yürütücülerini ayrı makinelere
+koymak (işleme hızı bölüm başına bir görevle çekirdeğe ölçeklenir). Kartın tepesine yetişmek için işleme hızının en az
+%{{hesap:k2_kart_ek|0}} artması gerekir; 30 s'yi rahat tutturmak (yığın ≤ tetik) bundan fazlasını ister. (2) A1'i ayrı
+bir uygulamaya almak: alarm, A2'nin yüzdelik hesabıyla ve bronzun Delta yazımıyla aynı çekirdekleri paylaşmasın.
+(3) Tetiği 5 s'ye indirmek bekleme payını yarıya indirir ama sabit maliyet iki kat sık ödenir; işleme hızı sınırdaysa
+işe yaramaz. (4) <code>maxOffsetsPerTrigger</code> (geri basınç) yığını sınırlayıp işi kararlı tutar, tazeliği kurtarmaz.</p>
 
 <h2>11.3 K3 — Planlamadığımız kırılma: tek makinenin diski</h2>
 <p>Bunu denemeyi planlamamıştık; ölçümler sırasında yaşadık. Makine 16 GB RAM'li; Docker'a 12,5 GB ayrılmış, Spark
@@ -756,13 +832,25 @@ Kafka'da <code>log.retention.bytes</code> ile disk tavanı.</p>
 <p>Akış (A1) normal çalışırken 80. saniyede saati <b>2 saat ileri</b> kaymış bir sunucudan <b>5 olay</b>
 (<code>deney/gelecek_olay.py</code>). İki tur: gelecek koruması kapalı ve açık.</p>
 <table>
-<caption>Tablo 11.4 — Beş yanlış zaman damgası bütün akışı kör eder mi?</caption>
+<caption>Tablo 11.4 — Beş yanlış zaman damgası bütün akışı kör eder mi? (her tur ~240 s, 50 olay/s)</caption>
 <tr><th>Ölçü</th><th class="s">Koruma kapalı</th><th class="s">Koruma açık</th></tr>
-<tr><td>En büyük watermark sıçraması (bir yığında)</td><td class="s">{{saat kayması [koruma kapali]: en büyük watermark sıçraması|1}} dk</td><td class="s">{{saat kayması [koruma acik]: en büyük watermark sıçraması|1}} dk</td></tr>
-<tr><td>Watermark'la atılan (kısmi toplam satırı)</td><td class="s">{{saat kayması [koruma kapali]: watermark ile atılan olay|b}}</td><td class="s">{{saat kayması [koruma acik]: watermark ile atılan olay|b}}</td></tr>
-<tr><td>Sıçramadan sonra atılan oranı</td><td class="s">%{{saat kayması [koruma kapali]: sıçramadan sonra atılan oranı|1}}</td><td class="s">— (sıçrama yok)</td></tr>
+<tr><td>Watermark'ın bir yığında en büyük ilerlemesi</td><td class="s"><b>{{saat kayması [koruma kapali]: en büyük watermark sıçraması|1}} dk</b></td><td class="s">{{saat kayması [koruma acik]: en büyük watermark sıçraması|2}} dk</td></tr>
+<tr><td>Enjeksiyondan sonra gelen doğru olay</td><td class="s">{{saat kayması [koruma kapali]: enjeksiyondan sonraki girdi|b}}</td><td class="s">{{saat kayması [koruma acik]: enjeksiyondan sonraki girdi|b}}</td></tr>
+<tr><td><b>Bu olaylarla güncellenen gerçek A1 penceresi</b></td><td class="s"><b>{{saat kayması [koruma kapali]: enjeksiyondan sonra güncellenen A1 penceresi|0}}</b></td><td class="s"><b>{{saat kayması [koruma acik]: enjeksiyondan sonra güncellenen A1 penceresi|0}}</b></td></tr>
+<tr><td>MongoDB'ye yazılan, 2 saat ilerideki sahte pencere</td><td class="s">{{saat kayması [koruma kapali]: gelecekteki sahte A1 penceresi|0}}</td><td class="s">{{saat kayması [koruma acik]: gelecekteki sahte A1 penceresi|0}}</td></tr>
+<tr><td><code>numRowsDroppedByWatermark</code> (kısmi toplam satırı)</td><td class="s">{{saat kayması [koruma kapali]: numRowsDroppedByWatermark (enjeksiyondan sonra)|b}}</td><td class="s">{{saat kayması [koruma acik]: numRowsDroppedByWatermark (enjeksiyondan sonra)|0}}</td></tr>
 </table>
-<!--BEKLIYOR:K4-YORUM-->
+<p><b>Sonuç.</b> Koruma kapalıyken 5 olay (trafiğin binde birinden azı) watermark'ı tek yığında
+{{saat kayması [koruma kapali]: en büyük watermark sıçraması|0}} dakika ileri itti; Spark bundan sonra gelen
+{{saat kayması [koruma kapali]: enjeksiyondan sonraki girdi|b}} doğru olayın hepsini "2 saat geç" saydı ve attı.
+A1 deney boyunca <b>tek bir gerçek pencereyi güncellemedi</b> — hata mesajı yok, iş "sağlıklı", pano yalnızca donuk.
+Daha kötüsü: sorun kendiliğinden geçmez — watermark geri gitmez; gerçek saat 2 saat ilerleyene kadar alarm kördür, ya da
+checkpoint silinip iş baştan başlatılmalıdır. Koruma açıkken (<code>olay_zamani</code> &gt; Kafka'ya varış + 60 s olan
+satırlar analizden ayrılır, bronzda <code>gelecek=true</code> işaretiyle durur) watermark normal ilerledi ve
+{{saat kayması [koruma acik]: enjeksiyondan sonra güncellenen A1 penceresi|0}} pencere zamanında güncellendi. Belirtiyi
+görmek için izlenecek: watermark − duvar saati (normalde −30 dk; sıfırı geçerse alarm) ve
+<code>numRowsDroppedByWatermark</code>'ın birden sıçraması.</p>
+
 
 <h2>11.5 Ölçtüğümüz ama kırmadığımız: K5, K6, K7</h2>
 <p><b>K5 — sıcak anahtar.</b> Ölçüldü ve toplu tarafta çözüldü (§6): 15 IP trafiğin
@@ -772,12 +860,18 @@ okuyan tek Spark görevinin kapasitesini aştığında o bölüm geride kalır, 
 bozulur — ortalama metriklerde görünmez. Belirti: bölüm başına tüketici gecikmesi (<code>kafka-consumer-groups</code>) ve
 Spark UI'da tek uzun görev. Çare: anahtara tuz (§6.1'de ölçüldü: {{[ip + tuz(8)] 8 bölümde en dolu ÷ ortalama|2}}).</p>
 <p><b>K6 — durum deposunun büyümesi.</b> Tekrar ayıklama, watermark süresince gördüğü her olayın özetini tutar; kararlı
-durumda satır sayısı ≈ hız × watermark. Üretim akışında (50 olay/s) durum deposu en çok
-{{durum deposu [a1]: en çok satır (üretim akışı)|b}} satıra çıktı, satır başına {{hesap:k6_bayt_satir|0}} B
-(RocksDB'nin bildirdiği bellek). Kartın ortalamasında bu {{hesap:k6_kart_satir|b}} satır ≈ {{hesap:k6_kart_mb|0}} MB,
-tepe hızda {{hesap:k6_kart_tepe_satir|b}} satır ≈ {{hesap:k6_kart_tepe_mb|0}} MB — <i>sorgu başına</i>: A1 ve A2 aynı
-ayıklamayı ayrı ayrı tutuyor. Yığın dışı RocksDB bunu taşır, ama her checkpoint değişen durumu S3'e yazar ve yığın
-süresi uzar. Çare: ayıklamayı tek bir akışta yapıp sonuçları ondan türetmek; tepe saatlerde ayrı ölçek.</p>
+durumda satır sayısı ≈ hız × watermark. Tepe yük deneyinde A1'in durumu
+{{durum deposu [a1_k2]: en çok satır (tepe yük deneyi)|b}} satıra çıktı: bellekte
+{{durum deposu [a1_k2]: bellek (tepe yük deneyi)|0}} MB, satır başına {{hesap:k6_bayt_satir|0}} B (RocksDB'nin bildirdiği),
+diskte (SST) satır başına {{durum deposu [a1_k2]: satır başına disk|0}} B. Üretim akışının küçük durumunda
+({{durum deposu [a1]: en çok satır (üretim akışı)|b}} satır) satır başına {{durum deposu [a1]: satır başına bellek|0}} B
+çıkıyor: RocksDB'nin sabit tamponları az satıra bölünüyor. Bu yüzden ölçeklemeyi büyük durumdan yaptık. Kartın
+ortalamasında {{hesap:k6_kart_satir|b}} satır ≈ {{hesap:k6_kart_mb|0}} MB, tepe hızda {{hesap:k6_kart_tepe_satir|b}} satır ≈
+{{hesap:k6_kart_tepe_mb|b}} MB. A2 rota başına süreleri de tuttuğu için daha ağır: satır başına
+{{durum deposu [a2_k2]: satır başına bellek|0}} B, tepe hızda ≈ {{hesap:k6_a2_tepe_mb|b}} MB. Bunlar <i>sorgu başına</i>:
+A1 ve A2 aynı ayıklamayı ayrı ayrı tutuyor. Yığın dışı RocksDB bunu taşır, ama her checkpoint değişen durumu S3'e
+yazar, yeniden başlatmada da durum S3'ten geri yüklenir. Çare: ayıklamayı tek bir akışta yapıp sonuçları ondan
+türetmek; tepe saatlerde ayrı ölçek.</p>
 <p><b>K7 — tek Elasticsearch düğümü.</b> Hesapla: tek düğüm bu makinede {{ES indeksleme hızı|b}} belge/s indeksledi;
 kartın tepesi bunun %{{hesap:es_tepe_pay|0}}'i, 10 katı {{hesap:es_dugum_10x|1}} katı. Belirti: indeksleyicinin Kafka
 gecikmesi büyür, bulk istekleri <code>429 Too Many Requests</code> döner, Kibana eski veriyi gösterir — ama alarm hattı
@@ -809,7 +903,7 @@ denemesinde iş, yazmaya başlamadan öldürülüyordu (sonuç anlamsızdı); de
 </section>
 
 <!-- ═════════════════════════ 13. KATKI ═════════════════════════ -->
-<section class="bolum">
+<section class="bolum yeni-sayfa">
 <h1>13. Katkı beyanı</h1>
 <p>[[KATKI BEYANI — her üyenin yaptığı işler grupça yazılacak]]</p>
 <table class="imza">

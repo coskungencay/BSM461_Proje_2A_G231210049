@@ -1,0 +1,12 @@
+a1: en çok 45004 durum satırı · 19.5 MB · 433 B/satır · medyan girdi hızı 50.1 olay/s
+  📏 [Z11] durum deposu [a1]: en çok satır (üretim akışı): 45004 satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a1]: bellek (üretim akışı): 19.4661 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a1]: satır başına bellek: 432.5413 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+  📏 [Z11] durum deposu [a1]: RocksDB SST dosyaları (üretim akışı): 0.9492 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a1]: satır başına disk: 21.0906 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+a2: en çok 45424 durum satırı · 95.7 MB · 2107 B/satır · medyan girdi hızı 50.1 olay/s
+  📏 [Z11] durum deposu [a2]: en çok satır (üretim akışı): 45424 satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a2]: bellek (üretim akışı): 95.6975 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a2]: satır başına bellek: 2106.7603 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+  📏 [Z11] durum deposu [a2]: RocksDB SST dosyaları (üretim akışı): 3.6763 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a2]: satır başına disk: 80.9319 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk

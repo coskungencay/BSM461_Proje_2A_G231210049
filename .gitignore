@@ -6,3 +6,5 @@ spark-warehouse/
 kanit/.wm-bitti-*
 kanit/.yazma-basladi
 .env
+# SABIS'e yüklenen PDF'ler: kapaktaki commit kimliği teslim etiketinden sonra yazılır, depoya girmez
+teslim/

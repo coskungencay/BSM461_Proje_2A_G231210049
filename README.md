@@ -57,7 +57,8 @@ Spark UI <http://localhost:4040> (iş çalışırken) · Elasticsearch <http://l
 
 ```bash
 ./calistir.sh olcumler   # Z2 biçim/kodek · Z3 sıcak nokta · Z4 küçük dosya · Z5 broadcast↔sort-merge · Z7 Delta + atomik yazma
-./calistir.sh deneyler   # deney/hepsi.sh: Z8 watermark + yeniden başlatma · Z11 saat kayması, Kafka 60 s/360 s, tepe yük
+./calistir.sh deneyler   # deney/hepsi.sh: Z8 watermark + yeniden başlatma · Z11 saat kayması, Kafka 60 s/360 s
+                         #   (+ çare: sabırlı akış işi), tepe yük 50→6.000/s (+ 3 üreticiyle 12.000/s)
                          #   · sonda üretim akışı (deney/uretim_akisi.sh): Kibana görüntüsü, Mongo p50/p99, uyarı tazeliği
 ```
 
@@ -117,7 +118,8 @@ Kafka konusu üreticinin kendiliğinden açtığı 3 bölüm yerine `servis/kafk
 │   ├── olcum_performans.py   Z5 broadcast ↔ sort-merge join, shuffle bölüm sayısı
 │   ├── delta_deneyi.py       Z7 sürümler, zaman yolculuğu, KVKK silme, atomik yazma, VACUUM
 │   ├── watermark_deneyi.py   Z8 aynı akış, 5 watermark süresi: kaç olay sayıma girmedi
-│   └── dogrula_akis.py       Z8/Z11 Kafka ↔ bronz ↔ MongoDB sayım denetimi (kayıp / çift sayım)
+│   ├── dogrula_akis.py       Z8/Z11 Kafka ↔ bronz ↔ MongoDB sayım denetimi (kayıp / çift sayım)
+│   └── tazelik_olcum.py      Z8/Z11 olay başına uyarı tazeliği: Kafka zaman damgası → onu işleyen A1 yığınının bitişi
 ├── servis/                Kafka konusu, Elasticsearch (şablon, indeksleyici, sorgular), Kibana panosu, MongoDB ölçümü
 ├── analiz/                grafikler ve uyarı eşiği (analiz/veri/*.csv: toplu işin küçültülmüş çıktıları)
 ├── deney/                 Z7/Z8/Z11 deney betikleri (atomik yazma, watermark, yeniden başlatma, kırılmalar; hepsi.sh sırayla)

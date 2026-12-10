@@ -1,0 +1,7 @@
+boyut tablosu: 2000 IP (özetlenmiş)
+→ Kafka 'web-loglari' → ES (grup es-indeksleyici) · Ctrl+C ile dur
+  10,019 belge · karantina 9
+  20,025 belge · karantina 14
+  30,032 belge · karantina 22
+  40,000 belge · karantina 28
+✓ 45,053 belge indekslendi · 31 karantina kaydı atlandı

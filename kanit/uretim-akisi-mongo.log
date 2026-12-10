@@ -1,0 +1,16 @@
+✓ indeksler hazır
+S1 son pencerenin 5xx oranı ve alarm durumu: p50 0.11 ms · p99 0.26 ms · en kötü 0.74 ms · plan LIMIT→FETCH→IXSCAN
+  📏 [Z6] S1 son pencerenin 5xx oranı ve alarm durumu · p50: 0.109 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S1 son pencerenin 5xx oranı ve alarm durumu · p99: 0.2621 ms  (n=2000)  · kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+S2 son pencerede en yavaş 5 rota: p50 0.11 ms · p99 0.31 ms · en kötü 2.13 ms · plan LIMIT→FETCH→IXSCAN
+  📏 [Z6] S2 son pencerede en yavaş 5 rota · p50: 0.1058 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S2 son pencerede en yavaş 5 rota · p99: 0.3145 ms  (n=2000)  · kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+S3 bir rotanın son 24 saatlik p95 geçmişi: p50 0.18 ms · p99 0.33 ms · en kötü 0.43 ms · plan FETCH→IXSCAN
+  📏 [Z6] S3 bir rotanın son 24 saatlik p95 geçmişi · p50: 0.1835 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S3 bir rotanın son 24 saatlik p95 geçmişi · p99: 0.3278 ms  (n=2000)  · kart sınırı 50 ms · plan FETCH→IXSCAN
+S4 bir günün saatlik trafik profili (toplu): p50 0.14 ms · p99 1.24 ms · en kötü 16.51 ms · plan FETCH→IXSCAN
+  📏 [Z6] S4 bir günün saatlik trafik profili (toplu) · p50: 0.1392 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S4 bir günün saatlik trafik profili (toplu) · p99: 1.2366 ms  (n=2000)  · kart sınırı 50 ms · plan FETCH→IXSCAN
+S5 en çok 5xx üreten 5 rota (toplu): p50 0.14 ms · p99 0.66 ms · en kötü 1.90 ms · plan LIMIT→FETCH→IXSCAN
+  📏 [Z6] S5 en çok 5xx üreten 5 rota (toplu) · p50: 0.137 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S5 en çok 5xx üreten 5 rota (toplu) · p99: 0.6593 ms  (n=2000)  · kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN

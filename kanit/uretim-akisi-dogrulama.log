@@ -1,0 +1,9 @@
+Kafka 45,084 · bronz 45,084 · farklı (bölüm, ofset) 45,084 · farklı mesaj 45,000
+  📏 [Z8] [üretim akışı] Kafka'daki kayıt: 45084 kayıt  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] bronz tablodaki satır: 45084 satır  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] kayıp (Kafka − farklı bölüm/ofset): 0 kayıt  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] iki kez yazılan (bronz − farklı bölüm/ofset): 0 satır  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] farklı mesaj (üretici tekrarı ayıklanmış): 45000 mesaj  · deney: üretim akışı · üretici 'gönderilen' 45000
+  📏 [Z8] [üretim akışı] üretici gönderilen − farklı mesaj: 0 olay  · deney: üretim akışı
+A1 pencereleri: MongoDB 50 · bronzdan 50 · ortak 50 · farklı 0
+  📏 [Z8] [üretim akışı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap: 0 pencere  · 50 ortak pencere karşılaştırıldı

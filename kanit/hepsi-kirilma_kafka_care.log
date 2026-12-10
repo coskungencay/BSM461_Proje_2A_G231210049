@@ -1,0 +1,27 @@
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+23:45:13 → docker compose stop kafka (60 s)
+ Container bsm461-kafka  Stopping
+ Container bsm461-kafka  Stopped
+23:46:18 → docker compose start kafka
+ Container bsm461-kafka  Starting
+ Container bsm461-kafka  Started
+23:46:41 → Kafka yeniden hazır
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: akış işi kesintide durdu mu: 0 1=evet 0=hayır  · durduysa aynı checkpoint ile yeniden başlatıldı
+Kafka 15,029 · bronz 15,029 · farklı (bölüm, ofset) 15,029 · farklı mesaj 15,000
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] Kafka'daki kayıt: 15029 kayıt  · deney: Kafka 60 s kapalı, sabır 30
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] bronz tablodaki satır: 15029 satır  · deney: Kafka 60 s kapalı, sabır 30
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] kayıp (Kafka − farklı bölüm/ofset): 0 kayıt  · deney: Kafka 60 s kapalı, sabır 30
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] iki kez yazılan (bronz − farklı bölüm/ofset): 0 satır  · deney: Kafka 60 s kapalı, sabır 30
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] farklı mesaj (üretici tekrarı ayıklanmış): 15000 mesaj  · deney: Kafka 60 s kapalı, sabır 30 · üretici 'gönderilen' 15000
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] üretici gönderilen − farklı mesaj: 0 olay  · deney: Kafka 60 s kapalı, sabır 30
+A1 pencereleri: MongoDB 40 · bronzdan 40 · ortak 40 · farklı 0
+  📏 [Z8] [Kafka 60 s kapalı, sabır 30] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap: 0 pencere  · 40 ortak pencere karşılaştırıldı
+Kafka 60 s kapalı, sabır 30: stop 23:45:13 · start 23:46:18 · hazir 23:46:41
+  akış işi kesintiyi atlattı (terminated yok)
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: akış işinin ölmesine kadar geçen süre: -1 s  · -1 = ölmedi: günlükte 'terminated with error' yok · fetchOffset.numRetries 30 × 10 s
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: Kafka'nın yeniden hazır olması: 23.0 s  · docker compose start → kafka-broker-api-versions cevap veriyor
+  iş ayakta kaldı: kesintiden sonraki en büyük bronz yığını 4163 olay · 4.0 s
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: kesintiden sonraki ilk yığın: 4163 olay  · bronz · iş durmadan · yığın 8 · 4.0 s sürdü · tetik 10 s
+  üretici günlüğü: 7 bağlantı hatası satırı · 0 'timed out' satırı
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: üretici günlüğünde teslim zaman aşımı satırı: 0 satır  · üretici on_delivery dinlemiyor · 7 bağlantı hatası satırı (librdkafka FAIL)

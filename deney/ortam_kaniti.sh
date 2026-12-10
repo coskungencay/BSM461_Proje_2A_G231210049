@@ -19,5 +19,5 @@ PY
 satir=$(wc -l < kanit/ortam.txt)
 PROFIL=$(mktemp -d); trap 'rm -rf "$PROFIL" kanit/.ortam.html' EXIT
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$PROFIL" --disable-gpu \
-    --hide-scrollbars --window-size=1100,$((satir * 18 + 40)) --screenshot=kanit/ortam.png "file://$PWD/kanit/.ortam.html" 2>/dev/null
+    --hide-scrollbars --window-size=1480,$((satir * 18 + 60)) --screenshot=kanit/ortam.png "file://$PWD/kanit/.ortam.html" 2>/dev/null
 echo "✓ kanit/ortam.txt · kanit/ortam.png"

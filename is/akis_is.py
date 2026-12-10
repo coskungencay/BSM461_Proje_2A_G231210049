@@ -34,6 +34,9 @@ ap.add_argument("--gelecek-korumasi", default="acik", choices=["acik", "kapali"]
 ap.add_argument("--etiket", default="", help="deneyler için ayrı checkpoint / tablo eki")
 ap.add_argument("--sure", type=int, default=0, help="kaç saniye sonra dursun (0: Ctrl+C'ye kadar)")
 ap.add_argument("--sifirla", action="store_true", help="checkpoint ve bronz tabloyu silip baştan başla")
+ap.add_argument("--kafka-sabir", type=int, default=0,
+                help="Kafka'ya ulaşılamazsa ofset sorgusunu kaç kez (10 s arayla) yeniden denesin; 0: Spark varsayılanı "
+                     "(3 kez, 1 s arayla — Z11 K1: ~60 s'lik kesinti işi öldürür)")
 ap.add_argument("--mongo-yok", action="store_true")
 ap.add_argument("--es-yok", action="store_true")
 a = ap.parse_args()
@@ -60,6 +63,11 @@ if a.sifirla:
         if fs.exists(p):
             fs.delete(p, True)
             print(f"silindi: {yol}")
+    if not a.mongo_yok:                       # eski koşunun pencereleri kalmasın (doğrulama ve tazelik ölçümü bunları okur)
+        from hat.servis import mongo
+        for koleksiyon in [f"alarm_5xx{EK}", f"yavas_rota{EK}"]:
+            n = mongo()[koleksiyon].delete_many({}).deleted_count
+            print(f"silindi: MongoDB {koleksiyon} ({n} belge)")
 
 # ── 1. Kafka'dan oku ───────────────────────────────────────────────────────
 # earliest: iş ilk kez başladığında konudaki her şeyi alır (kayıp sınırı ≤ %1 → "latest" ile başlangıçta
@@ -70,6 +78,8 @@ kaynak = (spark.readStream.format("kafka")
           .option("startingOffsets", a.baslangic)
           .option("maxOffsetsPerTrigger", a.max_ofset)
           .option("failOnDataLoss", "true")
+          .options(**({"fetchOffset.numRetries": str(a.kafka_sabir), "fetchOffset.retryIntervalMs": "10000"}
+                      if a.kafka_sabir else {}))
           .load()
           .select(F.col("value").cast("string").alias("value"),
                   F.col("partition").alias("kafka_bolum"), F.col("offset").alias("kafka_ofset"),

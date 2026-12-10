@@ -1,0 +1,6 @@
+  📏 [Z8] uyarı tazeliği p50 (üretim akışı): 13.022 s  (n=50)  · A1 pencere yazımları · tetik 10 s
+  📏 [Z8] uyarı tazeliği p99 (üretim akışı): 14.025 s  (n=50)  · kart sınırı 30 s
+  📏 [Z8] uyarı tazeliği en kötü (üretim akışı): 14.025 s  (n=50)  · kart sınırı 30 s
+  📏 [Z8] uyarı tazeliği 30 s'yi aşan pencere (üretim akışı): 0 pencere  (n=50)  · kart sınırı 30 s
+  📏 [Z8] üretim akışında alarm veren pencere: 0 pencere  · 50 pencere içinde
+✓ kanit/grafik-5-akis.png

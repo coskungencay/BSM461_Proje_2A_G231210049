@@ -1,0 +1,372 @@
+silindi: MongoDB alarm_5xx (0 belge)
+silindi: MongoDB yavas_rota (0 belge)
+18:58:14 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:58:15 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:58:15 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ akış başladı: bronz, a1, a2 · watermark 30 dk · tetik 10 s · eşik %21.4 · gelecek koruması acik
+  [bronz] yığın 1: 100 olay · 10.4 olay/s işlendi · 9610 ms · watermark None · atılan 0
+  [a1] yığın 1: 251 olay · 50.0 olay/s işlendi · 5015 ms · watermark 1970-01-01T00:00:00.000Z · atılan 0
+  [a2] yığın 1: 292 olay · 57.0 olay/s işlendi · 5125 ms · watermark 1970-01-01T00:00:00.000Z · atılan 0
+  [bronz] yığın 2: 502 olay · 169.1 olay/s işlendi · 2968 ms · watermark None · atılan 0
+  [a2] yığın 2: 310 olay · 64.2 olay/s işlendi · 4832 ms · watermark 2026-12-10T18:28:23.351Z · atılan 0
+  [a1] yığın 2: 351 olay · 36.2 olay/s işlendi · 9697 ms · watermark 2026-12-10T18:28:22.331Z · atılan 0
+  [bronz] yığın 3: 502 olay · 128.5 olay/s işlendi · 3906 ms · watermark None · atılan 0
+  [a1] yığın 3: 502 olay · 81.2 olay/s işlendi · 6179 ms · watermark 2026-12-10T18:28:29.373Z · atılan 0
+18:58:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10252 milliseconds
+  [a2] yığın 3: 502 olay · 49.0 olay/s işlendi · 10251 ms · watermark 2026-12-10T18:28:29.373Z · atılan 0
+  [bronz] yığın 4: 501 olay · 82.0 olay/s işlendi · 6112 ms · watermark None · atılan 0
+  [a1] yığın 4: 501 olay · 95.2 olay/s işlendi · 5261 ms · watermark 2026-12-10T18:28:39.410Z · atılan 0
+  [a2] yığın 4: 501 olay · 67.5 olay/s işlendi · 7423 ms · watermark 2026-12-10T18:28:39.410Z · atılan 0
+  [bronz] yığın 5: 501 olay · 129.7 olay/s işlendi · 3861 ms · watermark None · atılan 0
+  [a1] yığın 5: 501 olay · 56.5 olay/s işlendi · 8861 ms · watermark 2026-12-10T18:28:49.446Z · atılan 0
+  [a2] yığın 5: 501 olay · 52.3 olay/s işlendi · 9578 ms · watermark 2026-12-10T18:28:49.446Z · atılan 0
+  [bronz] yığın 6: 500 olay · 101.2 olay/s işlendi · 4940 ms · watermark None · atılan 0
+18:59:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10203 milliseconds
+  [a1] yığın 6: 500 olay · 49.0 olay/s işlendi · 10198 ms · watermark 2026-12-10T18:28:59.475Z · atılan 0
+18:59:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11546 milliseconds
+  [bronz] yığın 7: 502 olay · 127.5 olay/s işlendi · 3938 ms · watermark None · atılan 0
+  [a1] yığın 7: 502 olay · 93.6 olay/s işlendi · 5366 ms · watermark 2026-12-10T18:29:09.502Z · atılan 0
+  [a2] yığın 6: 500 olay · 43.3 olay/s işlendi · 11544 ms · watermark 2026-12-10T18:28:59.475Z · atılan 0
+18:59:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10590 milliseconds
+  [bronz] yığın 8: 502 olay · 124.7 olay/s işlendi · 4027 ms · watermark None · atılan 0
+  [a2] yığın 7: 553 olay · 52.2 olay/s işlendi · 10589 ms · watermark 2026-12-10T18:29:09.502Z · atılan 0
+  [a2] yığın 8: 551 olay · 88.8 olay/s işlendi · 6202 ms · watermark 2026-12-10T18:29:20.532Z · atılan 0
+18:59:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12049 milliseconds
+  [a1] yığın 8: 502 olay · 41.7 olay/s işlendi · 12048 ms · watermark 2026-12-10T18:29:19.528Z · atılan 0
+  [a1] yığın 9: 600 olay · 166.7 olay/s işlendi · 3600 ms · watermark 2026-12-10T18:29:29.577Z · atılan 0
+  [a2] yığın 9: 400 olay · 94.9 olay/s işlendi · 4215 ms · watermark 2026-12-10T18:29:31.582Z · atılan 0
+  [bronz] yığın 9: 500 olay · 74.0 olay/s işlendi · 6756 ms · watermark None · atılan 0
+  [a1] yığın 10: 403 olay · 69.9 olay/s işlendi · 5763 ms · watermark 2026-12-10T18:29:41.619Z · atılan 0
+  [a2] yığın 10: 503 olay · 150.6 olay/s işlendi · 3340 ms · watermark 2026-12-10T18:29:39.612Z · atılan 0
+  [bronz] yığın 10: 503 olay · 53.7 olay/s işlendi · 9363 ms · watermark None · atılan 0
+  [bronz] yığın 11: 501 olay · 80.2 olay/s işlendi · 6246 ms · watermark None · atılan 0
+  [a1] yığın 11: 501 olay · 82.5 olay/s işlendi · 6073 ms · watermark 2026-12-10T18:29:49.647Z · atılan 0
+  [a2] yığın 11: 501 olay · 70.0 olay/s işlendi · 7161 ms · watermark 2026-12-10T18:29:49.647Z · atılan 0
+🚨 ALARM  19:00–19:05 UTC  5xx oranı %26.5 > eşik %21.4  (109/412)
+  [a1] yığın 12: 504 olay · 82.8 olay/s işlendi · 6088 ms · watermark 2026-12-10T18:29:59.679Z · atılan 0
+  [a2] yığın 12: 504 olay · 96.3 olay/s işlendi · 5232 ms · watermark 2026-12-10T18:29:59.679Z · atılan 0
+  [bronz] yığın 12: 504 olay · 68.7 olay/s işlendi · 7337 ms · watermark None · atılan 0
+🚨 ALARM  19:00–19:05 UTC  5xx oranı %25.8 > eşik %21.4  (213/827)
+  [a1] yığın 13: 501 olay · 88.2 olay/s işlendi · 5682 ms · watermark 2026-12-10T18:30:09.730Z · atılan 0
+  [bronz] yığın 13: 501 olay · 67.9 olay/s işlendi · 7375 ms · watermark None · atılan 0
+  [a2] yığın 13: 501 olay · 60.3 olay/s işlendi · 8312 ms · watermark 2026-12-10T18:30:09.730Z · atılan 0
+  [bronz] yığın 14: 500 olay · 119.5 olay/s işlendi · 4184 ms · watermark None · atılan 0
+19:00:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10485 milliseconds
+  [a2] yığın 14: 500 olay · 47.7 olay/s işlendi · 10482 ms · watermark 2026-12-10T18:30:19.776Z · atılan 0
+🚨 ALARM  19:00–19:05 UTC  5xx oranı %25.6 > eşik %21.4  (322/1258)
+19:00:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13830 milliseconds
+  [bronz] yığın 15: 503 olay · 96.2 olay/s işlendi · 5231 ms · watermark None · atılan 0
+  [a1] yığın 14: 500 olay · 36.2 olay/s işlendi · 13829 ms · watermark 2026-12-10T18:30:19.776Z · atılan 0
+  [a2] yığın 15: 503 olay · 187.8 olay/s işlendi · 2678 ms · watermark 2026-12-10T18:30:29.746Z · atılan 0
+🚨 ALARM  19:00–19:05 UTC  5xx oranı %24.2 > eşik %21.4  (450/1858)
+  [bronz] yığın 16: 502 olay · 86.2 olay/s işlendi · 5827 ms · watermark None · atılan 0
+  [a1] yığın 15: 703 olay · 74.4 olay/s işlendi · 9451 ms · watermark 2026-12-10T18:30:29.746Z · atılan 0
+  [a2] yığın 16: 502 olay · 122.9 olay/s işlendi · 4086 ms · watermark 2026-12-10T18:30:39.773Z · atılan 0
+🚨 ALARM  19:00–19:05 UTC  5xx oranı %23.9 > eşik %21.4  (539/2257)
+  [a1] yığın 16: 452 olay · 62.6 olay/s işlendi · 7214 ms · watermark 2026-12-10T18:30:43.787Z · atılan 0
+  [bronz] yığın 17: 501 olay · 91.1 olay/s işlendi · 5498 ms · watermark None · atılan 0
+  [a2] yığın 17: 501 olay · 74.5 olay/s işlendi · 6721 ms · watermark 2026-12-10T18:30:49.802Z · atılan 0
+🚨 ALARM  19:00–19:05 UTC  5xx oranı %23.7 > eşik %21.4  (605/2550)
+  [a1] yığın 17: 351 olay · 45.0 olay/s işlendi · 7794 ms · watermark 2026-12-10T18:30:52.821Z · atılan 0
+  [bronz] yığın 18: 500 olay · 68.6 olay/s işlendi · 7291 ms · watermark None · atılan 0
+  [a1] yığın 18: 500 olay · 52.3 olay/s işlendi · 9556 ms · watermark 2026-12-10T18:30:59.843Z · atılan 0
+  [a2] yığın 18: 500 olay · 65.3 olay/s işlendi · 7659 ms · watermark 2026-12-10T18:30:59.843Z · atılan 0
+  [bronz] yığın 19: 500 olay · 83.7 olay/s işlendi · 5977 ms · watermark None · atılan 0
+  [a1] yığın 19: 500 olay · 89.8 olay/s işlendi · 5566 ms · watermark 2026-12-10T18:31:09.884Z · atılan 0
+  [a2] yığın 19: 500 olay · 104.8 olay/s işlendi · 4773 ms · watermark 2026-12-10T18:31:09.884Z · atılan 0
+  [a1] yığın 20: 501 olay · 78.6 olay/s işlendi · 6373 ms · watermark 2026-12-10T18:31:19.927Z · atılan 0
+  [a2] yığın 20: 501 olay · 79.3 olay/s işlendi · 6317 ms · watermark 2026-12-10T18:31:19.927Z · atılan 0
+  [bronz] yığın 20: 501 olay · 54.5 olay/s işlendi · 9198 ms · watermark None · atılan 0
+  [bronz] yığın 21: 453 olay · 69.1 olay/s işlendi · 6550 ms · watermark None · atılan 0
+19:01:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11347 milliseconds
+  [a1] yığın 21: 453 olay · 39.9 olay/s işlendi · 11344 ms · watermark 2026-12-10T18:31:29.958Z · atılan 0
+  [a2] yığın 21: 453 olay · 47.9 olay/s işlendi · 9465 ms · watermark 2026-12-10T18:31:29.958Z · atılan 0
+  [bronz] yığın 22: 501 olay · 90.5 olay/s işlendi · 5534 ms · watermark None · atılan 0
+  [a1] yığın 22: 601 olay · 167.1 olay/s işlendi · 3596 ms · watermark 2026-12-10T18:31:38.993Z · atılan 0
+  [a2] yığın 22: 501 olay · 57.5 olay/s işlendi · 8710 ms · watermark 2026-12-10T18:31:38.993Z · atılan 0
+  [bronz] yığın 23: 500 olay · 75.6 olay/s işlendi · 6617 ms · watermark None · atılan 0
+  [a1] yığın 23: 400 olay · 99.9 olay/s işlendi · 4002 ms · watermark 2026-12-10T18:31:51.051Z · atılan 0
+  [a2] yığın 23: 500 olay · 55.9 olay/s işlendi · 8951 ms · watermark 2026-12-10T18:31:49.035Z · atılan 0
+  [bronz] yığın 24: 500 olay · 90.0 olay/s işlendi · 5553 ms · watermark None · atılan 0
+  [a1] yığın 24: 500 olay · 59.2 olay/s işlendi · 8448 ms · watermark 2026-12-10T18:31:59.076Z · atılan 0
+  [a2] yığın 24: 500 olay · 59.4 olay/s işlendi · 8416 ms · watermark 2026-12-10T18:31:59.076Z · atılan 0
+  [bronz] yığın 25: 500 olay · 65.9 olay/s işlendi · 7583 ms · watermark None · atılan 0
+  [a2] yığın 25: 500 olay · 68.1 olay/s işlendi · 7341 ms · watermark 2026-12-10T18:32:09.124Z · atılan 0
+19:02:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11707 milliseconds
+  [a1] yığın 25: 500 olay · 42.7 olay/s işlendi · 11705 ms · watermark 2026-12-10T18:32:09.124Z · atılan 0
+  [bronz] yığın 26: 500 olay · 139.8 olay/s işlendi · 3576 ms · watermark None · atılan 0
+  [a1] yığın 26: 600 olay · 92.9 olay/s işlendi · 6457 ms · watermark 2026-12-10T18:32:19.151Z · atılan 0
+  [a2] yığın 26: 500 olay · 92.4 olay/s işlendi · 5414 ms · watermark 2026-12-10T18:32:19.151Z · atılan 0
+  [bronz] yığın 27: 500 olay · 60.6 olay/s işlendi · 8250 ms · watermark None · atılan 0
+  [a1] yığın 27: 400 olay · 69.6 olay/s işlendi · 5745 ms · watermark 2026-12-10T18:32:31.194Z · atılan 0
+  [a2] yığın 27: 500 olay · 88.0 olay/s işlendi · 5682 ms · watermark 2026-12-10T18:32:29.189Z · atılan 0
+  [bronz] yığın 28: 500 olay · 65.8 olay/s işlendi · 7604 ms · watermark None · atılan 0
+  [a1] yığın 28: 500 olay · 61.3 olay/s işlendi · 8160 ms · watermark 2026-12-10T18:32:39.221Z · atılan 0
+  [a1] yığın 29: 500 olay · 152.2 olay/s işlendi · 3286 ms · watermark 2026-12-10T18:32:49.266Z · atılan 0
+  [a2] yığın 28: 500 olay · 51.2 olay/s işlendi · 9758 ms · watermark 2026-12-10T18:32:39.221Z · atılan 0
+  [a2] yığın 29: 500 olay · 137.7 olay/s işlendi · 3631 ms · watermark 2026-12-10T18:32:49.266Z · atılan 0
+  [bronz] yığın 29: 500 olay · 114.0 olay/s işlendi · 4387 ms · watermark None · atılan 0
+  [a1] yığın 30: 501 olay · 134.2 olay/s işlendi · 3733 ms · watermark 2026-12-10T18:32:59.302Z · atılan 0
+  [bronz] yığın 30: 501 olay · 70.3 olay/s işlendi · 7122 ms · watermark None · atılan 0
+  [a2] yığın 30: 501 olay · 58.3 olay/s işlendi · 8588 ms · watermark 2026-12-10T18:32:59.302Z · atılan 0
+  [bronz] yığın 31: 502 olay · 96.4 olay/s işlendi · 5207 ms · watermark None · atılan 0
+  [a2] yığın 31: 502 olay · 62.7 olay/s işlendi · 8012 ms · watermark 2026-12-10T18:33:09.351Z · atılan 0
+  [bronz] yığın 32: 501 olay · 148.1 olay/s işlendi · 3383 ms · watermark None · atılan 0
+  [a1] yığın 31: 502 olay · 53.2 olay/s işlendi · 9435 ms · watermark 2026-12-10T18:33:09.351Z · atılan 0
+  [a1] yığın 32: 501 olay · 189.6 olay/s işlendi · 2642 ms · watermark 2026-12-10T18:33:19.390Z · atılan 0
+  [a2] yığın 32: 501 olay · 53.6 olay/s işlendi · 9341 ms · watermark 2026-12-10T18:33:19.390Z · atılan 0
+  [bronz] yığın 33: 501 olay · 59.3 olay/s işlendi · 8455 ms · watermark None · atılan 0
+  [a1] yığın 33: 501 olay · 76.2 olay/s işlendi · 6572 ms · watermark 2026-12-10T18:33:29.432Z · atılan 0
+  [a2] yığın 33: 501 olay · 108.0 olay/s işlendi · 4640 ms · watermark 2026-12-10T18:33:29.432Z · atılan 0
+  [bronz] yığın 34: 500 olay · 86.5 olay/s işlendi · 5778 ms · watermark None · atılan 0
+  [a2] yığın 34: 500 olay · 69.8 olay/s işlendi · 7159 ms · watermark 2026-12-10T18:33:39.471Z · atılan 0
+  [a1] yığın 34: 500 olay · 51.2 olay/s işlendi · 9767 ms · watermark 2026-12-10T18:33:39.471Z · atılan 0
+  [bronz] yığın 35: 501 olay · 74.4 olay/s işlendi · 6737 ms · watermark None · atılan 0
+  [a2] yığın 35: 501 olay · 65.7 olay/s işlendi · 7625 ms · watermark 2026-12-10T18:33:49.508Z · atılan 0
+19:04:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11119 milliseconds
+  [a1] yığın 35: 501 olay · 45.1 olay/s işlendi · 11117 ms · watermark 2026-12-10T18:33:49.508Z · atılan 0
+  [a2] yığın 36: 500 olay · 108.8 olay/s işlendi · 4595 ms · watermark 2026-12-10T18:33:59.542Z · atılan 0
+  [bronz] yığın 36: 500 olay · 70.7 olay/s işlendi · 7070 ms · watermark None · atılan 0
+  [a1] yığın 36: 550 olay · 91.7 olay/s işlendi · 5999 ms · watermark 2026-12-10T18:33:59.542Z · atılan 0
+  [bronz] yığın 37: 500 olay · 72.3 olay/s işlendi · 6914 ms · watermark None · atılan 0
+  [a1] yığın 37: 450 olay · 68.3 olay/s işlendi · 6589 ms · watermark 2026-12-10T18:34:10.583Z · atılan 0
+  [a2] yığın 37: 500 olay · 55.1 olay/s işlendi · 9067 ms · watermark 2026-12-10T18:34:09.580Z · atılan 0
+  [bronz] yığın 38: 500 olay · 64.3 olay/s işlendi · 7771 ms · watermark None · atılan 0
+  [a1] yığın 38: 500 olay · 87.5 olay/s işlendi · 5717 ms · watermark 2026-12-10T18:34:19.610Z · atılan 0
+  [a2] yığın 38: 500 olay · 81.3 olay/s işlendi · 6150 ms · watermark 2026-12-10T18:34:19.610Z · atılan 0
+  [a1] yığın 39: 500 olay · 134.3 olay/s işlendi · 3723 ms · watermark 2026-12-10T18:34:29.647Z · atılan 0
+  [a2] yığın 39: 500 olay · 119.8 olay/s işlendi · 4172 ms · watermark 2026-12-10T18:34:29.647Z · atılan 0
+  [bronz] yığın 39: 500 olay · 64.0 olay/s işlendi · 7814 ms · watermark None · atılan 0
+  [bronz] yığın 40: 501 olay · 64.5 olay/s işlendi · 7764 ms · watermark None · atılan 0
+  [a1] yığın 40: 501 olay · 81.2 olay/s işlendi · 6168 ms · watermark 2026-12-10T18:34:39.737Z · atılan 0
+  [a2] yığın 40: 501 olay · 64.5 olay/s işlendi · 7772 ms · watermark 2026-12-10T18:34:39.737Z · atılan 0
+  [bronz] yığın 41: 503 olay · 85.8 olay/s işlendi · 5861 ms · watermark None · atılan 0
+  [a1] yığın 41: 503 olay · 61.3 olay/s işlendi · 8211 ms · watermark 2026-12-10T18:34:49.769Z · atılan 0
+  [a2] yığın 41: 503 olay · 61.2 olay/s işlendi · 8222 ms · watermark 2026-12-10T18:34:49.769Z · atılan 0
+  [bronz] yığın 42: 500 olay · 71.8 olay/s işlendi · 6964 ms · watermark None · atılan 0
+  [a1] yığın 42: 500 olay · 61.6 olay/s işlendi · 8111 ms · watermark 2026-12-10T18:34:59.812Z · atılan 0
+  [a2] yığın 42: 500 olay · 56.2 olay/s işlendi · 8898 ms · watermark 2026-12-10T18:34:59.812Z · atılan 0
+  [bronz] yığın 43: 501 olay · 70.5 olay/s işlendi · 7108 ms · watermark None · atılan 0
+  [a1] yığın 43: 501 olay · 53.2 olay/s işlendi · 9419 ms · watermark 2026-12-10T18:35:09.849Z · atılan 0
+  [a2] yığın 43: 501 olay · 64.5 olay/s işlendi · 7771 ms · watermark 2026-12-10T18:35:09.849Z · atılan 0
+  [bronz] yığın 44: 501 olay · 53.3 olay/s işlendi · 9407 ms · watermark None · atılan 0
+  [a1] yığın 44: 501 olay · 73.2 olay/s işlendi · 6845 ms · watermark 2026-12-10T18:35:19.889Z · atılan 0
+  [a2] yığın 44: 501 olay · 59.3 olay/s işlendi · 8446 ms · watermark 2026-12-10T18:35:19.889Z · atılan 0
+  [bronz] yığın 45: 501 olay · 73.4 olay/s işlendi · 6829 ms · watermark None · atılan 0
+  [a1] yığın 45: 501 olay · 54.4 olay/s işlendi · 9217 ms · watermark 2026-12-10T18:35:29.925Z · atılan 0
+  [a2] yığın 45: 501 olay · 64.9 olay/s işlendi · 7715 ms · watermark 2026-12-10T18:35:29.925Z · atılan 0
+  [bronz] yığın 46: 501 olay · 71.0 olay/s işlendi · 7061 ms · watermark None · atılan 0
+  [a1] yığın 46: 501 olay · 66.4 olay/s işlendi · 7540 ms · watermark 2026-12-10T18:35:39.951Z · atılan 0
+  [a2] yığın 46: 501 olay · 73.0 olay/s işlendi · 6862 ms · watermark 2026-12-10T18:35:39.951Z · atılan 0
+  [bronz] yığın 47: 452 olay · 55.0 olay/s işlendi · 8211 ms · watermark None · atılan 0
+  [a1] yığın 47: 452 olay · 58.4 olay/s işlendi · 7741 ms · watermark 2026-12-10T18:35:49.977Z · atılan 0
+  [a2] yığın 47: 452 olay · 58.4 olay/s işlendi · 7745 ms · watermark 2026-12-10T18:35:49.977Z · atılan 0
+  [bronz] yığın 48: 501 olay · 75.0 olay/s işlendi · 6678 ms · watermark None · atılan 0
+  [a1] yığın 48: 501 olay · 60.6 olay/s işlendi · 8272 ms · watermark 2026-12-10T18:35:59.022Z · atılan 0
+  [a2] yığın 48: 501 olay · 64.4 olay/s işlendi · 7781 ms · watermark 2026-12-10T18:35:59.022Z · atılan 0
+  [bronz] yığın 49: 500 olay · 74.6 olay/s işlendi · 6701 ms · watermark None · atılan 0
+  [a2] yığın 49: 500 olay · 101.6 olay/s işlendi · 4919 ms · watermark 2026-12-10T18:36:09.044Z · atılan 0
+  [a1] yığın 49: 500 olay · 57.9 olay/s işlendi · 8639 ms · watermark 2026-12-10T18:36:09.044Z · atılan 0
+19:06:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11598 milliseconds
+  [bronz] yığın 50: 500 olay · 57.5 olay/s işlendi · 8696 ms · watermark None · atılan 0
+  [a1] yığın 50: 500 olay · 43.1 olay/s işlendi · 11596 ms · watermark 2026-12-10T18:36:19.073Z · atılan 0
+  [a2] yığın 50: 500 olay · 55.5 olay/s işlendi · 9003 ms · watermark 2026-12-10T18:36:19.073Z · atılan 0
+  [bronz] yığın 51: 501 olay · 58.5 olay/s işlendi · 8571 ms · watermark None · atılan 0
+  [a1] yığın 51: 601 olay · 79.1 olay/s işlendi · 7602 ms · watermark 2026-12-10T18:36:29.100Z · atılan 0
+  [a2] yığın 51: 501 olay · 57.8 olay/s işlendi · 8675 ms · watermark 2026-12-10T18:36:29.100Z · atılan 0
+  [bronz] yığın 52: 500 olay · 75.4 olay/s işlendi · 6631 ms · watermark None · atılan 0
+  [a2] yığın 52: 500 olay · 69.6 olay/s işlendi · 7184 ms · watermark 2026-12-10T18:36:39.149Z · atılan 0
+  [a1] yığın 52: 400 olay · 41.0 olay/s işlendi · 9745 ms · watermark 2026-12-10T18:36:41.153Z · atılan 0
+  [bronz] yığın 53: 500 olay · 90.1 olay/s işlendi · 5549 ms · watermark None · atılan 0
+19:07:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10102 milliseconds
+  [a2] yığın 53: 500 olay · 49.5 olay/s işlendi · 10100 ms · watermark 2026-12-10T18:36:49.173Z · atılan 0
+19:07:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13587 milliseconds
+  [bronz] yığın 54: 500 olay · 110.8 olay/s işlendi · 4513 ms · watermark None · atılan 0
+  [a1] yığın 53: 500 olay · 36.8 olay/s işlendi · 13585 ms · watermark 2026-12-10T18:36:49.173Z · atılan 0
+  [a2] yığın 54: 500 olay · 59.8 olay/s işlendi · 8355 ms · watermark 2026-12-10T18:36:59.201Z · atılan 0
+  [a1] yığın 54: 700 olay · 75.0 olay/s işlendi · 9329 ms · watermark 2026-12-10T18:36:59.201Z · atılan 0
+  [bronz] yığın 55: 501 olay · 75.6 olay/s işlendi · 6625 ms · watermark None · atılan 0
+  [a2] yığın 55: 501 olay · 88.2 olay/s işlendi · 5681 ms · watermark 2026-12-10T18:37:09.231Z · atılan 0
+  [a1] yığın 55: 452 olay · 52.7 olay/s işlendi · 8571 ms · watermark 2026-12-10T18:37:13.248Z · atılan 0
+  [bronz] yığın 56: 501 olay · 94.2 olay/s işlendi · 5318 ms · watermark None · atılan 0
+  [a2] yığın 56: 501 olay · 91.0 olay/s işlendi · 5507 ms · watermark 2026-12-10T18:37:19.269Z · atılan 0
+  [a1] yığın 56: 450 olay · 60.4 olay/s işlendi · 7445 ms · watermark 2026-12-10T18:37:22.277Z · atılan 0
+  [bronz] yığın 57: 501 olay · 74.8 olay/s işlendi · 6694 ms · watermark None · atılan 0
+  [a1] yığın 57: 401 olay · 66.6 olay/s işlendi · 6019 ms · watermark 2026-12-10T18:37:31.311Z · atılan 0
+  [a2] yığın 57: 501 olay · 71.5 olay/s işlendi · 7007 ms · watermark 2026-12-10T18:37:29.306Z · atılan 0
+  [bronz] yığın 58: 501 olay · 77.2 olay/s işlendi · 6492 ms · watermark None · atılan 0
+  [a1] yığın 58: 501 olay · 56.0 olay/s işlendi · 8946 ms · watermark 2026-12-10T18:37:39.341Z · atılan 0
+  [a2] yığın 58: 501 olay · 70.1 olay/s işlendi · 7148 ms · watermark 2026-12-10T18:37:39.341Z · atılan 0
+  [a1] yığın 59: 500 olay · 220.8 olay/s işlendi · 2264 ms · watermark 2026-12-10T18:37:49.375Z · atılan 0
+  [a2] yığın 59: 500 olay · 152.9 olay/s işlendi · 3271 ms · watermark 2026-12-10T18:37:49.375Z · atılan 0
+  [bronz] yığın 59: 500 olay · 92.7 olay/s işlendi · 5395 ms · watermark None · atılan 0
+  [bronz] yığın 60: 501 olay · 67.5 olay/s işlendi · 7418 ms · watermark None · atılan 0
+  [a1] yığın 60: 501 olay · 91.8 olay/s işlendi · 5460 ms · watermark 2026-12-10T18:37:59.399Z · atılan 0
+  [a2] yığın 60: 501 olay · 69.9 olay/s işlendi · 7167 ms · watermark 2026-12-10T18:37:59.399Z · atılan 0
+  [bronz] yığın 61: 501 olay · 73.6 olay/s işlendi · 6806 ms · watermark None · atılan 0
+  [a1] yığın 61: 501 olay · 60.0 olay/s işlendi · 8354 ms · watermark 2026-12-10T18:38:09.427Z · atılan 0
+  [a2] yığın 61: 501 olay · 55.6 olay/s işlendi · 9011 ms · watermark 2026-12-10T18:38:09.427Z · atılan 0
+  [bronz] yığın 62: 500 olay · 55.7 olay/s işlendi · 8972 ms · watermark None · atılan 0
+  [a1] yığın 62: 500 olay · 70.5 olay/s işlendi · 7089 ms · watermark 2026-12-10T18:38:19.475Z · atılan 0
+  [a2] yığın 62: 500 olay · 88.7 olay/s işlendi · 5634 ms · watermark 2026-12-10T18:38:19.475Z · atılan 0
+  [bronz] yığın 63: 502 olay · 81.8 olay/s işlendi · 6138 ms · watermark None · atılan 0
+  [a1] yığın 63: 502 olay · 71.3 olay/s işlendi · 7037 ms · watermark 2026-12-10T18:38:29.508Z · atılan 0
+  [a2] yığın 63: 502 olay · 69.7 olay/s işlendi · 7202 ms · watermark 2026-12-10T18:38:29.508Z · atılan 0
+19:09:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10224 milliseconds
+  [bronz] yığın 64: 500 olay · 83.0 olay/s işlendi · 6026 ms · watermark None · atılan 0
+  [a1] yığın 64: 500 olay · 48.9 olay/s işlendi · 10222 ms · watermark 2026-12-10T18:38:39.554Z · atılan 0
+  [a2] yığın 64: 500 olay · 74.0 olay/s işlendi · 6759 ms · watermark 2026-12-10T18:38:39.554Z · atılan 0
+  [a2] yığın 65: 502 olay · 98.8 olay/s işlendi · 5081 ms · watermark 2026-12-10T18:38:49.611Z · atılan 0
+  [bronz] yığın 65: 502 olay · 76.9 olay/s işlendi · 6528 ms · watermark None · atılan 0
+  [a1] yığın 65: 502 olay · 86.2 olay/s işlendi · 5824 ms · watermark 2026-12-10T18:38:49.611Z · atılan 0
+  [bronz] yığın 66: 502 olay · 88.6 olay/s işlendi · 5659 ms · watermark None · atılan 0
+  [a2] yığın 66: 502 olay · 97.4 olay/s işlendi · 5147 ms · watermark 2026-12-10T18:38:59.653Z · atılan 0
+  [a1] yığın 66: 502 olay · 55.5 olay/s işlendi · 9045 ms · watermark 2026-12-10T18:38:59.653Z · atılan 0
+  [bronz] yığın 67: 501 olay · 115.5 olay/s işlendi · 4337 ms · watermark None · atılan 0
+  [a1] yığın 67: 501 olay · 79.9 olay/s işlendi · 6273 ms · watermark 2026-12-10T18:39:09.695Z · atılan 0
+  [a2] yığın 67: 501 olay · 69.2 olay/s işlendi · 7244 ms · watermark 2026-12-10T18:39:09.695Z · atılan 0
+  [a1] yığın 68: 500 olay · 78.2 olay/s işlendi · 6396 ms · watermark 2026-12-10T18:39:19.752Z · atılan 0
+  [a2] yığın 68: 500 olay · 82.7 olay/s işlendi · 6046 ms · watermark 2026-12-10T18:39:19.752Z · atılan 0
+  [bronz] yığın 68: 500 olay · 61.8 olay/s işlendi · 8096 ms · watermark None · atılan 0
+  [a1] yığın 69: 501 olay · 78.6 olay/s işlendi · 6376 ms · watermark 2026-12-10T18:39:29.794Z · atılan 0
+  [a2] yığın 69: 501 olay · 145.2 olay/s işlendi · 3450 ms · watermark 2026-12-10T18:39:29.794Z · atılan 0
+  [bronz] yığın 69: 501 olay · 70.7 olay/s işlendi · 7085 ms · watermark None · atılan 0
+  [a1] yığın 70: 500 olay · 92.3 olay/s işlendi · 5420 ms · watermark 2026-12-10T18:39:39.833Z · atılan 0
+  [a2] yığın 70: 500 olay · 116.1 olay/s işlendi · 4306 ms · watermark 2026-12-10T18:39:39.833Z · atılan 0
+  [bronz] yığın 70: 500 olay · 57.3 olay/s işlendi · 8719 ms · watermark None · atılan 0
+  [bronz] yığın 71: 504 olay · 76.8 olay/s işlendi · 6562 ms · watermark None · atılan 0
+  [a1] yığın 71: 504 olay · 116.5 olay/s işlendi · 4326 ms · watermark 2026-12-10T18:39:49.889Z · atılan 0
+  [a2] yığın 71: 504 olay · 64.9 olay/s işlendi · 7767 ms · watermark 2026-12-10T18:39:49.889Z · atılan 0
+  [bronz] yığın 72: 451 olay · 105.3 olay/s işlendi · 4282 ms · watermark None · atılan 0
+  [a2] yığın 72: 451 olay · 79.5 olay/s işlendi · 5672 ms · watermark 2026-12-10T18:39:59.962Z · atılan 0
+  [a1] yığın 72: 451 olay · 45.3 olay/s işlendi · 9948 ms · watermark 2026-12-10T18:39:59.962Z · atılan 0
+  [bronz] yığın 73: 502 olay · 73.8 olay/s işlendi · 6798 ms · watermark None · atılan 0
+🚨 ALARM  19:10–19:15 UTC  5xx oranı %22.1 > eşik %21.4  (182/822)
+19:10:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11793 milliseconds
+  [a1] yığın 73: 502 olay · 42.6 olay/s işlendi · 11786 ms · watermark 2026-12-10T18:40:09.008Z · atılan 0
+  [a2] yığın 73: 502 olay · 60.1 olay/s işlendi · 8353 ms · watermark 2026-12-10T18:40:09.008Z · atılan 0
+  [a2] yığın 74: 501 olay · 55.8 olay/s işlendi · 8982 ms · watermark 2026-12-10T18:40:19.311Z · atılan 0
+🚨 ALARM  19:10–19:15 UTC  5xx oranı %23.9 > eşik %21.4  (320/1341)
+19:10:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12764 milliseconds
+  [bronz] yığın 74: 501 olay · 39.3 olay/s işlendi · 12762 ms · watermark None · atılan 0
+  [a1] yığın 74: 601 olay · 69.0 olay/s işlendi · 8712 ms · watermark 2026-12-10T18:40:19.311Z · atılan 0
+🚨 ALARM  19:10–19:15 UTC  5xx oranı %24.3 > eşik %21.4  (407/1673)
+  [a1] yığın 75: 400 olay · 69.3 olay/s işlendi · 5774 ms · watermark 2026-12-10T18:40:31.370Z · atılan 0
+  [a2] yığın 75: 500 olay · 95.7 olay/s işlendi · 5225 ms · watermark 2026-12-10T18:40:29.364Z · atılan 0
+  [bronz] yığın 75: 650 olay · 88.5 olay/s işlendi · 7341 ms · watermark None · atılan 0
+🚨 ALARM  19:10–19:15 UTC  5xx oranı %24.0 > eşik %21.4  (502/2093)
+  [bronz] yığın 76: 350 olay · 50.4 olay/s işlendi · 6938 ms · watermark None · atılan 0
+  [a1] yığın 76: 500 olay · 63.0 olay/s işlendi · 7932 ms · watermark 2026-12-10T18:40:39.511Z · atılan 0
+  [a2] yığın 76: 500 olay · 71.0 olay/s işlendi · 7042 ms · watermark 2026-12-10T18:40:39.511Z · atılan 0
+🚨 ALARM  19:10–19:15 UTC  5xx oranı %23.6 > eşik %21.4  (594/2520)
+  [bronz] yığın 77: 502 olay · 62.6 olay/s işlendi · 8016 ms · watermark None · atılan 0
+  [a1] yığın 77: 502 olay · 91.6 olay/s işlendi · 5478 ms · watermark 2026-12-10T18:40:49.548Z · atılan 0
+  [a2] yığın 77: 502 olay · 82.2 olay/s işlendi · 6105 ms · watermark 2026-12-10T18:40:49.548Z · atılan 0
+  [bronz] yığın 78: 502 olay · 76.4 olay/s işlendi · 6571 ms · watermark None · atılan 0
+  [a1] yığın 78: 502 olay · 61.7 olay/s işlendi · 8135 ms · watermark 2026-12-10T18:40:59.583Z · atılan 0
+  [a2] yığın 78: 502 olay · 84.7 olay/s işlendi · 5926 ms · watermark 2026-12-10T18:40:59.583Z · atılan 0
+  [bronz] yığın 79: 500 olay · 95.2 olay/s işlendi · 5251 ms · watermark None · atılan 0
+  [a1] yığın 79: 500 olay · 115.7 olay/s işlendi · 4323 ms · watermark 2026-12-10T18:41:09.613Z · atılan 0
+  [a2] yığın 79: 500 olay · 145.4 olay/s işlendi · 3439 ms · watermark 2026-12-10T18:41:09.613Z · atılan 0
+19:11:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10346 milliseconds
+  [bronz] yığın 80: 502 olay · 51.0 olay/s işlendi · 9848 ms · watermark None · atılan 0
+  [a1] yığın 80: 502 olay · 48.5 olay/s işlendi · 10345 ms · watermark 2026-12-10T18:41:19.642Z · atılan 0
+  [a2] yığın 80: 502 olay · 51.0 olay/s işlendi · 9838 ms · watermark 2026-12-10T18:41:19.642Z · atılan 0
+  [a2] yığın 81: 502 olay · 114.0 olay/s işlendi · 4402 ms · watermark 2026-12-10T18:41:29.694Z · atılan 0
+  [bronz] yığın 81: 502 olay · 73.3 olay/s işlendi · 6851 ms · watermark None · atılan 0
+  [a1] yığın 81: 502 olay · 73.3 olay/s işlendi · 6849 ms · watermark 2026-12-10T18:41:29.694Z · atılan 0
+  [bronz] yığın 82: 501 olay · 81.2 olay/s işlendi · 6173 ms · watermark None · atılan 0
+  [a1] yığın 82: 501 olay · 91.7 olay/s işlendi · 5461 ms · watermark 2026-12-10T18:41:39.748Z · atılan 0
+  [a2] yığın 82: 501 olay · 75.1 olay/s işlendi · 6673 ms · watermark 2026-12-10T18:41:39.748Z · atılan 0
+  [a1] yığın 83: 500 olay · 85.1 olay/s işlendi · 5873 ms · watermark 2026-12-10T18:41:49.796Z · atılan 0
+  [bronz] yığın 83: 500 olay · 71.7 olay/s işlendi · 6973 ms · watermark None · atılan 0
+  [a2] yığın 83: 500 olay · 59.4 olay/s işlendi · 8419 ms · watermark 2026-12-10T18:41:49.796Z · atılan 0
+  [bronz] yığın 84: 501 olay · 99.7 olay/s işlendi · 5027 ms · watermark None · atılan 0
+  [a1] yığın 84: 501 olay · 153.6 olay/s işlendi · 3261 ms · watermark 2026-12-10T18:41:59.834Z · atılan 0
+19:12:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11106 milliseconds
+  [a2] yığın 84: 501 olay · 45.1 olay/s işlendi · 11102 ms · watermark 2026-12-10T18:41:59.834Z · atılan 0
+  [bronz] yığın 85: 501 olay · 68.8 olay/s işlendi · 7282 ms · watermark None · atılan 0
+  [a1] yığın 85: 501 olay · 57.9 olay/s işlendi · 8649 ms · watermark 2026-12-10T18:42:09.876Z · atılan 0
+  [a2] yığın 85: 551 olay · 87.3 olay/s işlendi · 6314 ms · watermark 2026-12-10T18:42:09.876Z · atılan 0
+  [bronz] yığın 86: 501 olay · 69.2 olay/s işlendi · 7245 ms · watermark None · atılan 0
+  [a1] yığın 86: 501 olay · 58.6 olay/s işlendi · 8543 ms · watermark 2026-12-10T18:42:19.902Z · atılan 0
+  [a2] yığın 86: 451 olay · 47.2 olay/s işlendi · 9564 ms · watermark 2026-12-10T18:42:20.908Z · atılan 0
+  [bronz] yığın 87: 500 olay · 95.0 olay/s işlendi · 5261 ms · watermark None · atılan 0
+  [a1] yığın 87: 500 olay · 106.7 olay/s işlendi · 4687 ms · watermark 2026-12-10T18:42:29.951Z · atılan 0
+  [a2] yığın 87: 500 olay · 108.0 olay/s işlendi · 4629 ms · watermark 2026-12-10T18:42:29.951Z · atılan 0
+  [bronz] yığın 88: 451 olay · 63.9 olay/s işlendi · 7057 ms · watermark None · atılan 0
+  [a2] yığın 88: 451 olay · 67.3 olay/s işlendi · 6697 ms · watermark 2026-12-10T18:42:39.994Z · atılan 0
+  [a1] yığın 88: 451 olay · 47.0 olay/s işlendi · 9596 ms · watermark 2026-12-10T18:42:39.994Z · atılan 0
+  [bronz] yığın 89: 500 olay · 90.4 olay/s işlendi · 5531 ms · watermark None · atılan 0
+  [a1] yığın 89: 500 olay · 86.0 olay/s işlendi · 5815 ms · watermark 2026-12-10T18:42:49.024Z · atılan 0
+  [a2] yığın 89: 500 olay · 88.0 olay/s işlendi · 5679 ms · watermark 2026-12-10T18:42:49.024Z · atılan 0
+  [a1] yığın 90: 500 olay · 93.1 olay/s işlendi · 5370 ms · watermark 2026-12-10T18:42:59.091Z · atılan 0
+  [bronz] yığın 90: 500 olay · 56.5 olay/s işlendi · 8844 ms · watermark None · atılan 0
+  [a2] yığın 90: 500 olay · 51.2 olay/s işlendi · 9768 ms · watermark 2026-12-10T18:42:59.091Z · atılan 0
+  [bronz] yığın 91: 501 olay · 66.8 olay/s işlendi · 7501 ms · watermark None · atılan 0
+  [a2] yığın 91: 501 olay · 119.7 olay/s işlendi · 4186 ms · watermark 2026-12-10T18:43:09.124Z · atılan 0
+19:13:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13865 milliseconds
+  [a1] yığın 91: 501 olay · 36.1 olay/s işlendi · 13862 ms · watermark 2026-12-10T18:43:09.124Z · atılan 0
+  [bronz] yığın 92: 100 olay · 12.1 olay/s işlendi · 8288 ms · watermark None · atılan 0
+  [a2] yığın 92: 100 olay · 19.2 olay/s işlendi · 5208 ms · watermark 2026-12-10T18:43:19.152Z · atılan 0
+  [a1] yığın 92: 100 olay · 14.1 olay/s işlendi · 7074 ms · watermark 2026-12-10T18:43:19.152Z · atılan 0
+Traceback (most recent call last):
+  File "/kit/is/akis_is.py", line 224, in <module>
+    q.stop()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 372, in stop
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o322.stop.
+: java.lang.IllegalStateException: Cannot call methods on a stopped SparkContext.
+This stopped SparkContext was created at:
+
+org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+py4j.Gateway.invoke(Gateway.java:238)
+py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+java.base/java.lang.Thread.run(Thread.java:840)
+
+The currently active SparkContext was created at:
+
+org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+py4j.Gateway.invoke(Gateway.java:238)
+py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+java.base/java.lang.Thread.run(Thread.java:840)
+         
+	at org.apache.spark.SparkContext.assertNotStopped(SparkContext.scala:122)
+	at org.apache.spark.SparkContext.cancelJobGroup(SparkContext.scala:2572)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.stop(MicroBatchExecution.scala:210)
+	at org.apache.spark.sql.execution.streaming.StreamingQueryWrapper.stop(StreamingQueryWrapper.scala:61)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+

@@ -5,7 +5,7 @@
 
 Kaynak: MongoDB (alarm_5xx, yavas_rota) — yani servis deposunun kendisi; çıktı kanit/grafik-5-akis.png
 """
-import argparse, sys
+import argparse, math, sys
 sys.path.insert(0, "/kit")
 import pandas as pd
 import matplotlib
@@ -52,6 +52,8 @@ fig.tight_layout()
 fig.savefig("/kit/kanit/grafik-5-akis.png")
 g = g.sort_values().values
 kaydet("Z8", "uyarı tazeliği p50 (üretim akışı)", g[len(g) // 2], "s", len(g), "A1 pencere yazımları · tetik 10 s")
-kaydet("Z8", "uyarı tazeliği p99 (üretim akışı)", g[max(0, int(len(g) * 0.99) - 1)], "s", len(g), "kart sınırı 30 s")
+kaydet("Z8", "uyarı tazeliği p99 (üretim akışı)", g[max(0, math.ceil(len(g) * 0.99) - 1)], "s", len(g), "kart sınırı 30 s")
+kaydet("Z8", "uyarı tazeliği en kötü (üretim akışı)", g[-1], "s", len(g), "kart sınırı 30 s")
+kaydet("Z8", "uyarı tazeliği 30 s'yi aşan pencere (üretim akışı)", int((g > 30).sum()), "pencere", len(g), "kart sınırı 30 s")
 kaydet("Z8", "üretim akışında alarm veren pencere", len(al), "pencere", kosul=f"{len(a1)} pencere içinde")
 print("✓ kanit/grafik-5-akis.png")

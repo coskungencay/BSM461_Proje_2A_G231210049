@@ -1,0 +1,45 @@
+%4|1796935516.878|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition web-loglari(Xj3iQk16R+O8L8A7k4r/qw)[3]: new leader-1 not found in cache
+%4|1796935516.880|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition web-loglari(Xj3iQk16R+O8L8A7k4r/qw)[4]: new leader-1 not found in cache
+%4|1796935516.881|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition web-loglari(Xj3iQk16R+O8L8A7k4r/qw)[5]: new leader-1 not found in cache
+%4|1796935516.882|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition web-loglari(Xj3iQk16R+O8L8A7k4r/qw)[0]: new leader-1 not found in cache
+%4|1796935516.883|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition web-loglari(Xj3iQk16R+O8L8A7k4r/qw)[1]: new leader-1 not found in cache
+%4|1796935516.884|METADATAUPDATE|rdkafka#producer-1| [thrd:main]: Partition web-loglari(Xj3iQk16R+O8L8A7k4r/qw)[2]: new leader-1 not found in cache
+%6|1796935516.910|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 61461ms in state UP)
+%3|1796935516.985|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.29.0.2:29092 failed: Connection refused (after 4ms in state CONNECT)
+%3|1796935517.211|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.29.0.2:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796935518.557|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 40ms in state CONNECT)
+%3|1796935548.579|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7ms in state CONNECT, 15 identical error(s) suppressed)
+%3|1796935579.640|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 5ms in state CONNECT, 16 identical error(s) suppressed)
+%3|1796935583.651|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.29.0.2:29092 failed: Connection refused (after 2ms in state CONNECT)
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~50 olay · geç oranı 0.15 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+  3.000 olay gönderildi
+  3.500 olay gönderildi
+  4.000 olay gönderildi
+  4.500 olay gönderildi
+  5.000 olay gönderildi
+  5.500 olay gönderildi
+  6.000 olay gönderildi
+  6.500 olay gönderildi
+  7.000 olay gönderildi
+  7.500 olay gönderildi
+  8.000 olay gönderildi
+  8.500 olay gönderildi
+  9.000 olay gönderildi
+  9.500 olay gönderildi
+  10.000 olay gönderildi
+  10.500 olay gönderildi
+  11.000 olay gönderildi
+  11.500 olay gönderildi
+  12.000 olay gönderildi
+  12.500 olay gönderildi
+  13.000 olay gönderildi
+  13.500 olay gönderildi
+  14.000 olay gönderildi
+  14.500 olay gönderildi
+✓ toplam 15.000 olay

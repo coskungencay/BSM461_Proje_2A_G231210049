@@ -6,11 +6,14 @@
 # Ne izlenir: üretici çıktısı, akış işi çıktısı (yığın süreleri, hata), sonra Kafka ↔ bronz ↔ üretici sayıları.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-GRUP=G231210049; HIZ=${HIZ:-50}; KAPALI=${KAPALI:-60}; SURE=${SURE:-$((KAPALI + 240))}
-L=kanit/kirilma-deneyi-kafka-${KAPALI}s
+# SABIR=30 : çare denemesi — akış işi Kafka'ya ulaşamazsa ofset sorgusunu 30 kez, 10 s arayla dener (--kafka-sabir)
+GRUP=G231210049; HIZ=${HIZ:-50}; KAPALI=${KAPALI:-60}; SURE=${SURE:-$((KAPALI + 240))}; SABIR=${SABIR:-0}
+if [ "$SABIR" -gt 0 ]; then EK="-sabir$SABIR"; DENEY="Kafka ${KAPALI} s kapalı, sabır $SABIR"
+else EK=""; DENEY="Kafka ${KAPALI} s kapalı"; fi
+L=kanit/kirilma-deneyi-kafka-${KAPALI}s$EK
 docker compose exec -T araclar python servis/kafka_konu.py --kur
 docker compose exec -T spark spark-submit is/akis_is.py --etiket k1 --sifirla --sorgular bronz,a1 --es-yok \
-    > "$L-akis.log" 2>&1 &
+    --kafka-sabir "$SABIR" > "$L-akis.log" 2>&1 &
 until grep -q "akış başladı" "$L-akis.log" 2>/dev/null; do sleep 2; done
 docker compose exec -T araclar python araclar/uretici.py --grup "$GRUP" --sablon log --hiz "$HIZ" --sure "$SURE" \
     > "$L-uretici.log" 2>&1 &
@@ -38,8 +41,9 @@ else
   wait || true
 fi
 docker compose exec -T araclar python -c "
-import sys; sys.path.insert(0, '/kit'); from hat.olcum import kaydet
-kaydet('Z11', 'Kafka ${KAPALI} s kapalı: akış işi kesintide durdu mu', ${OLDU}, '1=evet 0=hayır',
+import sys; sys.argv = ['deney/kirilma_kafka.sh']; sys.path.insert(0, '/kit'); from hat.olcum import kaydet
+kaydet('Z11', '${DENEY}: akış işi kesintide durdu mu', ${OLDU}, '1=evet 0=hayır',
        kosul='durduysa aynı checkpoint ile yeniden başlatıldı')" 
 docker compose exec -T spark spark-submit is/dogrula_akis.py --etiket k1 --gonderilen "$gonderilen" \
-    --deney "Kafka ${KAPALI} s kapalı" | tee "$L-dogrulama.log"
+    --deney "$DENEY" | tee "$L-dogrulama.log"
+python3 deney/kafka_kesinti_ozet.py --kapali "$KAPALI" --sabir "$SABIR" | tee -a "$L-zaman.log"

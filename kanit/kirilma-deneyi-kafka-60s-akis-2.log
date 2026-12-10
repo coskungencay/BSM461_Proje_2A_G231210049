@@ -1,0 +1,8 @@
+18:32:49 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+18:32:49 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+→ akış başladı: bronz_k1, a1_k1 · watermark 30 dk · tetik 10 s · eşik %21.4 · gelecek koruması acik
+  [bronz_k1] yığın 7: 12179 olay · 1312.3 olay/s işlendi · 9281 ms · watermark None · atılan 0
+18:33:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11982 milliseconds
+  [a1_k1] yığın 7: 12179 olay · 1016.9 olay/s işlendi · 11977 ms · watermark 2026-12-10T17:57:29.553Z · atılan 0
+18:33:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11874 milliseconds
+→ 90 s doldu, duruyor

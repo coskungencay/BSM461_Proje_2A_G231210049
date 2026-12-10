@@ -1,0 +1,20 @@
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+21:35:56 → docker compose stop kafka (360 s)
+ Container bsm461-kafka  Stopping
+ Container bsm461-kafka  Stopped
+21:42:00 → docker compose start kafka
+ Container bsm461-kafka  Starting
+ Container bsm461-kafka  Started
+21:42:22 → Kafka yeniden hazır
+21:46:02 → akış işi kesintide durmuştu; checkpoint'ten yeniden başlatılıyor
+  📏 [Z11] Kafka 360 s kapalı: akış işi kesintide durdu mu: 1 1=evet 0=hayır  · durduysa aynı checkpoint ile yeniden başlatıldı
+Kafka 26,038 · bronz 26,038 · farklı (bölüm, ofset) 26,038 · farklı mesaj 26,000
+  📏 [Z8] [Kafka 360 s kapalı] Kafka'daki kayıt: 26038 kayıt  · deney: Kafka 360 s kapalı
+  📏 [Z8] [Kafka 360 s kapalı] bronz tablodaki satır: 26038 satır  · deney: Kafka 360 s kapalı
+  📏 [Z8] [Kafka 360 s kapalı] kayıp (Kafka − farklı bölüm/ofset): 0 kayıt  · deney: Kafka 360 s kapalı
+  📏 [Z8] [Kafka 360 s kapalı] iki kez yazılan (bronz − farklı bölüm/ofset): 0 satır  · deney: Kafka 360 s kapalı
+  📏 [Z8] [Kafka 360 s kapalı] farklı mesaj (üretici tekrarı ayıklanmış): 26000 mesaj  · deney: Kafka 360 s kapalı · üretici 'gönderilen' 30000
+  📏 [Z8] [Kafka 360 s kapalı] üretici gönderilen − farklı mesaj: 4000 olay  · deney: Kafka 360 s kapalı
+A1 pencereleri: MongoDB 53 · bronzdan 44 · ortak 44 · farklı 0
+  📏 [Z8] [Kafka 360 s kapalı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap: 0 pencere  · 44 ortak pencere karşılaştırıldı

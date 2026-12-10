@@ -1,0 +1,42 @@
+a1: 90 yığın · medyan yığın süresi 7.1 s
+   addBatch       medyan    6358 ms
+  📏 [Z11] yığın süresi kırılımı [a1] addBatch · medyan: 6.358 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan      72 ms
+  📏 [Z11] yığın süresi kırılımı [a1] walCommit · medyan: 0.072 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan      30 ms
+  📏 [Z11] yığın süresi kırılımı [a1] commitOffsets · medyan: 0.0305 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      18 ms
+  📏 [Z11] yığın süresi kırılımı [a1] latestOffset · medyan: 0.018 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan      50 ms
+  📏 [Z11] yığın süresi kırılımı [a1] queryPlanning · medyan: 0.0505 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [a1] getBatch · medyan: 0.0 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [a1] toplam · medyan: 7.0815 s  (n=90)  · ilerleme.jsonl · tetik 10 s
+a2: 90 yığın · medyan yığın süresi 7.2 s
+   addBatch       medyan    6511 ms
+  📏 [Z11] yığın süresi kırılımı [a2] addBatch · medyan: 6.511 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     170 ms
+  📏 [Z11] yığın süresi kırılımı [a2] walCommit · medyan: 0.1705 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan      29 ms
+  📏 [Z11] yığın süresi kırılımı [a2] commitOffsets · medyan: 0.029 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      19 ms
+  📏 [Z11] yığın süresi kırılımı [a2] latestOffset · medyan: 0.019 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan      44 ms
+  📏 [Z11] yığın süresi kırılımı [a2] queryPlanning · medyan: 0.0435 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [a2] getBatch · medyan: 0.0 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [a2] toplam · medyan: 7.16 s  (n=90)  · ilerleme.jsonl · tetik 10 s
+bronz: 90 yığın · medyan yığın süresi 6.7 s
+   addBatch       medyan    5868 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] addBatch · medyan: 5.8675 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     156 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] walCommit · medyan: 0.1555 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan      30 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] commitOffsets · medyan: 0.0295 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      20 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] latestOffset · medyan: 0.0195 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan      32 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] queryPlanning · medyan: 0.0315 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] getBatch · medyan: 0.0 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [bronz] toplam · medyan: 6.719 s  (n=90)  · ilerleme.jsonl · tetik 10 s

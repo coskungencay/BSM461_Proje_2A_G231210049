@@ -1,0 +1,11 @@
+23:45:13 → docker compose stop kafka (60 s)
+23:46:18 → docker compose start kafka
+23:46:41 → Kafka yeniden hazır
+Kafka 60 s kapalı, sabır 30: stop 23:45:13 · start 23:46:18 · hazir 23:46:41
+  akış işi kesintiyi atlattı (terminated yok)
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: akış işinin ölmesine kadar geçen süre: -1 s  · -1 = ölmedi: günlükte 'terminated with error' yok · fetchOffset.numRetries 30 × 10 s
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: Kafka'nın yeniden hazır olması: 23.0 s  · docker compose start → kafka-broker-api-versions cevap veriyor
+  iş ayakta kaldı: kesintiden sonraki en büyük bronz yığını 4163 olay · 4.0 s
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: kesintiden sonraki ilk yığın: 4163 olay  · bronz · iş durmadan · yığın 8 · 4.0 s sürdü · tetik 10 s
+  üretici günlüğü: 7 bağlantı hatası satırı · 0 'timed out' satırı
+  📏 [Z11] Kafka 60 s kapalı, sabır 30: üretici günlüğünde teslim zaman aşımı satırı: 0 satır  · üretici on_delivery dinlemiyor · 7 bağlantı hatası satırı (librdkafka FAIL)

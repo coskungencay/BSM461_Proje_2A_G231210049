@@ -13,8 +13,8 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 olcum, tum, gecersiz_disk = {}, {}, {}
 with open(os.path.join(KOK, "kanit/olcumler.csv"), encoding="utf-8") as f:
     for r in csv.DictReader(f):
-        olcum[r["olcum"]] = r                     # son ölçüm kazanır
         if "GEÇERSİZ" not in r["kosul"]:
+            olcum[r["olcum"]] = r                 # son GEÇERLİ ölçüm kazanır
             tum.setdefault(r["olcum"], []).append(float(r["deger"]))   # bütün geçerli koşular (aralık vermek için)
         elif "disk" in r["kosul"]:                                      # K3: disk dolarken alınan (geçersiz) koşu
             gecersiz_disk[r["olcum"]] = [float(x) for x in re.search(r"\[([\d., ]+)\]", r["kosul"]).group(1).split(",")]
@@ -113,10 +113,67 @@ HESAP.update({
     # K6: kararlı durumda tekrar ayıklama durumu ≈ hız × watermark (kart: 1.500 olay/s × 1.800 s); satır başına bayt ölçüldü
     "k6_kart_satir": lambda: KART_HIZ * 30 * 60,
     "k6_kart_tepe_satir": lambda: KART_HIZ * KART_TEPE * 30 * 60,
-    "k6_bayt_satir": lambda: o("durum deposu [a1]: satır başına bellek"),
-    "k6_kart_mb":    lambda: KART_HIZ * 30 * 60 * o("durum deposu [a1]: satır başına bellek") / 1e6,
-    "k6_kart_tepe_mb": lambda: KART_HIZ * KART_TEPE * 30 * 60 * o("durum deposu [a1]: satır başına bellek") / 1e6,
+    # satır başına bayt BÜYÜK durumdan (tepe yük deneyi, ~1 milyon satır): küçük durumda RocksDB'nin sabit tamponları şişirir
+    "k6_bayt_satir": lambda: o("durum deposu [a1_k2]: satır başına bellek"),
+    "k6_kart_mb":    lambda: KART_HIZ * 30 * 60 * o("durum deposu [a1_k2]: satır başına bellek") / 1e6,
+    "k6_kart_tepe_mb": lambda: KART_HIZ * KART_TEPE * 30 * 60 * o("durum deposu [a1_k2]: satır başına bellek") / 1e6,
+    "k6_a2_tepe_mb": lambda: KART_HIZ * KART_TEPE * 30 * 60 * o("durum deposu [a2_k2]: satır başına bellek") / 1e6,
 })
+
+HESAP.update({f"k1_tekrar_{_k}": (lambda k=_k: o(f"[Kafka {k} s kapalı] Kafka'daki kayıt")
+                                            - o(f"[Kafka {k} s kapalı] farklı mesaj (üretici tekrarı ayıklanmış)"))
+              for _k in (60, 360)})
+
+
+HESAP.update({
+    "k1_kayip_sn_360":  lambda: o("[Kafka 360 s kapalı] üretici gönderilen − farklı mesaj") / 50,   # üretici hızı 50 olay/s
+    "k1_sabir_yargi":   lambda: ("iş durmadı, Kafka dönünce biriken "
+                                 + bicimle(o("Kafka 60 s kapalı, sabır 30: kesintiden sonraki ilk yığın"), "b")
+                                 + " olayı tek yığında işleyip devam etti"
+                                 if o("Kafka 60 s kapalı, sabır 30: akış işinin ölmesine kadar geçen süre") < 0 else
+                                 "iş yine " + bicimle(o("Kafka 60 s kapalı, sabır 30: akış işinin ölmesine kadar geçen süre"), "0")
+                                 + " s'de durdu"),
+    "k1_sabir_kisa":    lambda: ("iş ayakta kaldı, kayıp " + bicimle(o("[Kafka 60 s kapalı, sabır 30] üretici gönderilen − farklı mesaj"), "0")
+                                 if o("Kafka 60 s kapalı, sabır 30: akış işinin ölmesine kadar geçen süre") < 0 else "iş yine öldü"),
+    "k2_6000_pay":      lambda: 30 - o("tepe yük 6000/s: olay başına uyarı tazeliği p99"),
+    "k2_kart_ek":       lambda: 100 * (KART_HIZ * KART_TEPE / o("tepe yük 12000/s: A1 işleme hızı (medyan)") - 1),
+    "kuyruk_dolma_s":   lambda: 100_000 / (KART_HIZ * KART_TEPE),   # librdkafka queue.buffering.max.messages varsayılanı
+})
+
+
+def _k2_en_yuksek():
+    """K2'de ulaşılan en yüksek gerçekleşen hız ve o adımın hedefi."""
+    adim = [(float(v["deger"]), re.search(r"tepe yük (\d+)/s", k).group(1)) for k, v in olcum.items()
+            if re.fullmatch(r"tepe yük \d+/s: gerçekleşen üretici hızı", k)]
+    if not adim:
+        raise KeyError("tepe yük …/s: gerçekleşen üretici hızı")
+    return max(adim)
+
+
+HESAP.update({
+    "k2_en_yuksek_hiz": lambda: _k2_en_yuksek()[0],
+    "k2_en_yuksek_p99": lambda: o(f"tepe yük {_k2_en_yuksek()[1]}/s: olay başına uyarı tazeliği p99"),
+})
+
+
+def _tazelik_yargi(ad, sinir=30):
+    """Metindeki "sınırın altında/üstünde" yargısı ölçümden gelir — elle yazılmaz."""
+    return (lambda: f"kartın {sinir} s sınırının altında" if o(ad) <= sinir else f"kartın {sinir} s sınırını aşıyor")
+
+
+HESAP.update({
+    "uretim_p99_yargi":    _tazelik_yargi("olay başına uyarı tazeliği p99 (üretim akışı)"),
+    "uretim_enkotu_yargi": lambda: ("olay başına tazelik bütün akış boyunca 30 s'nin altında kaldı"
+                                    if o("olay başına uyarı tazeliği en kötü (üretim akışı)") <= 30 else
+                                    "olayların %" + bicimle(o("olay başına uyarı tazeliği 30 s'yi aşan olay oranı (üretim akışı)"), "2")
+                                    + " kadarında tazelik 30 s'yi aştı"),
+    "uretim_alarm_cumle":  lambda: ("%.0f pencerenin hiçbiri alarm vermedi (15 dakikalık koşu günün patlama saatine denk gelmedi, "
+                                    "olağan trafikte yanlış alarm da çıkmadı)" % HESAP["uretim_a1_pencere"]()
+                                    if o("üretim akışında alarm veren pencere") == 0 else
+                                    "%.0f pencereden %.0f tanesi alarm verdi" % (HESAP["uretim_a1_pencere"](), o("üretim akışında alarm veren pencere"))),
+    "uretim_tazelik_n":    lambda: float(olcum["olay başına uyarı tazeliği p50 (üretim akışı)"]["tekrar"]),
+})
+
 
 def _yb():
     """Yeniden başlatma deneyi: kesinti süresi ve ilk yığın (kanit/akis/ilerleme_yb.jsonl)."""
@@ -259,12 +316,21 @@ def yer_tutucular(metin):
     return re.sub(r"\{\{(.+?)\}\}(?:'([a-zçğıöşü]+))?", lambda m: bir(m), metin)
 
 
+def teslim_hash():
+    """Kapağa `git rev-parse teslim` yazılır. Etiket henüz yoksa yer tutucu kalır (rapor yine üretilir, uyarı verilir).
+    Sıra: commit → git tag teslim → git push origin teslim → olustur.py → pdf.sh. PDF etiketten SONRA üretildiği için
+    depoya girmez (teslim/ .gitignore'da); SABIS'e yüklenen PDF etiketin gösterdiği commit'i taşır."""
+    import subprocess
+    r = subprocess.run(["git", "-C", KOK, "rev-parse", "--verify", "-q", "teslim^{commit}"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else "[[TESLIM_HASH]]"
+
+
 for kaynak, hedef in [("rapor/rapor.src.html", "rapor/rapor.html"), ("sunum/sunum.src.html", "sunum/sunum.html")]:
     yol = os.path.join(KOK, kaynak)
     if not os.path.exists(yol):
         continue
     metin = open(yol, encoding="utf-8").read()
-    cikti = yer_tutucular(metin)
+    cikti = yer_tutucular(metin).replace("[[TESLIM_HASH]]", teslim_hash())
     open(os.path.join(KOK, hedef), "w", encoding="utf-8").write(cikti)
     print(f"✓ {hedef}")
 

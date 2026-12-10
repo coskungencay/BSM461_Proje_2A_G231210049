@@ -1,0 +1,78 @@
+%4|1796927696.707|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+%6|1796927759.677|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 63005ms in state UP)
+%3|1796927759.772|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.29.0.2:29092 failed: Connection refused (after 2ms in state CONNECT)
+%3|1796927760.023|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.29.0.2:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796927760.925|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 11ms in state CONNECT)
+%3|1796927791.381|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7ms in state CONNECT, 5 identical error(s) suppressed)
+%3|1796927827.156|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 24ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796927865.027|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 12ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796927901.458|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796927931.460|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 6ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796927967.166|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 16ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796928002.928|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 12ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796928032.938|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 20ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796928071.022|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 11ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796928111.020|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 9ms in state CONNECT, 4 identical error(s) suppressed)
+%3|1796928130.030|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.29.0.2:29092 failed: Connection refused (after 4ms in state CONNECT)
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~50 olay · geç oranı 0.15 (en fazla 30 dk) · Ctrl+C ile dur
+  500 olay gönderildi
+  1.000 olay gönderildi
+  1.500 olay gönderildi
+  2.000 olay gönderildi
+  2.500 olay gönderildi
+  3.000 olay gönderildi
+  3.500 olay gönderildi
+  4.000 olay gönderildi
+  4.500 olay gönderildi
+  5.000 olay gönderildi
+  5.500 olay gönderildi
+  6.000 olay gönderildi
+  6.500 olay gönderildi
+  7.000 olay gönderildi
+  7.500 olay gönderildi
+  8.000 olay gönderildi
+  8.500 olay gönderildi
+  9.000 olay gönderildi
+  9.500 olay gönderildi
+  10.000 olay gönderildi
+  10.500 olay gönderildi
+  11.000 olay gönderildi
+  11.500 olay gönderildi
+  12.000 olay gönderildi
+  12.500 olay gönderildi
+  13.000 olay gönderildi
+  13.500 olay gönderildi
+  14.000 olay gönderildi
+  14.500 olay gönderildi
+  15.000 olay gönderildi
+  15.500 olay gönderildi
+  16.000 olay gönderildi
+  16.500 olay gönderildi
+  17.000 olay gönderildi
+  17.500 olay gönderildi
+  18.000 olay gönderildi
+  18.500 olay gönderildi
+  19.000 olay gönderildi
+  19.500 olay gönderildi
+  20.000 olay gönderildi
+  20.500 olay gönderildi
+  21.000 olay gönderildi
+  21.500 olay gönderildi
+  22.000 olay gönderildi
+  22.500 olay gönderildi
+  23.000 olay gönderildi
+  23.500 olay gönderildi
+  24.000 olay gönderildi
+  24.500 olay gönderildi
+  25.000 olay gönderildi
+  25.500 olay gönderildi
+  26.000 olay gönderildi
+  26.500 olay gönderildi
+  27.000 olay gönderildi
+  27.500 olay gönderildi
+  28.000 olay gönderildi
+  28.500 olay gönderildi
+  29.000 olay gönderildi
+  29.500 olay gönderildi
+✓ toplam 30.000 olay

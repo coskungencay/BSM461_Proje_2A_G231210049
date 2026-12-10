@@ -19,3 +19,85 @@
   [a1_k4acik] yığın 13: 501 olay · 59.1 olay/s işlendi · 8476 ms · watermark 2026-12-10T17:54:09.894Z · atılan 0
 18:24:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12415 milliseconds
   [a1_k4acik] yığın 14: 502 olay · 40.4 olay/s işlendi · 12413 ms · watermark 2026-12-10T17:54:19.927Z · atılan 0
+18:24:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11095 milliseconds
+  [a1_k4acik] yığın 15: 602 olay · 54.3 olay/s işlendi · 11092 ms · watermark 2026-12-10T17:54:29.964Z · atılan 0
+18:25:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13007 milliseconds
+  [a1_k4acik] yığın 16: 550 olay · 42.3 olay/s işlendi · 13001 ms · watermark 2026-12-10T17:54:42.009Z · atılan 0
+18:25:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 15159 milliseconds
+  [a1_k4acik] yığın 17: 650 olay · 42.9 olay/s işlendi · 15155 ms · watermark 2026-12-10T17:54:53.057Z · atılan 0
+18:25:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14148 milliseconds
+  [a1_k4acik] yığın 18: 750 olay · 53.0 olay/s işlendi · 14142 ms · watermark 2026-12-10T17:55:06.119Z · atılan 0
+18:25:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11282 milliseconds
+  [a1_k4acik] yığın 19: 702 olay · 62.2 olay/s işlendi · 11278 ms · watermark 2026-12-10T17:55:21.202Z · atılan 0
+18:25:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11806 milliseconds
+→ 240 s doldu, duruyor
+18:26:15 ERROR RocksDBFileManager StateStoreId(opId=1,partId=1,name=default): Error zipping to s3a://islenmis/_checkpoint/akis_k4acik/a1/state/1/1/20.zip
+	/tmp/spark-a8eee72f-257e-4e10-b7a8-8cb3d00e9b6d/StateStoreId(opId=1,partId=1,name=default)-71ebe67e-8cb3-42d7-b80c-0bb393a6c6ed/checkpoint-7220f0e4-77a2-4264-83dd-86d972f67855/OPTIONS-000007
+	/tmp/spark-a8eee72f-257e-4e10-b7a8-8cb3d00e9b6d/StateStoreId(opId=1,partId=1,name=default)-71ebe67e-8cb3-42d7-b80c-0bb393a6c6ed/checkpoint-7220f0e4-77a2-4264-83dd-86d972f67855/CURRENT
+	/tmp/spark-a8eee72f-257e-4e10-b7a8-8cb3d00e9b6d/StateStoreId(opId=1,partId=1,name=default)-71ebe67e-8cb3-42d7-b80c-0bb393a6c6ed/checkpoint-7220f0e4-77a2-4264-83dd-86d972f67855/MANIFEST-000005
+	/tmp/spark-a8eee72f-257e-4e10-b7a8-8cb3d00e9b6d/StateStoreId(opId=1,partId=1,name=default)-71ebe67e-8cb3-42d7-b80c-0bb393a6c6ed/checkpoint-7220f0e4-77a2-4264-83dd-86d972f67855/metadata
+java.io.FileNotFoundException: /tmp/spark-a8eee72f-257e-4e10-b7a8-8cb3d00e9b6d/StateStoreId(opId=1,partId=1,name=default)-71ebe67e-8cb3-42d7-b80c-0bb393a6c6ed/checkpoint-7220f0e4-77a2-4264-83dd-86d972f67855/OPTIONS-000007 (No such file or directory)
+	at java.io.FileInputStream.open0(Native Method) ~[?:?]
+	at java.io.FileInputStream.open(FileInputStream.java:216) ~[?:?]
+	at java.io.FileInputStream.<init>(FileInputStream.java:157) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.$anonfun$zipToDfsFile$1(RocksDBFileManager.scala:648) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.$anonfun$zipToDfsFile$1$adapted(RocksDBFileManager.scala:646) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.zipToDfsFile(RocksDBFileManager.scala:646) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.saveCheckpointToDfs(RocksDBFileManager.scala:225) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.$anonfun$uploadSnapshot$1(RocksDB.scala:455) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.timeTakenMs(RocksDB.scala:677) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.uploadSnapshot(RocksDB.scala:454) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.doMaintenance(RocksDB.scala:487) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBStateStoreProvider.doMaintenance(RocksDBStateStoreProvider.scala:208) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$doMaintenance$2(StateStore.scala:636) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$doMaintenance$2$adapted(StateStore.scala:634) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.doMaintenance(StateStore.scala:634) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$startMaintenanceIfNeeded$1(StateStore.scala:610) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$MaintenanceTask$$anon$1.run(StateStore.scala:453) [spark-sql_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) [?:?]
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) [?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+18:26:15 WARN RocksDBStateStoreProvider: Ignoring error while performing maintenance operations with exception=
+java.io.FileNotFoundException: /tmp/spark-a8eee72f-257e-4e10-b7a8-8cb3d00e9b6d/StateStoreId(opId=1,partId=1,name=default)-71ebe67e-8cb3-42d7-b80c-0bb393a6c6ed/checkpoint-7220f0e4-77a2-4264-83dd-86d972f67855/OPTIONS-000007 (No such file or directory)
+	at java.io.FileInputStream.open0(Native Method) ~[?:?]
+	at java.io.FileInputStream.open(FileInputStream.java:216) ~[?:?]
+	at java.io.FileInputStream.<init>(FileInputStream.java:157) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.$anonfun$zipToDfsFile$1(RocksDBFileManager.scala:648) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.$anonfun$zipToDfsFile$1$adapted(RocksDBFileManager.scala:646) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.zipToDfsFile(RocksDBFileManager.scala:646) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBFileManager.saveCheckpointToDfs(RocksDBFileManager.scala:225) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.$anonfun$uploadSnapshot$1(RocksDB.scala:455) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.timeTakenMs(RocksDB.scala:677) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.uploadSnapshot(RocksDB.scala:454) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDB.doMaintenance(RocksDB.scala:487) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.RocksDBStateStoreProvider.doMaintenance(RocksDBStateStoreProvider.scala:208) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$doMaintenance$2(StateStore.scala:636) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$doMaintenance$2$adapted(StateStore.scala:634) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.doMaintenance(StateStore.scala:634) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$startMaintenanceIfNeeded$1(StateStore.scala:610) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.state.StateStore$MaintenanceTask$$anon$1.run(StateStore.scala:453) [spark-sql_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) [?:?]
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) [?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]

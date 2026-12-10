@@ -1,0 +1,11 @@
+→ Kafka 'web-loglari' · acks=all · idempotent=açık
+→ Kafka 'web-loglari' konusuna saniyede ~3000 olay · geç oranı 0.15 (en fazla 30 dk) · Ctrl+C ile dur
+  30.000 olay gönderildi
+  60.000 olay gönderildi
+  90.000 olay gönderildi
+  120.000 olay gönderildi
+  150.000 olay gönderildi
+  180.000 olay gönderildi
+  210.000 olay gönderildi
+  240.000 olay gönderildi
+✓ toplam 270.000 olay

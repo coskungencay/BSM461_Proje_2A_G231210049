@@ -29,11 +29,11 @@ gonderilen=$(grep -o 'toplam [0-9.]* olay' "$L-uretici.log" | tr -dc '0-9')
 echo "→ [4] üretici bitti (gönderilen $gonderilen); Kibana ekran görüntüsü, sonra 60 s yetişme payı"
 PROFIL=$(mktemp -d); trap 'rm -rf "$PROFIL"' EXIT
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$PROFIL" --disable-gpu \
-    --hide-scrollbars --window-size=1600,1500 --virtual-time-budget=40000 --screenshot=kanit/kibana-pano.png \
+    --hide-scrollbars --window-size=1600,1300 --virtual-time-budget=45000 --screenshot=kanit/kibana-pano.png \
     "http://localhost:5601/app/dashboards#/view/bsm461-log-pano?_g=(time:(from:now-30m,to:now))" 2>/dev/null || true
 sleep 60
 docker compose exec -T spark pkill -INT -f "akis_is.py" || true
-docker compose exec -T araclar pkill -INT -f "es_indeksle.py --kafka" || true
+docker compose exec -T araclar python deney/durdur.py "es_indeksle.py --kafka" || true   # araclar'da pkill yok
 wait $AKIS || true; wait $ESI || true
 
 echo "→ [5] doğrulama, servis deposu ölçümü, uyarı tazeliği"
@@ -44,4 +44,5 @@ docker compose exec -T araclar python analiz/akis_grafik.py | tee "$L-grafik.log
 tail -3 "$L-es-indeksleyici.log" || true
 docker compose exec -T araclar python deney/durum_ozet.py | tee "$L-durum.log"
 docker compose exec -T araclar python deney/yigin_suresi_ozet.py | tee "$L-yigin-suresi.log"
+docker compose exec -T spark spark-submit is/tazelik_olcum.py 2>/dev/null | tee "$L-tazelik.log"   # olay başına tazelik
 python3 deney/kaynak_baskisi.py --not "üretim akışı sonunda (ES + Kibana açık)" || true

@@ -34,9 +34,25 @@ for id_, baslik, zaman, ad in [("dv-web-loglari", "web-loglari-*", "olay_zamani"
                                          "override": True})
     print(f"✓ veri görünümü: {baslik}")
 
+try:                                      # "Help us improve the Elastic Stack" afişi panonun üstünü kaplamasın
+    r = urllib.request.Request(KIBANA + "/internal/telemetry/userHasSeenNotice", method="PUT",
+                               headers={"kbn-xsrf": "true", "elastic-api-version": "2",
+                                        "x-elastic-internal-origin": "kibana"})
+    urllib.request.urlopen(r, timeout=30).read()
+except Exception as e:
+    print(f"ℹ️  telemetri afişi kapatılamadı ({e}) — panoyu etkilemez")
+
 
 def vega(spec):
     return json.dumps(spec, ensure_ascii=False)
+
+
+def sorgu(zaman_alani, *filtre):
+    """Panonun zaman aralığı ve filtreleri + panelin kendi filtresi. Kibana, "%context%": true ile body.query'nin
+    birlikte kullanılmasına izin vermez; panelin kendi sorgusu olduğunda bağlam bu yer tutucularla eklenir."""
+    return {"bool": {"must": ["%dashboard_context-must_clause%", {"range": {zaman_alani: {"%timefilter%": True}}}],
+                     "filter": ["%dashboard_context-filter_clause%", *filtre],
+                     "must_not": ["%dashboard_context-must_not_clause%"]}}
 
 
 TRAFIK = {
@@ -62,12 +78,14 @@ TRAFIK = {
 A1 = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "title": "A1 · 5 dk pencerede 5xx oranı ve eşik (akış)",
-    "data": {"url": {"%context%": True, "%timefield%": "pencere_bas", "index": "log-metrik",
-                     "body": {"size": 5000, "_source": ["pencere_bas", "oran_5xx", "esik", "alarm", "gecikme_s"],
-                              "query": {"bool": {"filter": [{"term": {"tur": "5xx"}}, {"term": {"etiket": ""}}]}},
+    "data": {"url": {"index": "log-metrik",
+                     "body": {"size": 5000, "_source": ["oran_5xx", "esik", "alarm", "gecikme_s"],
+                              # zaman ES'den epoch ms: kaynaktaki saat dilimsiz metni Vega yerel saat sanar
+                              "docvalue_fields": [{"field": "pencere_bas", "format": "epoch_millis"}],
+                              "query": sorgu("pencere_bas", {"term": {"tur": "5xx"}}, {"term": {"etiket": ""}}),
                               "sort": [{"pencere_bas": "asc"}]}},
              "format": {"property": "hits.hits"}},
-    "transform": [{"calculate": "toDate(datum._source.pencere_bas)", "as": "t"},
+    "transform": [{"calculate": "toNumber(datum.fields.pencere_bas[0])", "as": "t"},
                   {"calculate": "datum._source.oran_5xx", "as": "oran"},
                   {"calculate": "datum._source.esik", "as": "esik"},
                   {"calculate": "datum._source.alarm ? 'alarm' : 'normal'", "as": "durum"}],
@@ -86,8 +104,8 @@ A1 = {
 A2 = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "title": "A2 · en yavaş rotalar — son pencerede p95 (akış)",
-    "data": {"url": {"%context%": True, "%timefield%": "pencere_bas", "index": "log-metrik",
-                     "body": {"size": 0, "query": {"bool": {"filter": [{"term": {"tur": "rota"}}, {"term": {"etiket": ""}}]}},
+    "data": {"url": {"index": "log-metrik",
+                     "body": {"size": 0, "query": sorgu("pencere_bas", {"term": {"tur": "rota"}}, {"term": {"etiket": ""}}),
                               "aggs": {"r": {"terms": {"field": "rota", "size": 20},
                                              "aggs": {"son": {"top_hits": {"size": 1, "sort": [{"pencere_bas": "desc"}],
                                                                            "_source": ["p95_ms"]}}}}}}},
@@ -102,7 +120,7 @@ TAZELIK = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "title": "Uyarı tazeliği: son olayın varışından sonucun yazılmasına (s) — kart sınırı 30 s",
     "data": A1["data"],
-    "transform": [{"calculate": "toDate(datum._source.pencere_bas)", "as": "t"},
+    "transform": [{"calculate": "toNumber(datum.fields.pencere_bas[0])", "as": "t"},
                   {"calculate": "datum._source.gecikme_s", "as": "g"}],
     "layer": [{"mark": {"type": "point", "size": 12, "color": "#2f5d8c"},
                "encoding": {"x": {"field": "t", "type": "temporal", "title": None},
@@ -113,8 +131,8 @@ TAZELIK = {
 HATA_ROTA = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "title": "En çok 5xx üreten rotalar (loglar)",
-    "data": {"url": {"%context%": True, "%timefield%": "olay_zamani", "index": "web-loglari-*",
-                     "body": {"size": 0, "query": {"term": {"durum_sinifi": "5xx"}},
+    "data": {"url": {"index": "web-loglari-*",
+                     "body": {"size": 0, "query": sorgu("olay_zamani", {"term": {"durum_sinifi": "5xx"}}),
                               "aggs": {"r": {"terms": {"field": "rota", "size": 13}}}}},
              "format": {"property": "aggregations.r.buckets"}},
     "mark": {"type": "bar", "color": "#c23b3b"},

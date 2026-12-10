@@ -1,0 +1,294 @@
+silindi: web-loglari
+✓ web-loglari: 6 bölüm · 1 kopya · saklama 72 saat
+→ [1] akış işi (bronz, a1, a2 → Delta + MongoDB + ES)
+→ [2] ES indeksleyici (tüketici grubu es-indeksleyici)
+→ [3] üretici: 900 s, saniyede 50 olay
+→ [4] üretici bitti (gönderilen 45000); Kibana ekran görüntüsü, sonra 60 s yetişme payı
+OCI runtime exec failed: exec failed: unable to start container process: exec: "pkill": executable file not found in $PATH: unknown
+→ [5] doğrulama, servis deposu ölçümü, uyarı tazeliği
+20:40:54 ERROR Inbox: Ignoring error
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.RpcUtils$.makeDriverRef(RpcUtils.scala:36) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.driverEndpoint$lzycompute(BlockManagerMasterEndpoint.scala:124) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$driverEndpoint(BlockManagerMasterEndpoint.scala:123) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$lzycompute$1(BlockManagerMasterEndpoint.scala:688) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$1(BlockManagerMasterEndpoint.scala:687) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:725) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+Caused by: org.apache.spark.rpc.RpcEndpointNotFoundException: Cannot find endpoint: spark://CoarseGrainedScheduler@b470e5d48a81:40863
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1(NettyRpcEnv.scala:148) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1$adapted(NettyRpcEnv.scala:144) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.Future.$anonfun$flatMap$1(Future.scala:307) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise.$anonfun$transformWith$1(Promise.scala:41) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete(Promise.scala:53) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete$(Promise.scala:52) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete(Promise.scala:53) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete$(Promise.scala:52) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82) ~[scala-library-2.12.18.jar:?]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.trySuccess(Promise.scala:94) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:94) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.onSuccess$1(NettyRpcEnv.scala:225) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5(NettyRpcEnv.scala:239) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5$adapted(NettyRpcEnv.scala:238) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete(Promise.scala:53) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete$(Promise.scala:52) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.success(Promise.scala:86) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.success$(Promise.scala:86) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.success(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.rpc.netty.LocalNettyRpcCallContext.send(NettyRpcCallContext.scala:50) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcCallContext.reply(NettyRpcCallContext.scala:32) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.RpcEndpointVerifier$$anonfun$receiveAndReply$1.applyOrElse(RpcEndpointVerifier.scala:31) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	... 8 more
+20:40:54 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1223) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:295) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) [?:?]
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) [?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.lang.Thread.run(Thread.java:840) [?:?]
+Caused by: org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56) ~[spark-common-utils_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.util.RpcUtils$.makeDriverRef(RpcUtils.scala:36) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.driverEndpoint$lzycompute(BlockManagerMasterEndpoint.scala:124) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$driverEndpoint(BlockManagerMasterEndpoint.scala:123) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$lzycompute$1(BlockManagerMasterEndpoint.scala:688) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$1(BlockManagerMasterEndpoint.scala:687) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:725) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	... 3 more
+Caused by: org.apache.spark.rpc.RpcEndpointNotFoundException: Cannot find endpoint: spark://CoarseGrainedScheduler@b470e5d48a81:40863
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1(NettyRpcEnv.scala:148) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1$adapted(NettyRpcEnv.scala:144) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.Future.$anonfun$flatMap$1(Future.scala:307) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise.$anonfun$transformWith$1(Promise.scala:41) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete(Promise.scala:53) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete$(Promise.scala:52) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete(Promise.scala:53) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete$(Promise.scala:52) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82) ~[scala-library-2.12.18.jar:?]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.trySuccess(Promise.scala:94) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:94) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.onSuccess$1(NettyRpcEnv.scala:225) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5(NettyRpcEnv.scala:239) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5$adapted(NettyRpcEnv.scala:238) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete(Promise.scala:53) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.complete$(Promise.scala:52) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.success(Promise.scala:86) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.Promise.success$(Promise.scala:86) ~[scala-library-2.12.18.jar:?]
+	at scala.concurrent.impl.Promise$DefaultPromise.success(Promise.scala:187) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.rpc.netty.LocalNettyRpcCallContext.send(NettyRpcCallContext.scala:50) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.NettyRpcCallContext.reply(NettyRpcCallContext.scala:32) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.RpcEndpointVerifier$$anonfun$receiveAndReply$1.applyOrElse(RpcEndpointVerifier.scala:31) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41) ~[spark-core_2.12-3.5.3.jar:3.5.3]
+	... 3 more
+Kafka 45,084 · bronz 45,084 · farklı (bölüm, ofset) 45,084 · farklı mesaj 45,000
+  📏 [Z8] [üretim akışı] Kafka'daki kayıt: 45084 kayıt  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] bronz tablodaki satır: 45084 satır  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] kayıp (Kafka − farklı bölüm/ofset): 0 kayıt  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] iki kez yazılan (bronz − farklı bölüm/ofset): 0 satır  · deney: üretim akışı
+  📏 [Z8] [üretim akışı] farklı mesaj (üretici tekrarı ayıklanmış): 45000 mesaj  · deney: üretim akışı · üretici 'gönderilen' 45000
+  📏 [Z8] [üretim akışı] üretici gönderilen − farklı mesaj: 0 olay  · deney: üretim akışı
+A1 pencereleri: MongoDB 50 · bronzdan 50 · ortak 50 · farklı 0
+  📏 [Z8] [üretim akışı] A1 penceresi: MongoDB ≠ bronzdan yeniden hesap: 0 pencere  · 50 ortak pencere karşılaştırıldı
+✓ indeksler hazır
+S1 son pencerenin 5xx oranı ve alarm durumu: p50 0.11 ms · p99 0.26 ms · en kötü 0.74 ms · plan LIMIT→FETCH→IXSCAN
+  📏 [Z6] S1 son pencerenin 5xx oranı ve alarm durumu · p50: 0.109 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S1 son pencerenin 5xx oranı ve alarm durumu · p99: 0.2621 ms  (n=2000)  · kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+S2 son pencerede en yavaş 5 rota: p50 0.11 ms · p99 0.31 ms · en kötü 2.13 ms · plan LIMIT→FETCH→IXSCAN
+  📏 [Z6] S2 son pencerede en yavaş 5 rota · p50: 0.1058 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S2 son pencerede en yavaş 5 rota · p99: 0.3145 ms  (n=2000)  · kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+S3 bir rotanın son 24 saatlik p95 geçmişi: p50 0.18 ms · p99 0.33 ms · en kötü 0.43 ms · plan FETCH→IXSCAN
+  📏 [Z6] S3 bir rotanın son 24 saatlik p95 geçmişi · p50: 0.1835 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S3 bir rotanın son 24 saatlik p95 geçmişi · p99: 0.3278 ms  (n=2000)  · kart sınırı 50 ms · plan FETCH→IXSCAN
+S4 bir günün saatlik trafik profili (toplu): p50 0.14 ms · p99 1.24 ms · en kötü 16.51 ms · plan FETCH→IXSCAN
+  📏 [Z6] S4 bir günün saatlik trafik profili (toplu) · p50: 0.1392 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S4 bir günün saatlik trafik profili (toplu) · p99: 1.2366 ms  (n=2000)  · kart sınırı 50 ms · plan FETCH→IXSCAN
+S5 en çok 5xx üreten 5 rota (toplu): p50 0.14 ms · p99 0.66 ms · en kötü 1.90 ms · plan LIMIT→FETCH→IXSCAN
+  📏 [Z6] S5 en çok 5xx üreten 5 rota (toplu) · p50: 0.137 ms  (n=2000)  · araclar → mongo kapsayıcısı, sıralı istek
+  📏 [Z6] S5 en çok 5xx üreten 5 rota (toplu) · p99: 0.6593 ms  (n=2000)  · kart sınırı 50 ms · plan LIMIT→FETCH→IXSCAN
+/kit/analiz/akis_grafik.py:45: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  son = a2[a2["pencere_bas"] == a2["pencere_bas"].max() - pd.Timedelta(minutes=1)]
+  📏 [Z8] uyarı tazeliği p50 (üretim akışı): 13.022 s  (n=50)  · A1 pencere yazımları · tetik 10 s
+  📏 [Z8] uyarı tazeliği p99 (üretim akışı): 14.025 s  (n=50)  · kart sınırı 30 s
+  📏 [Z8] uyarı tazeliği en kötü (üretim akışı): 14.025 s  (n=50)  · kart sınırı 30 s
+  📏 [Z8] uyarı tazeliği 30 s'yi aşan pencere (üretim akışı): 0 pencere  (n=50)  · kart sınırı 30 s
+  📏 [Z8] üretim akışında alarm veren pencere: 0 pencere  · 50 pencere içinde
+✓ kanit/grafik-5-akis.png
+  30,032 belge · karantina 22
+  40,000 belge · karantina 28
+✓ 45,053 belge indekslendi · 31 karantina kaydı atlandı
+a1: en çok 45004 durum satırı · 19.5 MB · 433 B/satır · medyan girdi hızı 50.1 olay/s
+  📏 [Z11] durum deposu [a1]: en çok satır (üretim akışı): 45004 satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a1]: bellek (üretim akışı): 19.4661 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a1]: satır başına bellek: 432.5413 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+  📏 [Z11] durum deposu [a1]: RocksDB SST dosyaları (üretim akışı): 0.9492 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a1]: satır başına disk: 21.0906 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+a2: en çok 45424 durum satırı · 95.7 MB · 2107 B/satır · medyan girdi hızı 50.1 olay/s
+  📏 [Z11] durum deposu [a2]: en çok satır (üretim akışı): 45424 satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a2]: bellek (üretim akışı): 95.6975 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a2]: satır başına bellek: 2106.7603 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk · RocksDB'nin bildirdiği bellek (memoryUsedBytes)
+  📏 [Z11] durum deposu [a2]: RocksDB SST dosyaları (üretim akışı): 3.6763 MB  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+  📏 [Z11] durum deposu [a2]: satır başına disk: 80.9319 B/satır  · üretim akışı · yığın 92 · medyan girdi hızı 50.1 olay/s · watermark 30 dk
+a1: 90 yığın · medyan yığın süresi 7.1 s
+   addBatch       medyan    6358 ms
+  📏 [Z11] yığın süresi kırılımı [a1] addBatch · medyan: 6.358 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan      72 ms
+  📏 [Z11] yığın süresi kırılımı [a1] walCommit · medyan: 0.072 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan      30 ms
+  📏 [Z11] yığın süresi kırılımı [a1] commitOffsets · medyan: 0.0305 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      18 ms
+  📏 [Z11] yığın süresi kırılımı [a1] latestOffset · medyan: 0.018 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan      50 ms
+  📏 [Z11] yığın süresi kırılımı [a1] queryPlanning · medyan: 0.0505 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [a1] getBatch · medyan: 0.0 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [a1] toplam · medyan: 7.0815 s  (n=90)  · ilerleme.jsonl · tetik 10 s
+a2: 90 yığın · medyan yığın süresi 7.2 s
+   addBatch       medyan    6511 ms
+  📏 [Z11] yığın süresi kırılımı [a2] addBatch · medyan: 6.511 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     170 ms
+  📏 [Z11] yığın süresi kırılımı [a2] walCommit · medyan: 0.1705 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan      29 ms
+  📏 [Z11] yığın süresi kırılımı [a2] commitOffsets · medyan: 0.029 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      19 ms
+  📏 [Z11] yığın süresi kırılımı [a2] latestOffset · medyan: 0.019 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan      44 ms
+  📏 [Z11] yığın süresi kırılımı [a2] queryPlanning · medyan: 0.0435 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [a2] getBatch · medyan: 0.0 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [a2] toplam · medyan: 7.16 s  (n=90)  · ilerleme.jsonl · tetik 10 s
+bronz: 90 yığın · medyan yığın süresi 6.7 s
+   addBatch       medyan    5868 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] addBatch · medyan: 5.8675 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   walCommit      medyan     156 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] walCommit · medyan: 0.1555 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   commitOffsets  medyan      30 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] commitOffsets · medyan: 0.0295 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   latestOffset   medyan      20 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] latestOffset · medyan: 0.0195 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   queryPlanning  medyan      32 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] queryPlanning · medyan: 0.0315 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+   getBatch       medyan       0 ms
+  📏 [Z11] yığın süresi kırılımı [bronz] getBatch · medyan: 0.0 s  (n=90)  · ilerleme.jsonl · dolu yığınlar, ilk 2 hariç
+  📏 [Z11] yığın süresi kırılımı [bronz] toplam · medyan: 6.719 s  (n=90)  · ilerleme.jsonl · tetik 10 s
+  📏 [Z11] ana makine swap kullanımı: 17.1968 GB  · ana makine 16 GB RAM · Docker'a 12,5 GB · üretim akışı sonunda (ES + Kibana açık) · swap dosyaları toplam 18.0 GB
+  📏 [Z11] ana makine boş disk: 8.0544 GB  · ana makine 16 GB RAM · Docker'a 12,5 GB · üretim akışı sonunda (ES + Kibana açık)

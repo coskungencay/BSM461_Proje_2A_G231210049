@@ -1,0 +1,4 @@
+21:35:56 → docker compose stop kafka (360 s)
+21:42:00 → docker compose start kafka
+21:42:22 → Kafka yeniden hazır
+21:46:02 → akış işi kesintide durmuştu; checkpoint'ten yeniden başlatılıyor

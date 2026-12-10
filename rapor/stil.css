@@ -1,8 +1,8 @@
-@page { size: A4; margin: 18mm 17mm 18mm 17mm;
+@page { size: A4; margin: 15mm 15mm 15mm 15mm;
   @bottom-center { content: counter(page); } }
 :root { --mavi: #2f5d8c; --kirmizi: #c23b3b; --turuncu: #d9822b; --gri: #6b6b6b; --cizgi: #d7dbe0; }
 * { box-sizing: border-box; }
-body { font-family: "Source Serif 4", "Georgia", serif; font-size: 11pt; line-height: 1.42; color: #1b1b1b; margin: 0; }
+body { font-family: "Source Serif 4", "Georgia", serif; font-size: 11pt; line-height: 1.36; color: #1b1b1b; margin: 0; }
 h1, h2, h3, h4, .kapak, table, figcaption, .etiket, code, pre { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
 h1 { font-size: 17pt; margin: 0 0 6pt; color: var(--mavi); break-after: avoid; }
 h2 { font-size: 13.5pt; margin: 16pt 0 5pt; color: var(--mavi); break-after: avoid; border-bottom: 1px solid var(--cizgi); padding-bottom: 2pt; }
@@ -10,7 +10,8 @@ h3 { font-size: 11.5pt; margin: 11pt 0 3pt; break-after: avoid; }
 p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
 ul, ol { margin: 0 0 6pt 0; padding-left: 16pt; }
 li { margin-bottom: 2pt; }
-.bolum { break-before: page; }
+.bolum { break-before: auto; margin-top: 16pt; }
+.bolum.yeni-sayfa { break-before: page; margin-top: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 11pt; margin: 4pt 0 2pt; break-inside: avoid; }
 th, td { border: 1px solid var(--cizgi); padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
 th { background: #eef2f6; font-weight: 600; }
