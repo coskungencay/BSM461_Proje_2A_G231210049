@@ -66,7 +66,7 @@ services:
   # Kovaları bir kez oluşturur ve çıkar: ham · islenmis · tablolar
   s3-kur:
     build: ./araclar
-    image: bsm461-araclar:2
+    image: bsm461-araclar:proje        # [proje] kitte :2 — Dockerfile'a matplotlib eklendi (analiz/ grafikleri)
     container_name: bsm461-s3-kur
     command: ["python", "/kit/araclar/kova_kur.py"]
     volumes:
@@ -79,7 +79,8 @@ services:
   # ── Toplu ve akış işleme: Spark 3.5 — H6, H7, H9, H11 ─────────────────────
   # Kalıcı bir "tezgâh": işleri içinden spark-submit ile çalıştırırsınız.
   spark:
-    image: apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+    build: ./spark                     # [proje] kit imajı + pymongo (akış sonuçlarını MongoDB'ye upsert)
+    image: bsm461-spark:proje
     container_name: bsm461-spark
     user: root
     command: ["sleep", "infinity"]
@@ -103,7 +104,7 @@ services:
   # ── Python araçları: üretici, doğrulama, arama örneği ─────────────────────
   araclar:
     build: ./araclar
-    image: bsm461-araclar:2
+    image: bsm461-araclar:proje        # [proje] kitte :2 — Dockerfile'a matplotlib eklendi
     container_name: bsm461-araclar
     command: ["sleep", "infinity"]
     working_dir: /kit
