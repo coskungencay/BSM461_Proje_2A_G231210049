@@ -1,0 +1,34 @@
+# Canlı gösterimde (./calistir.sh demo, 10–11 Aralık 2026 gecesi) görülen iki kırılma ve düzeltmenin sınaması.
+# Spark saatleri UTC (TR = UTC+3). Günlüklerden alıntı; tam günlükler demo klasöründeydi (kanit/ dışında).
+
+## 1) ES indeksleyici (servis/es_indeksle.py --kafka): Kafka koordinatörü yüklenirken ofset commit'i hata verdi, süreç öldü
+boyut tablosu: 2000 IP (özetlenmiş)
+→ Kafka 'web-loglari' → ES (grup es-demo) · Ctrl+C ile dur
+  10,017 belge · karantina 9
+  20,023 belge · karantina 16
+✓ 24,029 belge indekslendi · 17 karantina kaydı atlandı
+Traceback (most recent call last):
+  File "/kit/servis/es_indeksle.py", line 126, in <module>
+    c.commit(asynchronous=False)          # ancak yazma başarılıysa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=COORDINATOR_LOAD_IN_PROGRESS,val=14,str="Commit failed: Broker: Coordinator load in progress"}
+(Kibana'daki ham log panellerine yeni kayıt gelmedi. Elle yeniden başlatılınca tüketici grubunun son işlenen ofsetinden devam etti:)
+→ Kafka 'web-loglari' → ES (grup es-demo) · Ctrl+C ile dur
+  10,761 belge · karantina 7
+Düzeltme: commit hatası yakalanır, süreç sürer; sonraki commit bu ofsetleri de kapsar. Yeniden gelen mesaj aynı _id'ye yazılır.
+Bu hata yeniden üretilerek sınanmadı.
+
+## 2) A2 akış sorgusu: makine aşırı yüklüyken (yığınlar 100+ s) MongoDB 3 s içinde seçilemedi, sorgu durdu
+22:41:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 101672 milliseconds
+22:42:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 173655 milliseconds
+22:42:56 ERROR MicroBatchExecution: Query a2_demo [id = 2fee053b-e41e-4065-bd61-b374e4ba4656, runId = 80cb1057-9367-4998-9c73-3757621799d8] terminated with error
+pymongo.errors.ServerSelectionTimeoutError: No servers found yet, Timeout: 3.0s, Topology Description: <TopologyDescription id: 6b1b2ae9209e
+Düzeltme: hat/servis.py mongo_upsert ve es_toplu geçici bağlantı hatasında 1, 2, 4, 8, 15 s arayla yeniden dener
+(yazmalar idempotent: _id ile upsert); servis ~30 s içinde dönmezse hata yine yükselir.
+
+## 3) Düzeltmenin sınaması: MongoDB kapsayıcısı duraklatıldı (docker compose pause mongo), 7 s sonra devam ettirildi
+[14:19:06 TR] mongo duraklatıldı
+  ⚠️ MongoDB deneme_yeniden yazılamadı (ServerSelectionTimeoutError); 1 s sonra yeniden
+  ⚠️ MongoDB deneme_yeniden yazılamadı (ServerSelectionTimeoutError); 2 s sonra yeniden
+[14:19:17 TR] yazıldı: 1 belge, 9.9 s sürdü
+Eski kodda ilk ServerSelectionTimeoutError yazmayı (ve onu çağıran akış sorgusunu) durduruyordu.

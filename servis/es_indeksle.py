@@ -93,7 +93,7 @@ if a.parquet:
 
 # ── Canlı: Kafka → ES ─────────────────────────────────────────────────────
 if a.kafka:
-    from confluent_kafka import Consumer
+    from confluent_kafka import Consumer, KafkaException
     c = Consumer({"bootstrap.servers": "kafka:29092", "group.id": a.grup_adi, "enable.auto.commit": False,
                   "auto.offset.reset": "earliest"})
     c.subscribe([KONU])
@@ -123,7 +123,13 @@ if a.kafka:
                     print(f"  ⚠️ ES yazılamadı ({type(e).__name__}); {min(30, 2 ** deneme)} s sonra yeniden — ofset işlenmedi",
                           flush=True)
                     time.sleep(min(30, 2 ** deneme))
-            c.commit(asynchronous=False)          # ancak yazma başarılıysa
+            # Ofset ancak yazma başarılıysa işlenir. Commit geçici bir hatayla düşerse (ör. Kafka koordinatörü
+            # yükleniyor: COORDINATOR_LOAD_IN_PROGRESS) süreç ölmez: sonraki commit bu ofsetleri de kapsar,
+            # arada yeniden gelen mesaj aynı _id ile aynı belgeye yazılır (kayıp da çift de yok).
+            try:
+                c.commit(asynchronous=False)
+            except KafkaException as e:
+                print(f"  ⚠️ ofset işlenemedi ({e.args[0].name()}); sonraki yığında yeniden", flush=True)
             toplam += len(islemler)
             if toplam % 10_000 < len(islemler):
                 print(f"  {toplam:,} belge · karantina {karantina}", flush=True)

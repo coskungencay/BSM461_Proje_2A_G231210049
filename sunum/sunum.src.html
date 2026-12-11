@@ -109,13 +109,13 @@
   <div class="zaman">5:00–7:00</div>
   <div class="iki-genis" style="grid-template-columns: 0.85fr 1.6fr">
     <ol class="demo">
-      <li><code>./calistir.sh akis</code> — üretici → Kafka → Spark akış işi (10 s tetik)</li>
+      <li><code>./calistir.sh demo</code> — üretici → Kafka → Spark akış işi (10 s tetik)</li>
       <li>Spark günlüğünde yığınlar: girdi, watermark, atılan</li>
-      <li>MongoDB: <code>alarm_5xx</code> son pencere ve <code>gecikme_s</code></li>
+      <li>MongoDB: <code>alarm_5xx_demo</code> son pencere ve <code>gecikme_s</code></li>
       <li>Kibana panosu <code>bsm461-log-pano</code>: 5xx oranı, rota p95, arama</li>
       <li>ES arama: <code>/api</code> altı, 5xx, &gt; 1 s, <code>10.22.0.0/16</code></li>
     </ol>
-    <div class="kutu"><img src="../kanit/kibana-pano.png" alt="Kibana panosu" style="max-height:122mm; display:block; margin:0 auto"><div class="sayi-alt">Yedek: canlı demo çalışmazsa panonun ekran görüntüsü</div></div>
+    <div class="kutu"><img src="../kanit/kibana-pano.png" alt="Kibana panosu" style="max-height:122mm; display:block; margin:0 auto"><div class="sayi-alt">Yedek: canlı demo aksarsa aynı hattın 2 dakikalık ekran kaydı</div></div>
   </div>
 </section>
 

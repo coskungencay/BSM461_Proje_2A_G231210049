@@ -671,7 +671,7 @@ ama zaman yolculuğu eski sürümde veriyi tutar; bu yüzden <code>VACUUM</code>
 
 <h2>10.2 Kirli veri</h2>
 <table>
-<caption>Tablo 10.1 — Üreticinin kusurları ve yaptığımız (14 gün, <code>is/toplu_is.py</code>)</caption>
+<caption>Tablo 10.1 — Üreticinin kusurları ve yaptığımız (ilk 13 gün, <code>is/toplu_is.py</code>)</caption>
 <tr><th>Kusur</th><th class="s">Etkilenen</th><th>Ne yaptık</th><th>Neden</th></tr>
 <tr><td>Birebir tekrar eden satır</td><td class="s">5.689 satır (%0,20)</td><td>Attık (<code>dropDuplicates</code> ham satır üzerinden)</td><td>Aynı istek iki kez sayılırsa 5xx oranı şişer (§6.4'te ölçüldü)</td></tr>
 <tr><td>Eksik/boş <code>olay_zamani</code> hariç zorunlu alan (<code>durum</code>, <code>yol</code>, <code>sure_ms</code>)</td><td class="s">2.387 kayıt</td><td>Ayırdık: <code>log_karantina</code> Delta tablosu</td><td>Bu alanlar olmadan kayıt hiçbir soruya katkı vermez; atmak yerine ayırmak üreticideki hatanın izini sürmeye yarar</td></tr>
@@ -912,7 +912,10 @@ tuz <code>.env</code>'e taşındı, tuza bağlı bütün çıktılar silinip yen
 denemesinde iş, yazmaya başlamadan öldürülüyordu (sonuç anlamsızdı); deney, S3'te yazmanın başladığını görmeden
 öldürmeyecek şekilde düzeltildi (§5.3). (6) Üretim akışı için "hiçbir pencere alarm vermedi" yazmıştık, MongoDB'deki
 son hâle bakarak; canlı gösterimde alarmın gelip gittiğini görünce günlüğü saydık: iki pencere dolmadan geçici alarm
-vermişti (§8.6).</p>
+vermişti (§8.6). (7) Canlı gösterimde iki süreç geçici bir hatada öldü: ES indeksleyici, Kafka koordinatörü yüklenirken
+ofset commit'i reddedilince; A2 sorgusu, makine aşırı yüklüyken MongoDB 3 s içinde cevap vermeyince. İkisine de geçici
+hatada yeniden deneme ekledik (yazmalar idempotent). MongoDB'yi duraklatarak sınadık, yazma bekleyip tamamlandı; Kafka
+tarafı yeniden üretilmedi (<code>kanit/canli-gosterim-kirilma.log</code>).</p>
 </section>
 
 <!-- ═════════════════════════ 13. KATKI ═════════════════════════ -->
